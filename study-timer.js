@@ -417,7 +417,8 @@
     var parts = [];
     if (sw.start !== null) parts.push('⏱ ' + fmtUp(swElapsed()));
     if (cd.end !== null) parts.push('⏳ ' + fmtDown(cdRemaining()));
-    var want = parts.length ? parts.join(' · ') + ' | ' + baseTitle : baseTitle;
+    // Only while the tab is hidden: a visible window keeps a steady title, so OBS window capture can find it.
+    var want = (parts.length && document.visibilityState === 'hidden') ? parts.join(' · ') + ' | ' + baseTitle : baseTitle;
     if (document.title !== want) document.title = want;
   }
 
