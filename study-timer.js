@@ -200,12 +200,12 @@
   /* ---------- UI ---------- */
   var CSS = [
     '#stPill,#stPanel,#stPanel *{box-sizing:border-box}',
-    '#stPill{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;align-items:center;gap:6px;',
-    'background:#1b2a3a;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 14px/1 "Segoe UI",system-ui,sans-serif;',
-    'font-variant-numeric:tabular-nums;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;min-height:40px}',
+    '#stPill{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:12px;',
+    'background:#1b2a3a;color:#fff;border:0;border-radius:999px;padding:12px 26px;font:700 34px/1 "Segoe UI",system-ui,sans-serif;',
+    'font-variant-numeric:tabular-nums;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;min-height:60px}',
     '#stPill.run{background:#1a4d8f}#stPill.ring{background:#c62828}',
-    '#stPill .cd{opacity:.9;border-left:1px solid rgba(255,255,255,.4);padding-left:6px}',
-    '#stPanel{position:fixed;right:14px;bottom:62px;z-index:71;width:min(340px,calc(100vw - 28px));',
+    '#stPill .cd{opacity:.9;border-left:1px solid rgba(255,255,255,.4);padding-left:12px}',
+    '#stPanel{position:fixed;right:14px;bottom:90px;z-index:71;width:min(340px,calc(100vw - 28px));',
     'max-height:calc(100vh - 80px);overflow-y:auto;background:#fff;color:#222;border:1px solid #e0e0e0;border-radius:14px;',
     'padding:12px 14px 12px;box-shadow:0 10px 32px rgba(0,0,0,.28);font:14px/1.4 "Segoe UI",system-ui,sans-serif}',
     '#stPanel[hidden],#stPill [hidden]{display:none!important}',
@@ -229,7 +229,7 @@
     '#stPanel .st-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:8px;font-size:13px}',
     '#stPanel .st-foot label{display:flex;gap:6px;align-items:center;cursor:pointer}',
     '#stPanel .st-link{background:none;border:0;color:#1a4d8f;text-decoration:underline;cursor:pointer;font-size:13px;padding:6px}',
-    '@media (max-width:700px){#stPill{bottom:64px}#stPanel{bottom:112px}}'
+    '@media (max-width:700px){#stPill{bottom:64px;font-size:24px;padding:10px 18px;min-height:50px;gap:8px}#stPanel{bottom:122px}}'
   ].join('');
 
   var $ = {};
