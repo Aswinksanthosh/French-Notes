@@ -736,6 +736,14 @@
     .table-wrap table { width: 100%; }
     #ssr { max-height: 55vh; }
     #smBar { left: calc(50% + 200px); }
+    /* chapter dropdown: one vertical list that scrolls (was a clipped horizontal row) */
+    #sidePanel nav#toc { max-height: none !important; overflow: visible; }
+    #sidePanel nav#toc.collapsed { max-height: 50px !important; overflow: hidden; }
+    #sidePanel nav#toc .nav-scroll { display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow-y: auto; max-height: min(62vh, 640px); overscroll-behavior: contain; }
+    #sidePanel .level-btn { width: 100%; flex: none; padding: 10px 14px; font-size: 15px; font-weight: 700; border-radius: 8px; cursor: pointer; }
+    #sidePanel .level-content { flex-direction: column; gap: 6px; margin-bottom: 6px; }
+    #sidePanel .level-content a { display: flex; align-items: center; margin: 0; padding: 9px 12px; font-size: 14px; min-height: 38px; }
+    #sidePanel nav a.cs-link { flex: none; }
   }
   #feedbackBox { margin: 40px 0 8px; padding: 18px; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
   #feedbackBox summary { cursor: pointer; font-weight: 800; font-size: 17px; color: var(--blue); list-style: none; }
@@ -780,7 +788,7 @@
 </style>
 </head>
 <body>
-<script src="device-guard.js?v=3"></script>
+<script src="device-guard.js?v=4"></script>
 
 <button type="button" id="panelToggle" aria-label="Hide or show the side panel" title="Hide / show the panel">◀</button>
 <aside id="sidePanel">
@@ -13310,6 +13318,14 @@ function mergeClassAndPrompt(button, promptText) {
     alert('Copy failed. Try selecting the text and copying manually.');
   });
 }
+
+// Laptop: close the chapter list after you pick a chapter
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('#toc a');
+  if (a && window.matchMedia('(min-width: 1100px)').matches) {
+    setTimeout(() => { const nav = document.getElementById('toc'); if (nav && !nav.classList.contains('collapsed')) toggleNav(); }, 60);
+  }
+});
 
 // NAV TOGGLE FUNCTION
 function toggleNav() {
