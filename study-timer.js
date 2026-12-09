@@ -236,6 +236,29 @@
     sw.base = swElapsed(); sw.start = null;
     saveSw(); changed();
   }
+  // "2:06:45" (H:MM:SS), "2:06" (H:MM) or digits only "20645" (last two = seconds, then minutes, then hours).
+  function parseHMS(str) {
+    var s = String(str || '').trim(), h, m, x, parts;
+    if (!s) return null;
+    if (/^\d+$/.test(s)) {
+      if (s.length > 6) return null;
+      s = ('000000' + s).slice(-6);
+      h = +s.slice(0, 2); m = +s.slice(2, 4); x = +s.slice(4, 6);
+    } else {
+      parts = s.split(':');
+      if (parts.length < 2 || parts.length > 3 || !parts.every(function (q) { return /^\d{1,2}$/.test(q); })) return null;
+      h = +parts[0]; m = +parts[1]; x = parts.length === 3 ? +parts[2] : 0;
+    }
+    if (m > 59 || x > 59) return null;
+    var ms = ((h * 60 + m) * 60 + x) * 1000;
+    return ms > SW_MAX ? null : ms;
+  }
+  // Jump the study clock to any time and carry on from there (keeps running if it was running).
+  function swSet(ms) {
+    var was = sw.start !== null && ms < SW_MAX;
+    sw.base = ms; sw.start = was ? Date.now() : null; swIdx = Math.floor(ms / STEP);
+    saveSw(); changed();
+  }
   function swReset() {
     if (swElapsed() > 60000 && !window.confirm('Reset the study clock to 0:00:00?')) return;
     sw.base = 0; sw.start = null; swIdx = 0;
@@ -354,6 +377,8 @@
           '<div id="stSwSub" class="st-sub"></div>' +
           '<div class="st-row"><button id="stSwGo" class="st-btn pri" type="button">▶ Start</button>' +
           '<button id="stSwReset" class="st-btn" type="button">↺ Reset</button></div>' +
+          '<div class="st-custom" style="margin-top:8px"><input id="stSwSet" type="text" autocomplete="off" placeholder="Start from… e.g. 2:06:45" aria-label="Set the study clock to a time, hours minutes seconds">' +
+          '<button id="stSwSetGo" class="st-btn" type="button">Set</button></div>' +
         '</section>' +
         '<section class="st-sec">' +
           '<div class="st-lab">Countdown timer</div>' +
@@ -372,7 +397,7 @@
       '</div>';
     document.body.appendChild(wrap);
     ['stPill', 'stPillSw', 'stPillCd', 'stPillMute', 'stPanel', 'stClose', 'stSwTime', 'stSwBar', 'stSwSub', 'stSwGo',
-      'stSwReset', 'stCdTime', 'stChips', 'stCustom', 'stCustomGo', 'stCdGo', 'stCdReset', 'stCdSub', 'stWarn', 'stSnd', 'stTest'
+      'stSwReset', 'stSwSet', 'stSwSetGo', 'stCdTime', 'stChips', 'stCustom', 'stCustomGo', 'stCdGo', 'stCdReset', 'stCdSub', 'stWarn', 'stSnd', 'stTest'
     ].forEach(function (id) { $[id] = el(id); });
 
     $.stSnd.checked = soundOn;
@@ -381,6 +406,13 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') togglePanel(false); });
     $.stSwGo.addEventListener('click', function () { if (sw.start === null) swStart(); else swPause(); });
     $.stSwReset.addEventListener('click', swReset);
+    function setFromBox() {
+      var ms = parseHMS($.stSwSet.value);
+      if (ms === null) { $.stSwSet.focus(); $.stSwSub.textContent = 'Use H:MM:SS up to 12:00:00, for example 2:06:45.'; return; }
+      swSet(ms); $.stSwSet.value = '';
+    }
+    $.stSwSetGo.addEventListener('click', setFromBox);
+    $.stSwSet.addEventListener('keydown', function (e) { if (e.key === 'Enter') setFromBox(); });
     $.stCdGo.addEventListener('click', function () { if (cd.end === null) cdStart(); else cdPause(); });
     $.stCdReset.addEventListener('click', cdReset);
     $.stChips.addEventListener('click', function (e) {
