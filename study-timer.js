@@ -4,17 +4,28 @@
  *  - Countdown timer: 5, 10, 20 min presets or a custom number of minutes.
  *  - A short chime every 5 minutes (study clock: every 5 min elapsed;
  *    countdown: every 5 min left) and an alarm when a countdown ends.
+ *
+ * Works in a background tab:
+ *  - Time is computed from timestamps, never by counting ticks, so it is
+ *    always right when you come back.
+ *  - The chimes are scheduled ahead on the AUDIO clock (Web Audio), which
+ *    keeps playing in a background tab even when the page's own timers are
+ *    throttled. A near-silent hum keeps the tab "playing audio", so the
+ *    browser does not freeze or discard it.
+ *  - The tab title shows the time while something runs.
+ * Browsers only allow sound after one tap on the page. If sound is not
+ * unlocked yet the pill shows a muted bell; tap anywhere to unlock.
  * State lives in localStorage (timer_*), so a refresh or a second tab keeps
- * the same time. Time is computed from timestamps, never from counting ticks,
- * so a throttled background tab cannot make the clock drift.
+ * the same time.
  */
 (function () {
   'use strict';
   if (window.__studyTimerLoaded) return;
   window.__studyTimerLoaded = true;
 
-  var K_SW = 'timer_sw', K_CD = 'timer_cd', K_SND = 'timer_snd', K_CH = 'timer_chime';
+  var K_SW = 'timer_sw', K_CD = 'timer_cd', K_SND = 'timer_snd', K_CH = 'timer_chime', K_OWN = 'timer_owner';
   var MIN = 60000, H = 3600000, SW_MAX = 12 * H, STEP = 5 * MIN;
+  var tabId = Math.random().toString(36).slice(2);
 
   /* ---------- storage (every access guarded: it can throw or be empty) ---------- */
   function rd(k) {
@@ -54,8 +65,8 @@
     return h > 0 ? h + ':' + pad(m) + ':' + pad(x) : m + ':' + pad(x);
   }
 
-  var swIdx = Math.floor(swElapsed() / STEP);           // last 5-min mark already chimed
-  var cdK = Math.ceil(cdRemaining() / STEP);            // last 5-min-left mark already chimed
+  var swIdx = Math.floor(swElapsed() / STEP);           // last 5-min mark already handled
+  var cdK = Math.ceil(cdRemaining() / STEP);            // last 5-min-left mark already handled
   var cdDone = false;
 
   // A page that was closed while a timer ran past its end: finish quietly.
@@ -64,42 +75,62 @@
 
   function saveSw() { wr(K_SW, sw); }
   function saveCd() { wr(K_CD, cd); }
+  function running() { return sw.start !== null || cd.end !== null; }
+
+  /* ---------- which tab makes the sound (two open tabs must not both chime) ---------- */
+  function isOwner() {
+    try { var o = localStorage.getItem(K_OWN); return !o || o === tabId; } catch (e) { return true; }
+  }
+  function claimOwner() {
+    try { if (localStorage.getItem(K_OWN) !== tabId) localStorage.setItem(K_OWN, tabId); } catch (e) {}
+  }
+  window.addEventListener('pagehide', function () {
+    try { if (localStorage.getItem(K_OWN) === tabId) localStorage.removeItem(K_OWN); } catch (e) {}
+  });
 
   /* ---------- sound (Web Audio, no files; needs one tap to unlock) ---------- */
-  var ac = null;
+  var ac = null, busSw = null, busCd = null, keep = null, schedSwAt = 0, schedCdAt = 0;
+  function audioReady() { return !!ac && ac.state === 'running'; }
   function ensureAudio() {
     try {
-      if (!ac) { var C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
+      if (!ac) {
+        var C = window.AudioContext || window.webkitAudioContext;
+        if (C) {
+          ac = new C();
+          ac.onstatechange = function () { syncAudio(false); render(); };
+        }
+      }
       if (ac && ac.state === 'suspended') ac.resume();
     } catch (e) {}
   }
-  function tone(freq, at, len, vol) {
+  function tone(freq, at, len, vol, dest) {
     var o = ac.createOscillator(), g = ac.createGain();
     o.type = 'sine'; o.frequency.value = freq;
     g.gain.setValueAtTime(0.0001, at);
     g.gain.exponentialRampToValueAtTime(vol, at + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, at + len);
-    o.connect(g); g.connect(ac.destination);
+    o.connect(g); g.connect(dest || ac.destination);
     o.start(at); o.stop(at + len + 0.05);
   }
+  function playKind(kind, t, dest) {
+    var i;
+    if (kind === 'five') {                       // soft two-note chime
+      tone(880, t, 0.35, 0.25, dest); tone(1320, t + 0.22, 0.5, 0.22, dest);
+    } else if (kind === 'hour') {                // rising three-note chime
+      tone(660, t, 0.4, 0.28, dest); tone(880, t + 0.25, 0.4, 0.28, dest); tone(1320, t + 0.5, 0.8, 0.28, dest);
+    } else if (kind === 'alarm') {               // countdown finished: 3 x 3 beeps
+      for (i = 0; i < 9; i++) tone(1000, t + Math.floor(i / 3) * 1.1 + (i % 3) * 0.28, 0.2, 0.3, dest);
+    } else if (kind === 'done') {                // 12 hours reached
+      [523, 659, 784, 1047, 784, 1047].forEach(function (f, j) { tone(f, t + j * 0.3, 0.5, 0.28, dest); });
+    }
+  }
+  // Play right now (test button, or a tick that found the audio clock not scheduled).
   function sound(kind) {
     if (!soundOn) return;
     ensureAudio();
     if (!ac) return;
-    try {
-      var t = ac.currentTime + 0.03, i;
-      if (kind === 'five') {                       // soft two-note chime
-        tone(880, t, 0.35, 0.25); tone(1320, t + 0.22, 0.5, 0.22);
-      } else if (kind === 'hour') {                // rising three-note chime
-        tone(660, t, 0.4, 0.28); tone(880, t + 0.25, 0.4, 0.28); tone(1320, t + 0.5, 0.8, 0.28);
-      } else if (kind === 'alarm') {               // countdown finished: 3 x 3 beeps
-        for (i = 0; i < 9; i++) tone(1000, t + Math.floor(i / 3) * 1.1 + (i % 3) * 0.28, 0.2, 0.3);
-      } else if (kind === 'done') {                // 12 hours reached
-        [523, 659, 784, 1047, 784, 1047].forEach(function (f, j) { tone(f, t + j * 0.3, 0.5, 0.28); });
-      }
-    } catch (e) {}
+    try { playKind(kind, ac.currentTime + 0.03); } catch (e) {}
   }
-  // Two open tabs would both chime; the first to claim a mark plays it.
   function claim(key) {
     try {
       if (localStorage.getItem(K_CH) === key) return false;
@@ -107,8 +138,71 @@
     } catch (e) {}
     return true;
   }
-  function chime(kind, key) { if (claim(key)) sound(kind); }
-  function unlock() { ensureAudio(); }
+  function chime(kind, key) {
+    if (!isOwner() || !audioReady()) return;
+    if (claim(key)) sound(kind);
+  }
+  function swSched() { return !!busSw && audioReady(); }
+  function cdSched() { return !!busCd && audioReady(); }
+
+  // Near-silent hum while something runs: keeps the tab "playing audio" so the
+  // browser does not throttle, freeze or discard it. About -58 dBFS at 60 Hz.
+  function startKeep() {
+    if (keep || !audioReady()) return;
+    try {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = 60; g.gain.value = 0.0012;
+      o.connect(g); g.connect(ac.destination); o.start();
+      keep = { o: o, g: g };
+    } catch (e) {}
+  }
+  function stopKeep() {
+    if (!keep) return;
+    try { keep.o.stop(); keep.g.disconnect(); } catch (e) {}
+    keep = null;
+  }
+  // One schedule per timer, so one finishing (or pausing) never cuts the other's sound.
+  function cancelSw() { if (busSw) { try { busSw.disconnect(); } catch (e) {} busSw = null; } }
+  function cancelCd() { if (busCd) { try { busCd.disconnect(); } catch (e) {} busCd = null; } }
+  function canSound() { return soundOn && audioReady() && isOwner(); }
+  // Put the upcoming chimes on the audio clock (it keeps time in a background tab).
+  function scheduleSw() {
+    cancelSw();
+    if (!canSound() || sw.start === null) return;
+    try {
+      busSw = ac.createGain(); busSw.gain.value = 1; busSw.connect(ac.destination);
+      var nowMs = Date.now(), a0 = ac.currentTime, n = 0, i = Math.floor(swElapsed() / STEP) + 1;
+      schedSwAt = nowMs;
+      while (n < 36 && i * STEP <= SW_MAX) {
+        var when = sw.start + (i * STEP - sw.base);
+        playKind(i * STEP === SW_MAX ? 'done' : (i % 12 === 0 ? 'hour' : 'five'), a0 + (when - nowMs) / 1000, busSw);
+        i++; n++;
+      }
+    } catch (e) {}
+  }
+  function scheduleCd() {
+    cancelCd();
+    if (!canSound() || cd.end === null) return;
+    try {
+      busCd = ac.createGain(); busCd.gain.value = 1; busCd.connect(ac.destination);
+      var nowMs = Date.now(), a0 = ac.currentTime, n = 0, k = Math.ceil(cdRemaining() / STEP) - 1;
+      schedCdAt = nowMs;
+      while (k >= 1 && n < 24) { playKind('five', a0 + (cd.end - k * STEP - nowMs) / 1000, busCd); k--; n++; }
+      playKind('alarm', a0 + (cd.end - nowMs) / 1000, busCd);
+    } catch (e) {}
+  }
+  // force=true: rebuild from the current state (a button, another tab, sound switch).
+  // force=false: only build what is missing; a timer that just finished keeps its
+  // finishing sound playing.
+  function syncAudio(force) {
+    var ok = audioReady() && isOwner();
+    if (ok && running()) startKeep(); else stopKeep();
+    if (!ok || !soundOn) { cancelSw(); cancelCd(); return; }
+    if (force) { scheduleSw(); scheduleCd(); return; }
+    if (sw.start !== null && !busSw) scheduleSw();
+    if (cd.end !== null && !busCd) scheduleCd();
+  }
+  function unlock() { claimOwner(); ensureAudio(); if (audioReady()) syncAudio(false); }
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
     window.addEventListener(ev, unlock, { passive: true });
   });
@@ -118,65 +212,65 @@
   function syncLock() {
     try {
       if (!navigator.wakeLock) return;
-      var want = sw.start !== null || cd.end !== null;
-      if (want && !wl && !wlBusy && document.visibilityState === 'visible') {
+      if (running() && !wl && !wlBusy && document.visibilityState === 'visible') {
         wlBusy = true;
         navigator.wakeLock.request('screen').then(function (l) {
           wl = l; wlBusy = false;
           l.addEventListener('release', function () { wl = null; });
         }).catch(function () { wlBusy = false; });
-      } else if (!want && wl) {
+      } else if (!running() && wl) {
         wl.release().catch(function () {}); wl = null;
       }
     } catch (e) { wlBusy = false; }
   }
 
   /* ---------- actions ---------- */
+  function changed() { render(); syncLock(); syncAudio(true); }
   function swStart() {
-    ensureAudio();
+    claimOwner(); ensureAudio();
     if (swElapsed() >= SW_MAX) return;
     sw.start = Date.now(); swIdx = Math.floor(sw.base / STEP);
-    saveSw(); render(); syncLock();
+    saveSw(); changed();
   }
   function swPause() {
     sw.base = swElapsed(); sw.start = null;
-    saveSw(); render(); syncLock();
+    saveSw(); changed();
   }
   function swReset() {
     if (swElapsed() > 60000 && !window.confirm('Reset the study clock to 0:00:00?')) return;
     sw.base = 0; sw.start = null; swIdx = 0;
-    saveSw(); render(); syncLock();
+    saveSw(); changed();
   }
   function cdStart(mins) {
-    ensureAudio();
+    claimOwner(); ensureAudio();
     if (typeof mins === 'number') { cd.dur = mins * MIN; cd.rem = cd.dur; }
     else if (cd.rem <= 0) cd.rem = cd.dur;
     cd.end = Date.now() + cd.rem; cdK = Math.ceil(cd.rem / STEP); cdDone = false;
-    saveCd(); render(); syncLock();
+    saveCd(); changed();
   }
   function cdPause() {
     cd.rem = cdRemaining(); cd.end = null;
-    saveCd(); render(); syncLock();
+    saveCd(); changed();
   }
   function cdReset() {
     cd.end = null; cd.rem = cd.dur; cdDone = false; cdK = Math.ceil(cd.rem / STEP);
-    saveCd(); render(); syncLock();
+    saveCd(); changed();
   }
 
-  /* ---------- tick ---------- */
+  /* ---------- tick (display, bookkeeping, and a fallback chime) ---------- */
   function tick() {
     var el;
     if (sw.start !== null) {
       el = swElapsed();
       if (el >= SW_MAX) {
         sw.base = SW_MAX; sw.start = null; saveSw();
-        chime('done', 'sw:done:' + Math.floor(Date.now() / 1000));
-        syncLock();
+        if (!swSched()) chime('done', 'sw:done:' + Math.floor(Date.now() / 1000));
+        syncLock(); syncAudio(false);
       } else {
         var idx = Math.floor(el / STEP);
         if (idx > swIdx) {
           swIdx = idx;
-          chime(idx % 12 === 0 ? 'hour' : 'five', 'sw:' + idx + ':' + sw.start);
+          if (!swSched()) chime(idx % 12 === 0 ? 'hour' : 'five', 'sw:' + idx + ':' + sw.start);
         }
       }
     }
@@ -184,16 +278,19 @@
       var rem = cdRemaining();
       if (rem <= 0) {
         cd.rem = 0; cd.end = null; cdDone = true; saveCd();
-        chime('alarm', 'cd:end:' + Math.floor(Date.now() / 1000));
-        syncLock();
+        if (!cdSched()) chime('alarm', 'cd:end:' + Math.floor(Date.now() / 1000));
+        syncLock(); syncAudio(false);
       } else {
         var k = Math.ceil(rem / STEP);
         if (k < cdK) {
           cdK = k;
-          if (k >= 1) chime('five', 'cd:' + k + ':' + cd.end);
+          if (k >= 1 && !cdSched()) chime('five', 'cd:' + k + ':' + cd.end);
         }
       }
     }
+    // Re-sync the audio schedule every 30 minutes (clock drift, sleep).
+    if (busSw && sw.start !== null && Date.now() - schedSwAt > 30 * MIN) scheduleSw();
+    if (busCd && cd.end !== null && Date.now() - schedCdAt > 30 * MIN) scheduleCd();
     render();
   }
 
@@ -205,6 +302,7 @@
     'font-variant-numeric:tabular-nums;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;min-height:60px}',
     '#stPill.run{background:#1a4d8f}#stPill.ring{background:#c62828}',
     '#stPill .cd{opacity:.9;border-left:1px solid rgba(255,255,255,.4);padding-left:12px}',
+    '#stPill .mute{font-size:.6em;opacity:.95}',
     '#stPanel{position:fixed;right:14px;bottom:90px;z-index:71;width:min(340px,calc(100vw - 28px));',
     'max-height:calc(100vh - 80px);overflow-y:auto;background:#fff;color:#222;border:1px solid #e0e0e0;border-radius:14px;',
     'padding:12px 14px 12px;box-shadow:0 10px 32px rgba(0,0,0,.28);font:14px/1.4 "Segoe UI",system-ui,sans-serif}',
@@ -217,6 +315,7 @@
     '#stPanel .st-bar{height:8px;background:#e8edf5;border-radius:99px;overflow:hidden}',
     '#stPanel .st-bar i{display:block;height:100%;width:0;background:#1a4d8f;transition:width .4s}',
     '#stPanel .st-sub{font-size:12px;color:#666;text-align:center;margin-top:4px;min-height:16px}',
+    '#stPanel .st-warn{font-size:12px;color:#8a4b00;background:#fff3e0;border-radius:8px;padding:6px 8px;margin-top:6px}',
     '#stPanel .st-row{display:flex;gap:8px;margin-top:8px}',
     '#stPanel .st-btn{flex:1;min-height:42px;border:1px solid #c9d3e6;background:#eef2fa;color:#1a4d8f;border-radius:10px;font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}',
     '#stPanel .st-btn.pri{background:#1a4d8f;border-color:#1a4d8f;color:#fff}',
@@ -234,15 +333,18 @@
 
   var $ = {};
   function el(id) { return document.getElementById(id); }
+  var baseTitle = '';
 
   function build() {
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
+    baseTitle = document.title;
     var wrap = document.createElement('div');
     wrap.innerHTML =
       '<button id="stPill" type="button" aria-expanded="false" aria-controls="stPanel" aria-label="Open study timer">' +
-        '<span>⏱</span><span id="stPillSw">0:00:00</span><span id="stPillCd" class="cd" hidden></span></button>' +
+        '<span>⏱</span><span id="stPillSw">0:00:00</span><span id="stPillCd" class="cd" hidden></span>' +
+        '<span id="stPillMute" class="mute" hidden title="Tap anywhere on the page to turn the sound on">🔇</span></button>' +
       '<div id="stPanel" role="dialog" aria-label="Study timer" hidden>' +
         '<div class="st-head"><strong>Study timer</strong><button id="stClose" class="st-x" type="button" aria-label="Close">✕</button></div>' +
         '<section class="st-sec" style="border-top:0;padding-top:0">' +
@@ -264,12 +366,13 @@
           '<button id="stCdReset" class="st-btn" type="button">↺ Reset</button></div>' +
           '<div id="stCdSub" class="st-sub"></div>' +
         '</section>' +
+        '<div id="stWarn" class="st-warn" hidden>🔇 Sound is off until you tap or click anywhere on this page once.</div>' +
         '<div class="st-foot"><label><input id="stSnd" type="checkbox"> 🔔 Sound</label>' +
         '<button id="stTest" class="st-link" type="button">Test sound</button></div>' +
       '</div>';
     document.body.appendChild(wrap);
-    ['stPill', 'stPillSw', 'stPillCd', 'stPanel', 'stClose', 'stSwTime', 'stSwBar', 'stSwSub', 'stSwGo', 'stSwReset',
-      'stCdTime', 'stChips', 'stCustom', 'stCustomGo', 'stCdGo', 'stCdReset', 'stCdSub', 'stSnd', 'stTest'
+    ['stPill', 'stPillSw', 'stPillCd', 'stPillMute', 'stPanel', 'stClose', 'stSwTime', 'stSwBar', 'stSwSub', 'stSwGo',
+      'stSwReset', 'stCdTime', 'stChips', 'stCustom', 'stCustomGo', 'stCdGo', 'stCdReset', 'stCdSub', 'stWarn', 'stSnd', 'stTest'
     ].forEach(function (id) { $[id] = el(id); });
 
     $.stSnd.checked = soundOn;
@@ -294,9 +397,10 @@
     $.stSnd.addEventListener('change', function () {
       soundOn = $.stSnd.checked;
       try { localStorage.setItem(K_SND, soundOn ? '1' : '0'); } catch (e) {}
+      syncAudio(true); render();
     });
     $.stTest.addEventListener('click', function () {
-      var was = soundOn; soundOn = true; ensureAudio(); sound('five'); soundOn = was;
+      var was = soundOn; soundOn = true; claimOwner(); ensureAudio(); sound('five'); soundOn = was;
     });
     render();
   }
@@ -305,6 +409,16 @@
     var open = typeof force === 'boolean' ? force : $.stPanel.hidden;
     $.stPanel.hidden = !open;
     $.stPill.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function setTitle() {
+    var cur = document.title;
+    if (cur.charAt(0) !== '⏱' && cur.charAt(0) !== '⏳') baseTitle = cur;   // a page script changed it
+    var parts = [];
+    if (sw.start !== null) parts.push('⏱ ' + fmtUp(swElapsed()));
+    if (cd.end !== null) parts.push('⏳ ' + fmtDown(cdRemaining()));
+    var want = parts.length ? parts.join(' · ') + ' | ' + baseTitle : baseTitle;
+    if (document.title !== want) document.title = want;
   }
 
   function render() {
@@ -316,6 +430,9 @@
     $.stPill.className = cdDone ? 'ring' : (swRun || cdRun ? 'run' : '');
     if (cdRun || cdDone) { $.stPillCd.hidden = false; $.stPillCd.textContent = '⏳ ' + (cdDone ? '0:00' : fmtDown(r)); }
     else $.stPillCd.hidden = true;
+    var muted = (swRun || cdRun) && soundOn && !audioReady();
+    $.stPillMute.hidden = !muted;
+    $.stWarn.hidden = !muted;
 
     $.stSwTime.textContent = fmtUp(e);
     $.stSwBar.style.width = (e / SW_MAX * 100).toFixed(2) + '%';
@@ -332,6 +449,7 @@
     for (i = 0; i < chips.length; i++) {
       chips[i].className = (parseInt(chips[i].getAttribute('data-m'), 10) * MIN === cd.dur) ? 'on' : '';
     }
+    setTitle();
   }
 
   // Another tab changed the clock: take its state (and do not chime for marks already passed).
@@ -343,13 +461,16 @@
       cd = { dur: dur, rem: num(c.rem, 0, 600 * MIN, dur), end: num(c.end, 1, 9e15, null) };
       swIdx = Math.floor(swElapsed() / STEP); cdK = Math.ceil(cdRemaining() / STEP);
       cdDone = cd.end === null && cd.rem === 0;
-      render(); syncLock();
+      render(); syncLock(); syncAudio(true);
+    } else if (ev.key === K_OWN || ev.key === K_SND) {
+      if (ev.key === K_SND) { try { soundOn = localStorage.getItem(K_SND) !== '0'; if ($.stSnd) $.stSnd.checked = soundOn; } catch (e) {} }
+      syncAudio(true); render();
     }
   });
-  document.addEventListener('visibilitychange', function () { tick(); syncLock(); });
+  document.addEventListener('visibilitychange', function () { tick(); syncLock(); syncAudio(false); });
 
   /* A Web Worker keeps ticking in a background tab (a plain setInterval is
-     throttled to once a minute there), so the chimes stay on time. */
+     throttled to once a minute there), so the display and bookkeeping stay on time. */
   function startTicker() {
     try {
       var url = URL.createObjectURL(new Blob(['setInterval(function(){postMessage(1)},1000)'], { type: 'text/javascript' }));
