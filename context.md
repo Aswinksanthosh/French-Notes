@@ -12,7 +12,7 @@ A single-file A1/A2 French study site, `index.html`, served by GitHub Pages from
 1. Read the comment block at the top of `index.html` and this file before changing anything.
 2. Adding or removing a chapter: update the `classOrder` array, the nav link (same position as in `classOrder`, under the right A1/A2 level div), the A2 CSS checklist selectors, the lesson card, and its progress counter. The "0 / N done" text must equal the real checkbox count. Checkbox ids must be globally unique. Counts are derived from `classOrder`; never hand-edit totals.
 3. Tables go inside `.table-wrap`. Gemini prompts are single-quoted JS strings in each chapter's `mergeClassAndPrompt(...)` button: escape `'`, `"` and newlines.
-4. Cheat sheets are classes 64 (A1) and 65 (A2); every other class is a chapter.
+4. Cheat sheets and reference pages are classes 64 (A1 cheat sheet), 65 (A2 cheat sheet) and 71 (Tenses at a Glance). They live in the nav's "Cheat Sheets & Reference" section (`.level-content.ref`), sit at the end of `classOrder`, have no checkboxes or Gemini prompt, and are listed in the `REFERENCE` array (so "Continue studying" skips them). Every other class is a chapter.
 5. Verify after editing: `node --check` each inline script, ids unique, `classOrder` equals nav order, div balance, prompt strings parse.
 
 ## Git

@@ -103,6 +103,14 @@
      need `data-lesson="classN"`), and every `<ul class="checklist"
      data-lesson="classN">` block. Every checkbox id must still be
      globally unique across the whole file after the edit.
+  4b. Cheat sheets and reference pages (classes 64, 65, 71) are NOT chapters.
+     They live in the nav's `.level-content.ref` ("Cheat Sheets & Reference")
+     section, sit at the END of `classOrder` (after the A2 chapters), have no
+     checkboxes or Gemini prompt, and must be listed in the `REFERENCE` array
+     (search `const REFERENCE =`) so "Continue studying" skips them. To add a
+     new reference page: new card with class `lesson-card cheat cheat-ref`,
+     a link in `.level-content.ref`, its number at the end of `classOrder`
+     and in `REFERENCE`.
   5. `totalClasses` and the "Class X of Y" indicator are both DERIVED from
      `classOrder.length` automatically - don't hand-edit a count anywhere.
   6. After editing: re-run the standard verification pass (JS syntax via
@@ -272,7 +280,6 @@
   .checklist[data-lesson="class49"] label,
   /* two narrow columns fit a phone without sideways scrolling */
   #class71 table { min-width: 0; }
-  .checklist[data-lesson="class71"] label,
   .checklist[data-lesson="class70"] label,
   .checklist[data-lesson="class69"] label,
   .checklist[data-lesson="class68"] label,
@@ -316,7 +323,6 @@
   .checklist[data-lesson="class45"] input:checked + label,
   .checklist[data-lesson="class48"] input:checked + label,
   .checklist[data-lesson="class49"] input:checked + label,
-  .checklist[data-lesson="class71"] input:checked + label,
   .checklist[data-lesson="class70"] input:checked + label,
   .checklist[data-lesson="class69"] input:checked + label,
   .checklist[data-lesson="class68"] input:checked + label,
@@ -711,6 +717,15 @@
   .cheat-a2 .note { background: #fdecea !important; border-left: 4px solid #c62828 !important; }
   .cheat-a1 h3, .cheat-a1 h4 { color: #6a1b9a; border-bottom-color: #ce93d8; }
   .cheat-a2 h3, .cheat-a2 h4 { color: #c62828; border-bottom-color: #ef9a9a; }
+  /* Reference pages that are not cheat sheets (e.g. Tenses at a Glance): teal */
+  nav a.cs-ref { background: #e0f2f1; color: #00695c; border: 2px solid #00695c; }
+  nav a.cs-ref.active { background: #00695c; color: #fff; }
+  .lesson-card.cheat-ref .lesson-header { background: #00695c; }
+  .lesson-card.cheat-ref .topic { font-style: normal; }
+  .cheat-ref th { background: #00695c !important; color: #fff !important; }
+  .cheat-ref .note { background: #e0f2f1 !important; border-left: 4px solid #00695c !important; }
+  .cheat-ref h3, .cheat-ref h4 { color: #00695c; border-bottom-color: #80cbc4; }
+  .level-content.ref a.cs-link { margin-top: 0; }
   .cs-from { margin: 22px 0 -6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #667; }
   .cs-from a { color: inherit; text-decoration: underline dotted; }
   .cs-ptr { font-size: 13px; background: #f3e5f5; border-left: 4px solid #6a1b9a; }
@@ -939,10 +954,13 @@
       <a href="#" onclick="goToClass(68)">Speaking: Beach vs Mountain <span class="study-time">· 40 min</span></a>
       <a href="#" onclick="goToClass(69)">Speaking: Role-Play, Ask for Information <span class="study-time">· 30 min</span></a>
       <a href="#" onclick="goToClass(70)">Speaking: Connectors for Convincing <span class="study-time">· 35 min</span></a>
-      <a href="#" onclick="goToClass(71)">Tenses at a Glance <span class="study-time">· 40 min</span></a>
     </div>
-    <a href="#" class="cs-link cs-a1" onclick="goToClass(64)">📌 A1 Cheat Sheet</a>
-    <a href="#" class="cs-link cs-a2" onclick="goToClass(65)">📌 A2 Cheat Sheet</a>
+    <button class="level-btn" onclick="toggleLevel(this, 'ref')" style="background: #f3e5f5; color: #6a1b9a; border: 2px solid #6a1b9a;">📌 Cheat Sheets &amp; Reference</button>
+    <div class="level-content ref" style="display: none;">
+      <a href="#" class="cs-link cs-a1" onclick="goToClass(64)">📌 A1 Cheat Sheet</a>
+      <a href="#" class="cs-link cs-a2" onclick="goToClass(65)">📌 A2 Cheat Sheet</a>
+      <a href="#" class="cs-link cs-ref" onclick="goToClass(71)">📌 Tenses at a Glance</a>
+    </div>
   </div>
 </nav>
 <button class="chapter-btn" id="nextBtn" onclick="nextChapter()" aria-label="Next chapter">→</button>
@@ -12705,18 +12723,15 @@
   <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Back to Top</button>
 </div>
 
-<!-- ===================== CLASS 71: TENSES AT A GLANCE ===================== -->
-<div class="lesson-card" id="class71">
+<!-- ===================== CLASS 71: TENSES AT A GLANCE (REFERENCE PAGE) ===================== -->
+<div class="lesson-card cheat cheat-ref" id="class71">
   <div class="lesson-header">
-    <h2>A2: Tenses at a Glance <span class="date">— Reference Review</span></h2>
+    <h2>📌 Tenses at a Glance <span class="date">— Quick reference</span></h2>
   </div>
 
-  <p class="topic">Topic: Example-sentence tables (French and English) for ten tenses: passé composé, imparfait, présent, passé récent, futur proche, futur simple, conditionnel, plus-que-parfait, subjonctif and impératif, with a guide to choosing the tense.</p>
+  <p class="topic">Example sentences (French | English) for ten tenses, and a quick guide to choosing the right one. A reference page: nothing to tick.</p>
 
-  <button class="expand-btn section-summary-btn" onclick="toggleSectionSummary(this)" data-audio="This chapter is a set of example tables. For each tense you see the structure and different kinds of sentences: affirmative, negative, questions, irregular verbs and everyday situations. The last section helps you choose the right tense." data-lang="en-US">🔎 What's in this chapter?</button>
 
-  <div class="progress-label"><span class="progress-count" data-lesson="class71">0 / 12 done</span></div>
-  <div class="progress-bar-wrap"><div class="progress-bar" data-lesson="class71"></div></div>
 
   <h3>1️⃣ Le Passé Composé</h3>
   <div class="note">
@@ -12735,10 +12750,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Finished past time</span><span class="fr">La semaine dernière, j'ai travaillé de 9 h à 17 h.</span></td><td>Last week, I worked from 9 to 5.</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-1"><label for="c71-1"><strong>PASSÉ COMPOSÉ:</strong> I can say 3 kinds of sentence (avoir, être, negative) in the passé composé</label></li>
-  </ul>
-
   <h3>2️⃣ L'Imparfait</h3>
   <div class="note">
   <strong>Find the stem:</strong> take the <em>nous</em> form of the present, remove <em>-ons</em>, then add <em>-ais, -ais, -ait, -ions, -iez, -aient</em>. Only <em>être</em> is different (stem <em>ét-</em>).<br><strong>English:</strong> past continuous / "used to".<br>Use it for a <strong>habit, a description or something that was going on</strong>.
@@ -12758,10 +12769,6 @@
   </table>
 </div>
   <p class="example"><strong>Imparfait</strong> = the background (<em>il pleuvait</em>). <strong>Passé composé</strong> = what happened (<em>je suis sorti</em>).</p>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-2"><label for="c71-2"><strong>IMPARFAIT:</strong> I can find the stem and say a habit, a description and an action in progress</label></li>
-  </ul>
-
   <h3>3️⃣ Le Présent</h3>
   <div class="note">
   <strong>Structure:</strong> stem + endings. For <em>-er</em> verbs: <em>-e, -es, -e, -ons, -ez, -ent</em>.<br><strong>English:</strong> present simple / present continuous.
@@ -12777,10 +12784,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Irregular (aller)</span><span class="fr">Nous allons au travail en bus.</span></td><td>We go to work by bus.</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-3"><label for="c71-3"><strong>PRÉSENT:</strong> I can say a habit, a fact and what I am doing now</label></li>
-  </ul>
-
   <h3>4️⃣ Le Passé Récent</h3>
   <div class="note">
   <strong>Structure:</strong> <em>venir</em> (present) + <em>de</em> + infinitive.<br><strong>English:</strong> "have just done".
@@ -12794,10 +12797,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Question</span><span class="fr">Vous venez de rentrer ?</span></td><td>Have you just come home?</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-4"><label for="c71-4"><strong>PASSÉ RÉCENT:</strong> I can say what I have just done with venir de</label></li>
-  </ul>
-
   <h3>5️⃣ Le Futur Proche</h3>
   <div class="note">
   <strong>Structure:</strong> <em>aller</em> (present) + infinitive.<br><strong>English:</strong> "going to".
@@ -12812,10 +12811,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Sign you can see</span><span class="fr">Regarde le ciel : il va pleuvoir !</span></td><td>Look at the sky: it is going to rain!</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-5"><label for="c71-5"><strong>FUTUR PROCHE:</strong> I can say my plans with aller + infinitive</label></li>
-  </ul>
-
   <h3>6️⃣ Le Futur Simple</h3>
   <div class="note">
   <strong>Structure:</strong> the infinitive + <em>-ai, -as, -a, -ons, -ez, -ont</em>. Irregular stems: <em>ser-</em> (être), <em>aur-</em> (avoir), <em>ir-</em> (aller), <em>fer-</em> (faire), <em>pourr-</em> (pouvoir), <em>viendr-</em> (venir).<br><strong>English:</strong> "will".
@@ -12832,10 +12827,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">With "si"</span><span class="fr">S'il fait beau, nous irons à la plage.</span></td><td>If the weather is nice, we will go to the beach.</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-6"><label for="c71-6"><strong>FUTUR SIMPLE:</strong> I can make the futur simple and I know 4 irregular stems</label></li>
-  </ul>
-
   <h3>7️⃣ Le Conditionnel Présent</h3>
   <div class="note">
   <strong>Structure:</strong> the future stem + <em>-ais, -ais, -ait, -ions, -iez, -aient</em>.<br><strong>English:</strong> would / could / should.<br>Very useful for <strong>polite requests</strong> in the speaking exam.
@@ -12851,10 +12842,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Hypothesis</span><span class="fr">Si j'avais de l'argent, j'achèterais une voiture.</span></td><td>If I had money, I would buy a car.</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-7"><label for="c71-7"><strong>CONDITIONNEL:</strong> I can make a polite request and give advice with the conditionnel</label></li>
-  </ul>
-
   <h3>8️⃣ Le Plus-que-parfait</h3>
   <div class="note">
   <strong>Structure:</strong> <em>avoir</em> or <em>être</em> in the <strong>imparfait</strong> + past participle.<br><strong>English:</strong> past perfect ("had done").<br>Use it for something that happened <strong>before another past event</strong>. Less common at A2.
@@ -12869,10 +12856,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Question</span><span class="fr">Tu avais déjà vu ce film ?</span></td><td>Had you already seen this film?</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-8"><label for="c71-8"><strong>PLUS-QUE-PARFAIT:</strong> I can say what had already happened before another event</label></li>
-  </ul>
-
   <h3>9️⃣ Le Subjonctif Présent</h3>
   <div class="note">
   <strong>Structure:</strong> after <em>il faut que, je veux que, pour que, content que…</em>. Stem of <em>ils</em> + <em>-e, -es, -e, -ions, -iez, -ent</em>.<br><strong>English:</strong> no direct tense; it follows "want / must / feel".<br>Less common at A2: read it, but spend little time on it.
@@ -12888,10 +12871,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Purpose</span><span class="fr">Je te donne mon numéro pour que tu m'appelles.</span></td><td>I give you my number so you can call me.</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-9"><label for="c71-9"><strong>SUBJONCTIF:</strong> I can use il faut que + subjunctive in one sentence</label></li>
-  </ul>
-
   <h3>🔟 L'Impératif</h3>
   <div class="note">
   <strong>Structure:</strong> the <em>tu / nous / vous</em> form with no subject. For <em>-er</em> verbs, <em>tu</em> loses its <em>-s</em>.<br><strong>English:</strong> commands ("do it!").<br>Useful in the speaking exam: <em>Répétez, s'il vous plaît.</em>
@@ -12907,10 +12886,6 @@
   <tr><td><span style="display:block;font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px">Irregular (avoir)</span><span class="fr">N'aie pas peur !</span></td><td>Do not be afraid!</td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-10"><label for="c71-10"><strong>IMPÉRATIF:</strong> I can give an order, a suggestion with nous and a polite request</label></li>
-  </ul>
-
   <h3>1️⃣1️⃣ Which Tense Do I Use?</h3>
   <div class="note">
   Ask yourself <strong>what the sentence is doing</strong>, then pick the tense. This is the quick check before you speak or write.
@@ -12930,17 +12905,6 @@
   <tr><td>An order or a suggestion</td><td><strong>impératif</strong><br><span class="fr">Partons ensemble !</span></td></tr>
   </table>
 </div>
-  <ul class="checklist" data-lesson="class71" style="margin: 12px 0 20px;">
-    <li><input type="checkbox" id="c71-11"><label for="c71-11"><strong>CHOOSING:</strong> I can say which tense fits 5 different situations</label></li>
-  </ul>
-
-  <h3>✅ Overall Mastery</h3>
-  <div class="gem-bottom"><button class="copy-btn" onclick="mergeClassAndPrompt(this, '📚 COMPLETE SITE FEATURES &amp; HOW TO USE THEM\n═════════════════════════════════════════\n\n✅ INTERACTIVE CHECKLISTS:\n• 💚 GREEN CHECKBOXES: Light green unchecked, dark green when mastered\n• 📊 PROGRESS BAR: Shows % complete at top\n• 📈 COUNTER: Displays &quot;X / Y done&quot;\n• 💙 BLUE TEXT: A2 checklists in blue (#1565c0), fades to gray + strikethrough once checked\n• ⚪ SMOOTH ANIMATIONS: Fade to gray when checked\n\n🎓 LEVEL COMPLETION BADGES:\n• Shows 🎓 on A2 button when all A2 classes are 100% complete\n\n📖 LEARNING CONTENT:\n• 🔊 AUDIO BUTTONS for explanations\n• 📝 PRACTICE TABLES with examples\n• 📋 EXPANDABLE SECTIONS\n\n🚀 LEARNING STRATEGY:\n• ✅ CHECKLIST ITEMS SIT RIGHT AFTER THEIR OWN TOPIC: read a topic\'s content, check its item(s), then move to the next topic\n• 📌 One general &quot;Overall Mastery&quot; item stays at the very bottom\n• 💡 ALWAYS GIVE A CONCRETE EXAMPLE: never ask or explain a grammar point in the abstract (e.g. don\'t just ask “is this word feminine or masculine?” with no context). Every explanation and every question needs a real French sentence attached, so I can see how it is actually used - grammar rules alone are useless to me without seeing them in a sentence I could really say.\n• 🎯 CHECK ONLY WHEN YOU UNDERSTAND\n• 💾 AUTO-SAVE with localStorage\n• 🎤 BEFORE ANY SPEAKING/PRONUNCIATION PRACTICE: ask me to turn on your voice/speaking mode first (tap the mic/voice icon in Gemini), so you can actually hear me say the words out loud\n• 🌐 ALWAYS EXPLAIN IN ENGLISH: keep every explanation, correction, hint and instruction in English, even when I answer in French or the lesson text is in French. Only French examples and my own French answers stay in French. Never switch your explanations to French unless I ask for it.\n• 🚫 DURING THE EXAM: never tell me to check off a box or go back to the website - that interrupts my focus mid-test. Just keep testing me straight through both passes. The checklist is something I handle myself afterward, not something you should mention or prompt while I am being tested.\n• 📝 MAKE THE EXAM THOROUGH: ask at least 2-3 questions per topic, not just one - a 4-5 question exam is too short. Mix it up: fill-in-the-blank, translate a sentence, build your own sentence, correct a mistake. Give me example sentences alongside your questions so I have a model to work from, not just a bare question.\n• ✅ GRADE CAREFULLY, DON\'T JUST MOVE ON: before saying &quot;Correct&quot;, compare what I said word-for-word against the actual expected answer - a fragment, a partial sentence, or something that only reuses one or two words from the question is NOT correct, even if it sounds close. If I say &quot;I don\'t know&quot;, skip the question, or give an incomplete/wrong answer, do NOT silently move to the next question - tell me the correct answer, then ask me to repeat it back correctly myself, and only move on once I\'ve actually said the right answer out loud or in writing.\n• 🏁 RUN THE EXAM TWICE: first pass with typed answers — when I finish, say &quot;Well done! Now turn on voice mode and let\'s do this exam again, out loud this time.&quot; Second pass with spoken answers — only once I finish THAT, say &quot;Excellent ✅ You are done here, go back to next lesson.&quot;\n\n═════════════════════════════════════════\n\nTEACH ME SLOWLY\n\nThis chapter is a table of example sentences (French and English) for ten tenses, plus a quick guide to choosing the right one.\n\n1 PASSE COMPOSE: avoir or etre at the present + past participle. English: present perfect / past simple. Finished event. J\'ai mange une pizza hier. Elle est allee au marche. Nous nous sommes leves a 7 heures. Je n\'ai pas fini mes devoirs. Est-ce que tu as vu ce film ? Ils ont pris le bus. Soudain, le telephone a sonne. La semaine derniere, j\'ai travaille de 9 h a 17 h.\n\n2 IMPARFAIT: take the nous form of the present, remove -ons, add -ais, -ais, -ait, -ions, -iez, -aient; etre uses the stem et-. English: past continuous / used to. Habit, description, action in progress. Quand j\'etais petit, je jouais au foot tous les jours. Il faisait beau et le ciel etait bleu. Elle avait dix ans. Je regardais la tele quand il est arrive. Je voulais te parler. Nous ne mangions pas de viande. J\'etais fatigue hier soir. Ou habitais-tu avant ? Il pleuvait quand je suis sorti. The imparfait is the background and the passe compose is what happened.\n\n3 PRESENT: stem + endings (-e, -es, -e, -ons, -ez, -ent for -er verbs). Je me leve a 7 heures tous les jours. Ottawa est la capitale du Canada. Je prepare le diner maintenant. Je ne mange pas de viande. Ou habites-tu ? Nous allons au travail en bus.\n\n4 PASSE RECENT: venir (present) + de + infinitive. Je viens de finir mon travail. Elle vient d\'arriver. Nous venons de manger. Vous venez de rentrer ?\n\n5 FUTUR PROCHE: aller (present) + infinitive. Je vais etudier ce soir. Nous allons voyager au Quebec. Il ne va pas venir demain. Qu\'est-ce que tu vas faire ce week-end ? Regarde le ciel : il va pleuvoir !\n\n6 FUTUR SIMPLE: infinitive + -ai, -as, -a, -ons, -ez, -ont; irregular stems ser-, aur-, ir-, fer-, pourr-, viendr-. Demain, je travaillerai de 9 h a 17 h. Je t\'appellerai ce soir. Nous serons a la maison a 18 h. Ils iront a Montreal en ete. Je ne mangerai pas au restaurant. Quand viendras-tu ? S\'il fait beau, nous irons a la plage.\n\n7 CONDITIONNEL PRESENT: future stem + -ais, -ais, -ait, -ions, -iez, -aient. Je voudrais un cafe, s\'il vous plait. Pourriez-vous repeter, s\'il vous plait ? J\'aimerais voyager au Japon. Tu devrais dormir plus. Je preferais aller a la montagne. Si j\'avais de l\'argent, j\'acheterais une voiture.\n\n8 PLUS-QUE-PARFAIT: avoir or etre in the imparfait + past participle; something before another past event; less common at A2. J\'avais deja mange quand il est arrive. Elle etait partie avant mon appel. Nous nous etions couches tot. Je n\'avais pas fini mes devoirs. Tu avais deja vu ce film ?\n\n9 SUBJONCTIF PRESENT: after il faut que, je veux que, pour que, content que; stem of ils + -e, -es, -e, -ions, -iez, -ent; less common at A2. Il faut que je travaille demain. Je veux que tu viennes avec moi. Il faut que nous soyons a l\'heure. Il faut que j\'aille a la banque. Je suis content que tu sois ici. Je te donne mon numero pour que tu m\'appelles.\n\n10 IMPERATIF: the tu / nous / vous form with no subject; -er verbs lose the -s in tu. Ecoute bien ! Partons ensemble ! Repetez, s\'il vous plait. Ne parle pas fort ! Sois patient ! N\'aie pas peur !\n\n11 WHICH TENSE: finished past event = passe compose; habit, description or background = imparfait; often or now = present; just happened = passe recent; close plan = futur proche; promise or later fact = futur simple; polite request, wish, advice = conditionnel; before another past event = plus-que-parfait; necessity or feeling with que = subjonctif; order or suggestion = imperatif.\n\nTeach me in this order: the passe compose, the imparfait, the present, the passe recent, the futur proche, the futur simple, the conditionnel, the imperatif, then the plus-que-parfait and the subjonctif, and finish with how to choose the tense. For each tense, give me the structure, then test me by giving English sentences for me to translate into French and French sentences for me to name the tense of. Spend most time on the passe compose, the imparfait, the futur proche, the futur simple and the conditionnel. Mark me strictly on grammar, accents and word order.')" style="background: #e8f5e9; color: #2e7d32; border-color: #2e7d32;">📋 Copy for Gemini</button>
-  <span class="copy-hint">Copy to Gemini for practicing</span></div>
-  <ul class="checklist" data-lesson="class71">
-    <li><input type="checkbox" id="gemini-skill-class71"><label for="gemini-skill-class71"><strong>GEMINI TEST:</strong> I completed the Gemini skill test for this chapter</label></li>
-  </ul>
-
   <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Back to Top</button>
 </div>
 
@@ -13100,7 +13064,7 @@
 let currentClass = 1;
 // Real class numbers in order. There is no class 24 (renumbered away), so
 // navigation must walk this list instead of assuming a contiguous 1..N range.
-const classOrder = [1,2,35,36,37,38,39,40,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31,32,33,34,50,41,42,45,66,43,44,46,48,49,51,52,53,54,55,56,57,58,59,20,60,61,62,63,67,68,69,70,71,64,65];
+const classOrder = [1,2,35,36,37,38,39,40,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31,32,33,34,50,41,42,45,66,43,44,46,48,49,51,52,53,54,55,56,57,58,59,20,60,61,62,63,67,68,69,70,64,65,71];
 const totalClasses = classOrder.length;
 
 // Update chapter colors based on completion
@@ -13993,7 +13957,8 @@ window.addEventListener('DOMContentLoaded', function() {
   };
   const isDone = n => { const s = stats(n); return !s || s.done === s.total; };
   const label = n => { const l = document.querySelector('nav a[onclick="goToClass(' + n + ')"]'); return l && l.firstChild ? l.firstChild.textContent.trim() : 'Chapter ' + n; };
-  const chapters = () => classOrder.filter(n => n !== 64 && n !== 65);
+  const REFERENCE = [64, 65, 71];   // cheat sheets and reference pages are not chapters
+  const chapters = () => classOrder.filter(n => !REFERENCE.includes(n));
   function pick() {
     const list = chapters();
     const last = parseInt(localStorage.getItem(LAST) || '0', 10);
@@ -14023,7 +13988,7 @@ window.addEventListener('DOMContentLoaded', function() {
     if (cb && cb.type === 'checkbox' && cb.checked) {
       const card = cb.closest('.lesson-card');
       const m = card && /^class(\d+)$/.exec(card.id);
-      if (m && cb.closest('.checklist') && parseInt(m[1], 10) !== 64 && parseInt(m[1], 10) !== 65) localStorage.setItem(LAST, m[1]);
+      if (m && cb.closest('.checklist') && !REFERENCE.includes(parseInt(m[1], 10))) localStorage.setItem(LAST, m[1]);
     }
     setTimeout(refresh, 80);
   });
