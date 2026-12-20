@@ -1,4 +1,4 @@
-# introduction.md
+# memory.md
 
 Read this first in a new chat. It is short on purpose: this repository is **public**, so no personal details are kept here.
 
@@ -15,4 +15,4 @@ French-Notes: the owner's French study site (GitHub Pages) with class notes, a p
 
 ## Where to read next
 - `context.md` (what the site does and the open items), then `README.md`.
-- The owner's **private** notes (devices, history, state, to-do list) live in a separate private repository named `vault-01`. If it is attached to this chat, also read its `introduction.md`. If it is not attached, ask the owner to attach it. Never copy anything from it into this repository.
+- The owner's **private** notes (devices, history, state, to-do list) live in a separate private repository named `vault-01`. If it is attached to this chat, also read its `memory.md`. If it is not attached, ask the owner to attach it. Never copy anything from it into this repository.
