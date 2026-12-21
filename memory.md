@@ -1,6 +1,6 @@
 # memory.md
 
-Read this first in a new chat. Last updated 2026-12-20. It is short on purpose (keep it to one screen; long history stays in the other files and is read only when needed): this repository is **public**, so no personal details are kept here.
+Read this first in a new chat. Last updated 2026-12-21. It is short on purpose (keep it to one screen; long history stays in the other files and is read only when needed): this repository is **public**, so no personal details are kept here.
 
 ## What this project is
 French-Notes: the owner's French study site (GitHub Pages) with class notes, a plan page and word lists.
@@ -15,6 +15,10 @@ French-Notes: the owner's French study site (GitHub Pages) with class notes, a p
 - **At the end of every task, update this file** (state, open items, the date). The owner should never have to ask. Mark facts older than a month "check first".
 - Save tokens: ask one or two questions before a big build and build only the smallest first step; give one short command per line and say which system it is for (Windows or Bazzite) and which folder to run it in; mark anything unverified; do not read very large history files whole, search them.
 - Only the `main` branch is used. Never put secrets, keys, pairing codes, addresses, videos or personal data in this repository.
+
+## Raw class material (B1 and later)
+- Raw files (videos, SRT files, PDFs, Word files) stay on the owner's computer in the git-ignored `B1/` folder (`.gitignore` has `/B1/`). Never commit them; only processed notes go into the site.
+- Cloud sessions could not read the owner's local folders on 2026-12-21 (check first, this may change). Text, PDF and Word files reach Claude as chat attachments; a video must be turned into an `.srt` file first.
 
 ## Where to read next
 - `context.md` (what the site does and the open items), then `README.md`.
