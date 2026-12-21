@@ -108,6 +108,9 @@
      section, sit at the END of `classOrder` (after the A2 chapters), have no
      checkboxes (a "Copy for Gemini" practice button is optional), and must be listed in the `REFERENCE` array
      (search `const REFERENCE =`) so "Continue studying" skips them. To add a
+     B1 revision pages (72, 73, ...) follow the same rules but live in the nav's
+     `.level-content.b1` ("B1 Revision") section, use `lesson-card cheat cheat-b1`
+     and are also in `REFERENCE`.
      new reference page: new card with class `lesson-card cheat cheat-ref`,
      a link in `.level-content.ref`, its number at the end of `classOrder`
      and in `REFERENCE`.
@@ -726,6 +729,16 @@
   .cheat-ref .note { background: #e0f2f1 !important; border-left: 4px solid #00695c !important; }
   .cheat-ref h3, .cheat-ref h4 { color: #00695c; border-bottom-color: #80cbc4; }
   .level-content.ref a.cs-link { margin-top: 0; }
+  /* B1 revision pages: amber */
+  nav a.cs-b1 { background: #fff3e0; color: #e65100; border: 2px solid #e65100; }
+  nav a.cs-b1.active { background: #e65100; color: #fff; }
+  .lesson-card.cheat-b1 .lesson-header { background: #e65100; }
+  .lesson-card.cheat-b1 .topic { font-style: normal; }
+  .cheat-b1 th { background: #e65100 !important; color: #fff !important; }
+  .cheat-b1 .note { background: #fff3e0 !important; border-left: 4px solid #e65100 !important; }
+  .cheat-b1 h3, .cheat-b1 h4 { color: #e65100; border-bottom-color: #ffcc80; }
+  .lesson-card.cheat-b1 table { min-width: 0; }
+  .level-content.b1 a.cs-link { margin-top: 0; }
   .cs-from { margin: 22px 0 -6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #667; }
   .cs-from a { color: inherit; text-decoration: underline dotted; }
   .cs-ptr { font-size: 13px; background: #f3e5f5; border-left: 4px solid #6a1b9a; }
@@ -960,6 +973,11 @@
       <a href="#" class="cs-link cs-a1" onclick="goToClass(64)">📌 A1 Cheat Sheet</a>
       <a href="#" class="cs-link cs-a2" onclick="goToClass(65)">📌 A2 Cheat Sheet</a>
       <a href="#" class="cs-link cs-ref" onclick="goToClass(71)">📌 Tenses at a Glance</a>
+    </div>
+    <button class="level-btn" onclick="toggleLevel(this, 'b1')" style="background: #fff3e0; color: #e65100; border: 2px solid #e65100;">📘 B1 Revision</button>
+    <div class="level-content b1" style="display: none;">
+      <a href="#" class="cs-link cs-b1" onclick="goToClass(72)">📘 Family, Love &amp; Relations</a>
+      <a href="#" class="cs-link cs-b1" onclick="goToClass(73)">📘 Friendship</a>
     </div>
   </div>
 </nav>
@@ -12915,6 +12933,258 @@
   <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Back to Top</button>
 </div>
 
+<!-- ===================== CLASS 72: FAMILY, LOVE & HUMAN RELATIONS (B1 REVISION PAGE) ===================== -->
+<div class="lesson-card cheat cheat-b1" id="class72">
+  <div class="lesson-header">
+    <h2>📘 Family, Love & Human Relations <span class="date">— B1 vocabulary</span></h2>
+  </div>
+
+  <p class="topic">B1 vocabulary revision: the stages of life, family members, love, human relations and family life. Words come from the class list; the notes and example sentences are mine.</p>
+
+  <h3>1️⃣ Stages of Life</h3>
+  <div class="note">
+  <em>grandir</em> is a regular 2nd-group verb (<em>j'ai grandi</em>). <em>naître</em> is irregular and uses <em>être</em> in the passé composé: <em>je suis né(e)</em>.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">les moments de la vie</span></td><td>the stages / moments of life</td></tr>
+  <tr><td><span class="fr">l'enfance (f.)</span></td><td>childhood</td></tr>
+  <tr><td><span class="fr">l'adolescence (f.)</span></td><td>adolescence</td></tr>
+  <tr><td><span class="fr">la génération</span></td><td>generation</td></tr>
+  <tr><td><span class="fr">les anciens = les aînés</span></td><td>the elders / older generations</td></tr>
+  <tr><td><span class="fr">grandir</span></td><td>to grow up</td></tr>
+  <tr><td><span class="fr">naître</span></td><td>to be born</td></tr>
+  <tr><td><span class="fr">la maison de retraite</span></td><td>retirement home / nursing home</td></tr>
+  </table>
+</div>
+  <h3>2️⃣ Family Members</h3>
+  <div class="note">
+  <em>La fratrie</em> = brothers and sisters together. <em>Mamie</em> and <em>papi</em> are the friendly everyday words. <em>Beau-père / belle-mère</em> can mean <strong>in-law</strong> or <strong>step-parent</strong>: the context tells you which.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">le frère, la sœur = la fratrie</span></td><td>the brother, the sister = the siblings</td></tr>
+  <tr><td><span class="fr">le/la cousin(e)</span></td><td>the cousin</td></tr>
+  <tr><td><span class="fr">l'oncle (m.), la tante</span></td><td>the uncle, the aunt</td></tr>
+  <tr><td><span class="fr">le neveu, la nièce</span></td><td>the nephew, the niece</td></tr>
+  <tr><td><span class="fr">la grand-mère = la mamie</span></td><td>the grandmother = grandma / granny</td></tr>
+  <tr><td><span class="fr">le grand-père = le papi ; les grands-parents</span></td><td>the grandfather = grandpa / granddad ; the grandparents</td></tr>
+  <tr><td><span class="fr">le petit-fils, la petite-fille = les petits-enfants</span></td><td>the grandson, the granddaughter = the grandchildren</td></tr>
+  <tr><td><span class="fr">l'arrière-petit-fils, l'arrière-petite-fille = les arrière-petits-enfants</span></td><td>the great-grandson, the great-granddaughter = the great-grandchildren</td></tr>
+  <tr><td><span class="fr">le beau-père, la belle-mère = la belle-famille</span></td><td>the father-in-law / stepfather, the mother-in-law / stepmother = the in-laws / stepfamily</td></tr>
+  <tr><td><span class="fr">le gendre, la belle-fille</span></td><td>the son-in-law, the daughter-in-law</td></tr>
+  <tr><td><span class="fr">les membres de la famille</span></td><td>family members</td></tr>
+  </table>
+</div>
+  <h3>3️⃣ Love</h3>
+  <div class="note">
+  <em>Tomber amoureux de</em> + person: <em>Il est tombé amoureux de Léa.</em> <em>Être fleur bleue</em> (literally "to be a blue flower") means to be sentimental. <em>Se séduire</em> is reciprocal: they attract each other.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">l'amour</span></td><td>love</td></tr>
+  <tr><td><span class="fr">l'âme sœur (f.)</span></td><td>soulmate</td></tr>
+  <tr><td><span class="fr">(tomber) amoureux, amoureuse</span></td><td>to fall in love ; in love</td></tr>
+  <tr><td><span class="fr">l'être aimé</span></td><td>the loved one / beloved</td></tr>
+  <tr><td><span class="fr">être romantique = être fleur bleue</span></td><td>to be romantic / sentimental</td></tr>
+  <tr><td><span class="fr">les histoires de cœur</span></td><td>love affairs / matters of the heart</td></tr>
+  <tr><td><span class="fr">s'amouracher</span></td><td>to become infatuated (with)</td></tr>
+  <tr><td><span class="fr">(se) séduire</span></td><td>to seduce / to attract each other</td></tr>
+  <tr><td><span class="fr">trouver l'amour</span></td><td>to find love</td></tr>
+  </table>
+</div>
+  <h3>4️⃣ Human Relations</h3>
+  <div class="note">
+  <em>Se remettre</em> and <em>(se) trahir</em> are reflexive: they use <em>être</em> in the passé composé (<em>il s'est remis</em>, <em>ils se sont trahis</em>). Say <em>remonter le moral à quelqu'un</em>.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">les relations humaines</span></td><td>human relationships</td></tr>
+  <tr><td><span class="fr">attachant(e)</span></td><td>endearing / lovable</td></tr>
+  <tr><td><span class="fr">débattre</span></td><td>to debate</td></tr>
+  <tr><td><span class="fr">l'échec (m.)</span></td><td>failure</td></tr>
+  <tr><td><span class="fr">jaloux, jalouse</span></td><td>jealous</td></tr>
+  <tr><td><span class="fr">juger</span></td><td>to judge</td></tr>
+  <tr><td><span class="fr">la passion</span></td><td>passion</td></tr>
+  <tr><td><span class="fr">ravi(e)</span></td><td>delighted</td></tr>
+  <tr><td><span class="fr">remonter le moral</span></td><td>to cheer someone up / lift someone's spirits</td></tr>
+  <tr><td><span class="fr">se remettre</span></td><td>to recover / get over something</td></tr>
+  <tr><td><span class="fr">(se) trahir</span></td><td>to betray / to betray each other</td></tr>
+  <tr><td><span class="fr">voyeur, voyeuse</span></td><td>voyeur</td></tr>
+  </table>
+</div>
+  <h3>5️⃣ Family Life and Couples</h3>
+  <div class="note">
+  <em>Se marier avec</em> and <em>se fiancer avec</em> + person. <em>Tomber enceinte</em> = to become pregnant (an event); <em>être enceinte</em> = to be pregnant (a state). <em>La tribu</em> is an informal word for a big family.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">les relations familiales</span></td><td>family relationships</td></tr>
+  <tr><td><span class="fr">se marier</span></td><td>to get married</td></tr>
+  <tr><td><span class="fr">se fiancer</span></td><td>to get engaged</td></tr>
+  <tr><td><span class="fr">le divorce</span></td><td>divorce</td></tr>
+  <tr><td><span class="fr">la séparation</span></td><td>separation / breakup</td></tr>
+  <tr><td><span class="fr">être seul(e) ≠ en couple</span></td><td>to be single ≠ to be in a relationship</td></tr>
+  <tr><td><span class="fr">la famille nombreuse</span></td><td>a large family</td></tr>
+  <tr><td><span class="fr">tomber / être enceinte</span></td><td>to become pregnant / to be pregnant</td></tr>
+  <tr><td><span class="fr">la tribu</span></td><td>the clan / the family (informal)</td></tr>
+  </table>
+</div>
+  <h3>6️⃣ Use Them in Sentences</h3>
+  <div class="note">
+  Short example sentences in my own words, to see the words at work. Say them aloud, then change one word.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">Mon grand-père vit à la maison de retraite depuis deux ans.</span></td><td>My grandfather has lived in the retirement home for two years.</td></tr>
+  <tr><td><span class="fr">Nous sommes une famille nombreuse : j'ai quatre frères et sœurs.</span></td><td>We are a large family: I have four brothers and sisters.</td></tr>
+  <tr><td><span class="fr">Mes parents se sont mariés en 1998 et ils ne se sont jamais séparés.</span></td><td>My parents got married in 1998 and they never split up.</td></tr>
+  <tr><td><span class="fr">Elle a trouvé l'âme sœur à trente ans.</span></td><td>She found her soulmate at thirty.</td></tr>
+  <tr><td><span class="fr">Ma belle-mère est très attachante.</span></td><td>My mother-in-law is very endearing.</td></tr>
+  <tr><td><span class="fr">Il est jaloux de son frère.</span></td><td>He is jealous of his brother.</td></tr>
+  <tr><td><span class="fr">Quand je suis triste, mon cousin me remonte le moral.</span></td><td>When I am sad, my cousin cheers me up.</td></tr>
+  <tr><td><span class="fr">Après son échec, il a mis du temps à se remettre.</span></td><td>After his failure, it took him a while to recover.</td></tr>
+  <tr><td><span class="fr">Ils se sont fiancés en été.</span></td><td>They got engaged in summer.</td></tr>
+  </table>
+</div>
+  <h3>🤖 Practice with Gemini</h3>
+  <div class="note">
+  Copy this page and a practice prompt to Gemini. It will quiz you on the words. This is an optional extra: there is nothing to tick on this page.
+  </div>
+  <div class="gem-bottom"><button class="copy-btn" onclick="mergeClassAndPrompt(this, '📚 COMPLETE SITE FEATURES &amp; HOW TO USE THEM\n═════════════════════════════════════════\n\n✅ INTERACTIVE CHECKLISTS:\n• 💚 GREEN CHECKBOXES: Light green unchecked, dark green when mastered\n• 📊 PROGRESS BAR: Shows % complete at top\n• 📈 COUNTER: Displays &quot;X / Y done&quot;\n• 💙 BLUE TEXT: A2 checklists in blue (#1565c0), fades to gray + strikethrough once checked\n• ⚪ SMOOTH ANIMATIONS: Fade to gray when checked\n\n🎓 LEVEL COMPLETION BADGES:\n• Shows 🎓 on A2 button when all A2 classes are 100% complete\n\n📖 LEARNING CONTENT:\n• 🔊 AUDIO BUTTONS for explanations\n• 📝 PRACTICE TABLES with examples\n• 📋 EXPANDABLE SECTIONS\n\n🚀 LEARNING STRATEGY:\n• ✅ CHECKLIST ITEMS SIT RIGHT AFTER THEIR OWN TOPIC: read a topic\'s content, check its item(s), then move to the next topic\n• 📌 One general &quot;Overall Mastery&quot; item stays at the very bottom\n• 💡 ALWAYS GIVE A CONCRETE EXAMPLE: never ask or explain a grammar point in the abstract (e.g. don\'t just ask “is this word feminine or masculine?” with no context). Every explanation and every question needs a real French sentence attached, so I can see how it is actually used - grammar rules alone are useless to me without seeing them in a sentence I could really say.\n• 🎯 CHECK ONLY WHEN YOU UNDERSTAND\n• 💾 AUTO-SAVE with localStorage\n• 🎤 BEFORE ANY SPEAKING/PRONUNCIATION PRACTICE: ask me to turn on your voice/speaking mode first (tap the mic/voice icon in Gemini), so you can actually hear me say the words out loud\n• 🌐 ALWAYS EXPLAIN IN ENGLISH: keep every explanation, correction, hint and instruction in English, even when I answer in French or the lesson text is in French. Only French examples and my own French answers stay in French. Never switch your explanations to French unless I ask for it.\n• 🚫 DURING THE EXAM: never tell me to check off a box or go back to the website - that interrupts my focus mid-test. Just keep testing me straight through both passes. The checklist is something I handle myself afterward, not something you should mention or prompt while I am being tested.\n• 📝 MAKE THE EXAM THOROUGH: ask at least 2-3 questions per topic, not just one - a 4-5 question exam is too short. Mix it up: fill-in-the-blank, translate a sentence, build your own sentence, correct a mistake. Give me example sentences alongside your questions so I have a model to work from, not just a bare question.\n• ✅ GRADE CAREFULLY, DON\'T JUST MOVE ON: before saying &quot;Correct&quot;, compare what I said word-for-word against the actual expected answer - a fragment, a partial sentence, or something that only reuses one or two words from the question is NOT correct, even if it sounds close. If I say &quot;I don\'t know&quot;, skip the question, or give an incomplete/wrong answer, do NOT silently move to the next question - tell me the correct answer, then ask me to repeat it back correctly myself, and only move on once I\'ve actually said the right answer out loud or in writing.\n• 🏁 RUN THE EXAM TWICE: first pass with typed answers — when I finish, say &quot;Well done! Now turn on voice mode and let\'s do this exam again, out loud this time.&quot; Second pass with spoken answers — only once I finish THAT, say &quot;Excellent ✅ You are done here, go back to next lesson.&quot;\n\n═════════════════════════════════════════\n\nTEACH ME SLOWLY\n\nThis page is a B1 vocabulary revision list (French and English): Family, Love & Human Relations.\n\n1️⃣ Stages of Life: les moments de la vie = the stages / moments of life; l\'enfance (f.) = childhood; l\'adolescence (f.) = adolescence; la génération = generation; les anciens = les aînés = the elders / older generations; grandir = to grow up; naître = to be born; la maison de retraite = retirement home / nursing home\n\n2️⃣ Family Members: le frère, la sœur = la fratrie = the brother, the sister = the siblings; le/la cousin(e) = the cousin; l\'oncle (m.), la tante = the uncle, the aunt; le neveu, la nièce = the nephew, the niece; la grand-mère = la mamie = the grandmother = grandma / granny; le grand-père = le papi ; les grands-parents = the grandfather = grandpa / granddad ; the grandparents; le petit-fils, la petite-fille = les petits-enfants = the grandson, the granddaughter = the grandchildren; l\'arrière-petit-fils, l\'arrière-petite-fille = les arrière-petits-enfants = the great-grandson, the great-granddaughter = the great-grandchildren; le beau-père, la belle-mère = la belle-famille = the father-in-law / stepfather, the mother-in-law / stepmother = the in-laws / stepfamily; le gendre, la belle-fille = the son-in-law, the daughter-in-law; les membres de la famille = family members\n\n3️⃣ Love: l\'amour = love; l\'âme sœur (f.) = soulmate; (tomber) amoureux, amoureuse = to fall in love ; in love; l\'être aimé = the loved one / beloved; être romantique = être fleur bleue = to be romantic / sentimental; les histoires de cœur = love affairs / matters of the heart; s\'amouracher = to become infatuated (with); (se) séduire = to seduce / to attract each other; trouver l\'amour = to find love\n\n4️⃣ Human Relations: les relations humaines = human relationships; attachant(e) = endearing / lovable; débattre = to debate; l\'échec (m.) = failure; jaloux, jalouse = jealous; juger = to judge; la passion = passion; ravi(e) = delighted; remonter le moral = to cheer someone up / lift someone\'s spirits; se remettre = to recover / get over something; (se) trahir = to betray / to betray each other; voyeur, voyeuse = voyeur\n\n5️⃣ Family Life and Couples: les relations familiales = family relationships; se marier = to get married; se fiancer = to get engaged; le divorce = divorce; la séparation = separation / breakup; être seul(e) ≠ en couple = to be single ≠ to be in a relationship; la famille nombreuse = a large family; tomber / être enceinte = to become pregnant / to be pregnant; la tribu = the clan / the family (informal)\n\n6️⃣ Use Them in Sentences: Mon grand-père vit à la maison de retraite depuis deux ans. = My grandfather has lived in the retirement home for two years.; Nous sommes une famille nombreuse : j\'ai quatre frères et sœurs. = We are a large family: I have four brothers and sisters.; Mes parents se sont mariés en 1998 et ils ne se sont jamais séparés. = My parents got married in 1998 and they never split up.; Elle a trouvé l\'âme sœur à trente ans. = She found her soulmate at thirty.; Ma belle-mère est très attachante. = My mother-in-law is very endearing.; Il est jaloux de son frère. = He is jealous of his brother.; Quand je suis triste, mon cousin me remonte le moral. = When I am sad, my cousin cheers me up.; Après son échec, il a mis du temps à se remettre. = After his failure, it took him a while to recover.; Ils se sont fiancés en été. = They got engaged in summer.\n\nAlso test me on the example sentences at the end: give me the English and I say the French.\n\nRevise this list with me section by section. For each section: (1) say the English and I answer in French, (2) say the French and I answer in English, (3) correct me strictly on spelling, accents, gender and reflexive forms. Then ask me to write 5 sentences that use at least 8 of these words and correct them. Finish with a mixed test of 15 words. Keep every explanation in English.')" style="background: #e8f5e9; color: #2e7d32; border-color: #2e7d32;">📋 Copy for Gemini</button>
+  <span class="copy-hint">Copy to Gemini for practicing</span></div>
+
+  <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Back to Top</button>
+</div>
+
+<!-- ===================== CLASS 73: FRIENDSHIP (B1 REVISION PAGE) ===================== -->
+<div class="lesson-card cheat cheat-b1" id="class73">
+  <div class="lesson-header">
+    <h2>📘 Friendship <span class="date">— B1 vocabulary</span></h2>
+  </div>
+
+  <p class="topic">B1 vocabulary revision: people around you, support, feelings and what makes a friendship. Words come from the class list; the notes and example sentences are mine.</p>
+
+  <h3>1️⃣ People Around You</h3>
+  <div class="note">
+  <em>Pote</em> is informal (like "buddy"). <em>Le proche</em> is someone close to you. <em>L'entourage</em> is everyone around you: family, friends, colleagues.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">l'ami(e)</span></td><td>friend</td></tr>
+  <tr><td><span class="fr">le/la meilleur(e) ami(e)</span></td><td>best friend</td></tr>
+  <tr><td><span class="fr">le/la pote</span></td><td>buddy / friend</td></tr>
+  <tr><td><span class="fr">la bande de potes</span></td><td>group of friends</td></tr>
+  <tr><td><span class="fr">le/la proche</span></td><td>close friend / loved one</td></tr>
+  <tr><td><span class="fr">le compagnon, la compagne</span></td><td>companion / partner</td></tr>
+  <tr><td><span class="fr">l'entourage (m.)</span></td><td>people around you / social circle</td></tr>
+  </table>
+</div>
+  <h3>2️⃣ Support</h3>
+  <div class="note">
+  <em>Tendre la main à quelqu'un</em> and <em>s'occuper de quelqu'un</em> both need the person after them. In the passé composé: <em>elle lui a tendu la main</em>.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">le soutien</span></td><td>support</td></tr>
+  <tr><td><span class="fr">avoir besoin de quelqu'un</span></td><td>to need someone</td></tr>
+  <tr><td><span class="fr">l'écoute (f.)</span></td><td>listening / attentive listening</td></tr>
+  <tr><td><span class="fr">l'empathie (f.)</span></td><td>empathy</td></tr>
+  <tr><td><span class="fr">épauler</span></td><td>to support / help</td></tr>
+  <tr><td><span class="fr">ouvrir ses bras</span></td><td>to open one's arms</td></tr>
+  <tr><td><span class="fr">partager</span></td><td>to share</td></tr>
+  <tr><td><span class="fr">réconforter</span></td><td>to comfort</td></tr>
+  <tr><td><span class="fr">s'occuper de quelqu'un</span></td><td>to take care of someone</td></tr>
+  <tr><td><span class="fr">tendre la main</span></td><td>to reach out / lend a hand</td></tr>
+  </table>
+</div>
+  <h3>3️⃣ Feelings and Perceptions</h3>
+  <div class="note">
+  <strong>Tip:</strong> <em>être</em> + past participle gives a state, and the participle agrees with the subject: <em>elle est isolée</em>, <em>ils sont mis de côté</em>. <em>Tendre</em> is an adjective here (tender); as a verb it is <em>tendre la main</em>.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">amical(e)</span></td><td>friendly</td></tr>
+  <tr><td><span class="fr">la joie</span></td><td>joy</td></tr>
+  <tr><td><span class="fr">l'espoir (m.)</span></td><td>hope</td></tr>
+  <tr><td><span class="fr">l'attraction pour quelqu'un</span></td><td>attraction to someone</td></tr>
+  <tr><td><span class="fr">tendre</span></td><td>tender</td></tr>
+  <tr><td><span class="fr">le chagrin</span></td><td>sorrow / heartache</td></tr>
+  <tr><td><span class="fr">la peine</span></td><td>sadness / pain</td></tr>
+  <tr><td><span class="fr">le souci</span></td><td>worry / concern</td></tr>
+  <tr><td><span class="fr">l'isolement (m.)</span></td><td>isolation</td></tr>
+  <tr><td><span class="fr">être intégré(e) (dans un groupe)</span></td><td>to be included / integrated (in a group)</td></tr>
+  <tr><td><span class="fr">être isolé(e)</span></td><td>to be isolated</td></tr>
+  <tr><td><span class="fr">être mis(e) de côté</span></td><td>to be left out / sidelined</td></tr>
+  <tr><td><span class="fr">être moqué(e)</span></td><td>to be made fun of / mocked</td></tr>
+  <tr><td><span class="fr">se moquer de</span></td><td>to make fun of</td></tr>
+  <tr><td><span class="fr">se sentir seul(e)</span></td><td>to feel alone</td></tr>
+  </table>
+</div>
+  <h3>4️⃣ Friendship</h3>
+  <div class="note">
+  Many of these are set phrases: <em>partager</em> (le quotidien, des bons moments), <em>passer du temps</em>, <em>rire de</em> (rire des mêmes choses), <em>se faire</em> (des ami(e)s, peur). Learn the whole phrase, not only the verb.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">l'amitié</span></td><td>friendship</td></tr>
+  <tr><td><span class="fr">se faire des ami(e)s</span></td><td>to make friends</td></tr>
+  <tr><td><span class="fr">briser la glace</span></td><td>to break the ice</td></tr>
+  <tr><td><span class="fr">passer du temps ensemble</span></td><td>to spend time together</td></tr>
+  <tr><td><span class="fr">partager le quotidien</span></td><td>to share everyday life</td></tr>
+  <tr><td><span class="fr">partager des bons moments</span></td><td>to share good times</td></tr>
+  <tr><td><span class="fr">rire des mêmes choses</span></td><td>to laugh at the same things</td></tr>
+  <tr><td><span class="fr">pouffer</span></td><td>to giggle / snicker</td></tr>
+  <tr><td><span class="fr">se raconter des histoires</span></td><td>to tell each other stories</td></tr>
+  <tr><td><span class="fr">se faire peur</span></td><td>to scare each other / scare oneself</td></tr>
+  <tr><td><span class="fr">décrocher son téléphone</span></td><td>to pick up / answer one's phone</td></tr>
+  <tr><td><span class="fr">la différence de caractère</span></td><td>difference in personality</td></tr>
+  <tr><td><span class="fr">être complémentaire</span></td><td>to complement each other</td></tr>
+  <tr><td><span class="fr">le rapprochement</span></td><td>getting closer / rapprochement</td></tr>
+  <tr><td><span class="fr">l'engagement (m.)</span></td><td>commitment</td></tr>
+  <tr><td><span class="fr">la sincérité</span></td><td>sincerity</td></tr>
+  <tr><td><span class="fr">sceller l'amitié</span></td><td>to seal / cement the friendship</td></tr>
+  <tr><td><span class="fr">le tabou</span></td><td>taboo</td></tr>
+  </table>
+</div>
+  <h3>5️⃣ Use Them in Sentences</h3>
+  <div class="note">
+  Short example sentences in my own words. Say them aloud, then change one word.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Français</th><th>English</th></tr>
+  <tr><td><span class="fr">Marc est mon meilleur ami depuis l'enfance.</span></td><td>Marc has been my best friend since childhood.</td></tr>
+  <tr><td><span class="fr">Au début, j'étais timide, mais j'ai vite brisé la glace.</span></td><td>At first I was shy, but I quickly broke the ice.</td></tr>
+  <tr><td><span class="fr">Merci pour ton écoute : j'avais vraiment besoin de quelqu'un.</span></td><td>Thanks for listening: I really needed someone.</td></tr>
+  <tr><td><span class="fr">Elle a tendu la main à sa voisine.</span></td><td>She reached out to her neighbour.</td></tr>
+  <tr><td><span class="fr">Après son déménagement, il s'est senti seul.</span></td><td>After moving, he felt alone.</td></tr>
+  <tr><td><span class="fr">Nous partageons le quotidien depuis deux ans.</span></td><td>We have shared everyday life for two years.</td></tr>
+  <tr><td><span class="fr">Avec lui, on rit des mêmes choses.</span></td><td>With him, we laugh at the same things.</td></tr>
+  <tr><td><span class="fr">Dans ce groupe, personne n'est mis de côté.</span></td><td>In this group, nobody is left out.</td></tr>
+  <tr><td><span class="fr">Ils ont scellé leur amitié autour d'un repas.</span></td><td>They sealed their friendship over a meal.</td></tr>
+  </table>
+</div>
+  <h3>🤖 Practice with Gemini</h3>
+  <div class="note">
+  Copy this page and a practice prompt to Gemini. It will quiz you on the words. This is an optional extra: there is nothing to tick on this page.
+  </div>
+  <div class="gem-bottom"><button class="copy-btn" onclick="mergeClassAndPrompt(this, '📚 COMPLETE SITE FEATURES &amp; HOW TO USE THEM\n═════════════════════════════════════════\n\n✅ INTERACTIVE CHECKLISTS:\n• 💚 GREEN CHECKBOXES: Light green unchecked, dark green when mastered\n• 📊 PROGRESS BAR: Shows % complete at top\n• 📈 COUNTER: Displays &quot;X / Y done&quot;\n• 💙 BLUE TEXT: A2 checklists in blue (#1565c0), fades to gray + strikethrough once checked\n• ⚪ SMOOTH ANIMATIONS: Fade to gray when checked\n\n🎓 LEVEL COMPLETION BADGES:\n• Shows 🎓 on A2 button when all A2 classes are 100% complete\n\n📖 LEARNING CONTENT:\n• 🔊 AUDIO BUTTONS for explanations\n• 📝 PRACTICE TABLES with examples\n• 📋 EXPANDABLE SECTIONS\n\n🚀 LEARNING STRATEGY:\n• ✅ CHECKLIST ITEMS SIT RIGHT AFTER THEIR OWN TOPIC: read a topic\'s content, check its item(s), then move to the next topic\n• 📌 One general &quot;Overall Mastery&quot; item stays at the very bottom\n• 💡 ALWAYS GIVE A CONCRETE EXAMPLE: never ask or explain a grammar point in the abstract (e.g. don\'t just ask “is this word feminine or masculine?” with no context). Every explanation and every question needs a real French sentence attached, so I can see how it is actually used - grammar rules alone are useless to me without seeing them in a sentence I could really say.\n• 🎯 CHECK ONLY WHEN YOU UNDERSTAND\n• 💾 AUTO-SAVE with localStorage\n• 🎤 BEFORE ANY SPEAKING/PRONUNCIATION PRACTICE: ask me to turn on your voice/speaking mode first (tap the mic/voice icon in Gemini), so you can actually hear me say the words out loud\n• 🌐 ALWAYS EXPLAIN IN ENGLISH: keep every explanation, correction, hint and instruction in English, even when I answer in French or the lesson text is in French. Only French examples and my own French answers stay in French. Never switch your explanations to French unless I ask for it.\n• 🚫 DURING THE EXAM: never tell me to check off a box or go back to the website - that interrupts my focus mid-test. Just keep testing me straight through both passes. The checklist is something I handle myself afterward, not something you should mention or prompt while I am being tested.\n• 📝 MAKE THE EXAM THOROUGH: ask at least 2-3 questions per topic, not just one - a 4-5 question exam is too short. Mix it up: fill-in-the-blank, translate a sentence, build your own sentence, correct a mistake. Give me example sentences alongside your questions so I have a model to work from, not just a bare question.\n• ✅ GRADE CAREFULLY, DON\'T JUST MOVE ON: before saying &quot;Correct&quot;, compare what I said word-for-word against the actual expected answer - a fragment, a partial sentence, or something that only reuses one or two words from the question is NOT correct, even if it sounds close. If I say &quot;I don\'t know&quot;, skip the question, or give an incomplete/wrong answer, do NOT silently move to the next question - tell me the correct answer, then ask me to repeat it back correctly myself, and only move on once I\'ve actually said the right answer out loud or in writing.\n• 🏁 RUN THE EXAM TWICE: first pass with typed answers — when I finish, say &quot;Well done! Now turn on voice mode and let\'s do this exam again, out loud this time.&quot; Second pass with spoken answers — only once I finish THAT, say &quot;Excellent ✅ You are done here, go back to next lesson.&quot;\n\n═════════════════════════════════════════\n\nTEACH ME SLOWLY\n\nThis page is a B1 vocabulary revision list (French and English): Friendship.\n\n1️⃣ People Around You: l\'ami(e) = friend; le/la meilleur(e) ami(e) = best friend; le/la pote = buddy / friend; la bande de potes = group of friends; le/la proche = close friend / loved one; le compagnon, la compagne = companion / partner; l\'entourage (m.) = people around you / social circle\n\n2️⃣ Support: le soutien = support; avoir besoin de quelqu\'un = to need someone; l\'écoute (f.) = listening / attentive listening; l\'empathie (f.) = empathy; épauler = to support / help; ouvrir ses bras = to open one\'s arms; partager = to share; réconforter = to comfort; s\'occuper de quelqu\'un = to take care of someone; tendre la main = to reach out / lend a hand\n\n3️⃣ Feelings and Perceptions: amical(e) = friendly; la joie = joy; l\'espoir (m.) = hope; l\'attraction pour quelqu\'un = attraction to someone; tendre = tender; le chagrin = sorrow / heartache; la peine = sadness / pain; le souci = worry / concern; l\'isolement (m.) = isolation; être intégré(e) (dans un groupe) = to be included / integrated (in a group); être isolé(e) = to be isolated; être mis(e) de côté = to be left out / sidelined; être moqué(e) = to be made fun of / mocked; se moquer de = to make fun of; se sentir seul(e) = to feel alone\n\n4️⃣ Friendship: l\'amitié = friendship; se faire des ami(e)s = to make friends; briser la glace = to break the ice; passer du temps ensemble = to spend time together; partager le quotidien = to share everyday life; partager des bons moments = to share good times; rire des mêmes choses = to laugh at the same things; pouffer = to giggle / snicker; se raconter des histoires = to tell each other stories; se faire peur = to scare each other / scare oneself; décrocher son téléphone = to pick up / answer one\'s phone; la différence de caractère = difference in personality; être complémentaire = to complement each other; le rapprochement = getting closer / rapprochement; l\'engagement (m.) = commitment; la sincérité = sincerity; sceller l\'amitié = to seal / cement the friendship; le tabou = taboo\n\n5️⃣ Use Them in Sentences: Marc est mon meilleur ami depuis l\'enfance. = Marc has been my best friend since childhood.; Au début, j\'étais timide, mais j\'ai vite brisé la glace. = At first I was shy, but I quickly broke the ice.; Merci pour ton écoute : j\'avais vraiment besoin de quelqu\'un. = Thanks for listening: I really needed someone.; Elle a tendu la main à sa voisine. = She reached out to her neighbour.; Après son déménagement, il s\'est senti seul. = After moving, he felt alone.; Nous partageons le quotidien depuis deux ans. = We have shared everyday life for two years.; Avec lui, on rit des mêmes choses. = With him, we laugh at the same things.; Dans ce groupe, personne n\'est mis de côté. = In this group, nobody is left out.; Ils ont scellé leur amitié autour d\'un repas. = They sealed their friendship over a meal.\n\nAlso test me on the example sentences at the end: give me the English and I say the French.\n\nRevise this list with me section by section. For each section: (1) say the English and I answer in French, (2) say the French and I answer in English, (3) correct me strictly on spelling, accents, gender and reflexive forms. Then ask me to write 5 sentences that use at least 8 of these words and correct them. Finish with a mixed test of 15 words. Keep every explanation in English.')" style="background: #e8f5e9; color: #2e7d32; border-color: #2e7d32;">📋 Copy for Gemini</button>
+  <span class="copy-hint">Copy to Gemini for practicing</span></div>
+
+  <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Back to Top</button>
+</div>
+
 <footer class="site-credits">
   <p class="credits-name">Made by <strong>Aswin K Santhosh</strong></p>
   <p id="coffeeWrap" hidden><a id="coffeeBtn" class="coffee-btn" href="#" target="_blank" rel="noopener">☕ Buy me a coffee</a></p>
@@ -13071,7 +13341,7 @@
 let currentClass = 1;
 // Real class numbers in order. There is no class 24 (renumbered away), so
 // navigation must walk this list instead of assuming a contiguous 1..N range.
-const classOrder = [1,2,35,36,37,38,39,40,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31,32,33,34,50,41,42,45,66,43,44,46,48,49,51,52,53,54,55,56,57,58,59,20,60,61,62,63,67,68,69,70,64,65,71];
+const classOrder = [1,2,35,36,37,38,39,40,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31,32,33,34,50,41,42,45,66,43,44,46,48,49,51,52,53,54,55,56,57,58,59,20,60,61,62,63,67,68,69,70,64,65,71,72,73];
 const totalClasses = classOrder.length;
 
 // Update chapter colors based on completion
@@ -13679,7 +13949,7 @@ window.addEventListener('DOMContentLoaded', function() {
       const label = link && link.firstChild ? link.firstChild.textContent.trim() : '';
       const h2 = card.querySelector('h2');
       const title = (h2 ? h2.firstChild.textContent : label).replace(/\s+/g, ' ').trim() || label;
-      const lvl = link && link.classList.contains('cs-link') ? '' : (link && link.closest('.level-content') && link.closest('.level-content').classList.contains('a2') ? 'A2' : 'A1');
+      const lvl = link && link.classList.contains('cs-b1') ? 'B1' : link && link.classList.contains('cs-link') ? '' : (link && link.closest('.level-content') && link.closest('.level-content').classList.contains('a2') ? 'A2' : 'A1');
       const text = card.textContent.replace(/\s+/g, ' ');
       index.push({ n, name: label || title, title, lvl, text, ntext: norm(text), nname: norm(label + ' ' + title) });
     });
@@ -13964,7 +14234,7 @@ window.addEventListener('DOMContentLoaded', function() {
   };
   const isDone = n => { const s = stats(n); return !s || s.done === s.total; };
   const label = n => { const l = document.querySelector('nav a[onclick="goToClass(' + n + ')"]'); return l && l.firstChild ? l.firstChild.textContent.trim() : 'Chapter ' + n; };
-  const REFERENCE = [64, 65, 71];   // cheat sheets and reference pages are not chapters
+  const REFERENCE = [64, 65, 71, 72, 73];   // cheat sheets and reference pages are not chapters
   const chapters = () => classOrder.filter(n => !REFERENCE.includes(n));
   function pick() {
     const list = chapters();

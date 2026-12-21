@@ -20,6 +20,10 @@ French-Notes: the owner's French study site (GitHub Pages) with class notes, a p
 - Raw files (videos, SRT files, PDFs, Word files) stay on the owner's computer in the git-ignored folders `RawFiles/` (current) and `B1/` (`.gitignore` has `/RawFiles/` and `/B1/`). Never commit them; only processed notes go into the site.
 - Cloud sessions could not read the owner's local folders on 2026-12-21 (check first, this may change). Text, PDF and Word files reach Claude as chat attachments; a video must be turned into an `.srt` file first.
 
+## State (2026-12-21)
+- Nav has four sections: A1, A2, Cheat Sheets & Reference (64, 65, 71) and **B1 Revision** (72 Family, Love & Relations, 73 Friendship: vocabulary pages from two class PDFs, no checkboxes, optional Gemini button). B1 grammar is finished; B1 is revision only.
+- Not processed yet (check with the owner first): the Edito B1 textbook PDFs, the 250 mp3 audio files (Claude cannot listen to audio; it needs `.srt` transcripts).
+
 ## Where to read next
 - `context.md` (what the site does and the open items), then `README.md`.
 - The owner's **private** notes (devices, history, state, to-do list) live in a separate private repository named `vault-01`. If it is attached to this chat, also read its `memory.md`. If it is not attached, ask the owner to attach it. Never copy anything from it into this repository.
