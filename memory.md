@@ -17,7 +17,7 @@ French-Notes: the owner's French study site (GitHub Pages) with class notes, a p
 - Only the `main` branch is used. Never put secrets, keys, pairing codes, addresses, videos or personal data in this repository.
 
 ## Raw class material (B1 and later)
-- Raw files (videos, SRT files, PDFs, Word files) stay on the owner's computer in the git-ignored `B1/` folder (`.gitignore` has `/B1/`). Never commit them; only processed notes go into the site.
+- Raw files (videos, SRT files, PDFs, Word files) stay on the owner's computer in the git-ignored folders `RawFiles/` (current) and `B1/` (`.gitignore` has `/RawFiles/` and `/B1/`). Never commit them; only processed notes go into the site.
 - Cloud sessions could not read the owner's local folders on 2026-12-21 (check first, this may change). Text, PDF and Word files reach Claude as chat attachments; a video must be turned into an `.srt` file first.
 
 ## Where to read next
