@@ -21,8 +21,9 @@ French-Notes: the owner's French study site (GitHub Pages) with class notes, a p
 - Cloud sessions could not read the owner's local folders on 2026-12-21 (check first, this may change). Text, PDF and Word files reach Claude as chat attachments; a video must be turned into an `.srt` file first.
 
 ## State (2026-12-21)
-- Nav has four sections: A1, A2, Cheat Sheets & Reference (64, 65, 71) and **B1 Revision** (72 to 79 so far: Edito B1 Unit 1 as two pages, then Units 2 to 7; vocabulary pages with French | English tables, no checkboxes, optional Gemini button). B1 grammar is finished; B1 is revision only. Next: Units 8 to 12 (classes 80 to 84) from the Livre vocabulary pages 120, 126, 136, 137, 142, 150, 156, 166, 172, 180, 186 (pages are read on the owner's laptop with `python C:/Users/libiu/AppData/Local/Temp/edito_extract.py`, which needs the laptop connected; the laptop dropped out on 2026-12-21 and must be reconnected with Remote Control on).
-- Not processed yet (check with the owner first): Units 8 to 12 of the Edito B1 Livre, the Cahier workbook, the 250 mp3 audio files (Claude cannot listen to audio; it needs `.srt` transcripts).
+- Nav has four sections: A1, A2, Cheat Sheets & Reference (64, 65, 71) and **B1 Revision** (72 to 84: Edito B1 Units 1 to 12 as 13 vocabulary pages with French | English tables, no checkboxes, optional Gemini button). B1 grammar is finished; B1 is revision only. Done 2026-12-21.
+- Not processed (check with the owner first): the Edito Cahier workbook (exercises), the 250 mp3 audio files (Claude cannot listen to audio; it needs `.srt` transcripts) and the Reussir DELF audio folder.
+- The owner's laptop must run `git pull --ff-only origin main` to get new pages. Raw files stay in the git-ignored `RawFiles/` on the laptop. A rule for the extraction script was added to the laptop's Claude settings by the owner, who must also switch off "Let cloud sessions use this computer" when not working.
 
 ## Where to read next
 - `context.md` (what the site does and the open items), then `README.md`.
