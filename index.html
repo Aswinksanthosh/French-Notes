@@ -739,6 +739,9 @@
   .cheat-b1 h3, .cheat-b1 h4 { color: #e65100; border-bottom-color: #ffcc80; }
   .lesson-card.cheat-b1 table { min-width: 0; }
   .level-content.b1 a.cs-link { margin-top: 0; }
+  /* Study Session: a separate page (session.html), green */
+  nav a.cs-session { background: #e8f5e9; color: #2e7d32; border: 2px solid #2e7d32; }
+  nav a.cs-session:hover { background: #2e7d32; color: #fff; }
   .cs-from { margin: 22px 0 -6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #667; }
   .cs-from a { color: inherit; text-decoration: underline dotted; }
   .cs-ptr { font-size: 13px; background: #f3e5f5; border-left: 4px solid #6a1b9a; }
@@ -990,6 +993,7 @@
       <a href="#" class="cs-link cs-b1" onclick="goToClass(83)">📘 U11 Image &amp; Personal Growth</a>
       <a href="#" class="cs-link cs-b1" onclick="goToClass(84)">📘 U12 Inclusion &amp; Citizenship</a>
     </div>
+    <a href="session.html" class="cs-link cs-session">🗣️ Study Session</a>
   </div>
 </nav>
 <button class="chapter-btn" id="nextBtn" onclick="nextChapter()" aria-label="Next chapter">→</button>

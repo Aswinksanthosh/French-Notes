@@ -6,7 +6,7 @@ Project memory for Claude Code sessions on this repo. Keep it short and generic.
 **Private memory:** `Aswinksanthosh/vault-01` → `french-notes/CONTEXT-PRIVATE.md` (full history, working rules, build scripts, backups). If it is not attached to the session, attach it with `add_repo` (push access) before big changes, read that file, and report changes there.
 
 ## What this is
-A single-file A1/A2 French study site, `index.html`, served by GitHub Pages from `main`. Side files: `plan.html` + `plan-data.js` (study plan), `cloud-sync.js` (Firebase sign-in and progress sync), `device-guard.js` (laptop banner), `private.html` (encrypted journal), `service-worker.js`, `manifest.webmanifest`.
+A single-file A1/A2 French study site, `index.html`, served by GitHub Pages from `main`. Side files: `plan.html` + `plan-data.js` (study plan), `session.html` (Study Session: paste a paragraph, tap words for meanings, hear and say them, flashcard review; own file, localStorage only), `cloud-sync.js` (Firebase sign-in and progress sync), `device-guard.js` (laptop banner), `private.html` (encrypted journal), `service-worker.js`, `manifest.webmanifest`.
 
 ## Rules for editing
 1. Read the comment block at the top of `index.html` and this file before changing anything.
