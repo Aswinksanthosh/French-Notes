@@ -61,7 +61,7 @@ function reloadOnce() {
     const t = parseInt(sessionStorage.getItem('cloud_reload_t') || '0', 10);
     if (Date.now() - t < 20000) return;
     sessionStorage.setItem('cloud_reload_t', String(Date.now()));
-  } catch (e) {}
+  } catch (e) { console.warn('Cloud sync: could not remember the last reload', e); }
   location.reload();
 }
 
@@ -109,7 +109,7 @@ function describe(k, id) {
       const lab = document.querySelector('label[for="' + id + '"]');
       if (lab) text = lab.textContent.trim().slice(0, 110);
     }
-  } catch (e) {}
+  } catch (e) { /* display only: the id is shown instead of the label */ }
   return { chapter: chapter, text: text };
 }
 function askAboutUnticks(items) {

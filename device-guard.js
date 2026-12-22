@@ -32,5 +32,5 @@
       fit(); window.addEventListener('resize', fit);
     }
     if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
-  } catch (e) {}
+  } catch (e) { console.warn('Laptop banner could not start', e); }
 })();
