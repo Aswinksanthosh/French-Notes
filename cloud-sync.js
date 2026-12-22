@@ -213,7 +213,8 @@ function buildUI() {
   panel.style.cssText = 'position:fixed;right:12px;top:56px;z-index:9999;background:#fff;color:#1b2a3a;border:1px solid #cfd8e3;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:14px;min-width:230px;font:14px/1.4 system-ui,sans-serif';
   panel.innerHTML = '<div id="acctWho" style="font-weight:700;margin-bottom:2px"></div><div id="acctStatus" style="color:#667;margin-bottom:10px"></div>' +
     '<button id="acctSync" style="width:100%;margin-bottom:6px;padding:8px;border-radius:8px;border:1px solid #cfd8e3;background:#f3f6fa;font:inherit;cursor:pointer">🔄 Sync now</button>' +
-    '<button id="acctOut" style="width:100%;padding:8px;border-radius:8px;border:1px solid #cfd8e3;background:#fff;font:inherit;cursor:pointer">Sign out</button>';
+    '<button id="acctOut" style="width:100%;padding:8px;border-radius:8px;border:1px solid #cfd8e3;background:#fff;font:inherit;cursor:pointer">Sign out</button>' +
+    '<p style="margin:10px 0 0;font-size:.78em;color:#667;line-height:1.35">🔒 Privacy: signing in stores only your study progress (ticks, plan, streaks) under your Google account ID in Google Firebase, so your devices stay in step. Nothing is shared or sold. Your private journal is encrypted on your device first. To delete your cloud copy, ask by email (contact on the home page).</p>';
   document.body.appendChild(panel);
   statusEl = panel.querySelector('#acctStatus');
   panel.querySelector('#acctSync').onclick = () => syncNow(true);
@@ -235,7 +236,7 @@ function buildUI() {
 function renderUser() {
   if (!btn) return;
   btn.textContent = user ? '👤✓' : '👤';
-  btn.title = user ? 'Signed in — tap for sync options' : 'Sign in with Google to sync';
+  btn.title = user ? 'Signed in — tap for sync options' : 'Sign in with Google to sync your progress (stored in Google Firebase)';
   if (user) { panel.querySelector('#acctWho').textContent = user.displayName || user.email; }
 }
 
