@@ -43,7 +43,17 @@
   .result .ok { color:var(--green); font-weight:700; } .result .close { color:var(--amber); font-weight:700; } .result .miss { color:var(--red); font-weight:700; text-decoration:underline wavy; }
   .result .heard { color:#555; font-size:14px; margin-top:6px; }
   .result ul { margin:6px 0 0; padding-left:20px; font-size:15px; }
-  #accents button { min-width:40px; padding:0 8px; font-size:18px; }
+  #accents button, #czAccents button { min-width:40px; padding:0 8px; font-size:18px; }
+  .czsent { font-size:21px; line-height:2.6; overflow-wrap:anywhere; margin:6px 0 10px; }
+  .blank { display:inline-block; text-align:center; font:inherit; font-weight:700; color:var(--blue); padding:2px 4px; margin:0 2px; border:0; border-bottom:2px solid var(--blue); background:#f3f7ff; border-radius:6px 6px 0 0; min-width:70px; max-width:100%; }
+  .blank:focus { outline:2px solid #90a4c4; background:#fff3a8; }
+  .blank.ok { background:#e6f4ea; border-color:var(--green); color:var(--green); }
+  .blank.close { background:#fff3e0; border-color:var(--amber); color:var(--amber); }
+  .blank.miss { background:#fdecea; border-color:var(--red); color:var(--red); }
+  .fixnote { font-size:15px; color:var(--red); font-weight:700; margin-right:4px; }
+  .bank { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
+  .chip { min-height:44px; padding:0 14px; font-size:17px; }
+  .chip.used { opacity:.35; }
   .tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   select { min-height:44px; border-radius:10px; border:1px solid #c9d3e6; padding:0 8px; font-size:15px; background:#fff; }
   table { border-collapse:collapse; width:100%; font-size:15px; }
@@ -96,6 +106,7 @@
           <select id="speed"><option value="0.55">Very slow</option><option value="0.75" selected>Slow</option><option value="1">Normal</option></select>
         </label>
         <button class="sm" id="dictBtn">✍️ Dictation</button>
+        <button class="sm" id="czBtn">🧩 Fill in blanks</button>
         <button class="sm" id="listBtn">📋 Word list</button>
         <button class="sm" id="editBtn">✏️ Edit</button>
       </div>
@@ -113,6 +124,23 @@
         <button class="pri sm" id="dCheck">✅ Check</button><button class="sm" id="dShow">👁 Show answer</button><button class="pri sm" id="dNext" hidden>Next ▶</button><button class="sm" id="dClose">Close</button>
       </div>
       <div class="result" id="dRes" hidden></div>
+    </div>
+    <div class="card" id="clozeBox" hidden>
+      <h2>🧩 Fill in the blanks <span class="hint" id="czPos"></span></h2>
+      <div class="tools">
+        <label class="muted" style="font-size:14px">Blanks
+          <select id="czLevel"><option value="few">Few</option><option value="some" selected>Some</option><option value="many">Many</option></select></label>
+        <label class="muted" style="font-size:14px">Answer
+          <select id="czMode"><option value="choose" selected>Tap the words</option><option value="type">Type the words</option></select></label>
+      </div>
+      <div class="czsent" id="czSent"></div>
+      <div class="bank" id="czBank"></div>
+      <div class="row" id="czAccents" hidden style="margin-top:0"></div>
+      <div class="row">
+        <button class="sm" id="czHear">🔊 Hear</button><button class="sm" id="czHint">💡 Hint</button>
+        <button class="pri sm" id="czCheck">✅ Check</button><button class="sm" id="czShow">👁 Show answers</button><button class="pri sm" id="czNext" hidden>Next ▶</button><button class="sm" id="czClose">Close</button>
+      </div>
+      <div class="result" id="czRes" hidden></div>
     </div>
     <div id="sentences"></div>
 
@@ -379,7 +407,7 @@
 
   /* ---------- the study view ---------- */
   function startStudy(p) {
-    cur = p; closeSheet(); hideTip(); $('dictBox').hidden = true;
+    cur = p; closeSheet(); hideTip(); $('dictBox').hidden = true; $('clozeBox').hidden = true;
     $('addBox').hidden = true; $('savedBox').hidden = true; $('study').hidden = false; $('listBox').hidden = true;
     $('studyTitle').textContent = p.title || 'Your paragraph';
     var wrap = $('sentences'); wrap.textContent = '';
@@ -580,7 +608,7 @@
     DI.list = sentencesOf(cur.text).filter(function (s) { return dtoks(s).length > 0; });
     if (!DI.list.length) { toast('There is nothing to dictate.'); return; }
     DI.i = 0; DI.got = 0; DI.total = 0; DI.missed = {}; DI.done = false;
-    $('dictBox').hidden = false; loadDict(true); $('dictBox').scrollIntoView({ behavior: 'smooth' });
+    $('clozeBox').hidden = true; $('dictBox').hidden = false; loadDict(true); $('dictBox').scrollIntoView({ behavior: 'smooth' });
   }
   function loadDict(autoplay) {
     $('dInput').value = ''; $('dRes').hidden = true; $('dNext').hidden = true; $('dCheck').hidden = false; $('dShow').hidden = false; DI.scored = false;
@@ -652,6 +680,143 @@
     $('accents').appendChild(b);
   });
 
+  /* ---------- fill in the blanks ---------- */
+  var CZ = { list: [], i: 0, got: 0, total: 0, missed: {}, inputs: [], chips: [], active: null, scored: false, checked: false };
+  function czMode() { return $('czMode').value; }
+  function czPick(sentence, level) {
+    var toks = [], m, re = new RegExp(TOKEN.source, 'gu');
+    while ((m = re.exec(sentence)) !== null) toks.push({ w: m[0], i: m.index });
+    var cand = toks.filter(function (x) { return !isElision(x.w) && x.w.replace(/[^\p{L}]/gu, '').length >= 3 && !BASIC[normKey(x.w)]; });
+    if (!cand.length) cand = toks.filter(function (x) { return !isElision(x.w) && x.w.length >= 2; });
+    var n = level === 'few' ? (toks.length >= 12 ? 2 : 1) : (level === 'many' ? Math.min(8, Math.round(cand.length * 0.55)) : Math.min(5, Math.round(cand.length * 0.3)));
+    n = Math.max(1, Math.min(n, cand.length));
+    var chosen = shuffle(cand.slice()).slice(0, n), set = {};
+    chosen.forEach(function (x) { set[x.i] = 1; });
+    return { toks: toks, set: set };
+  }
+  function czSentences() { return sentencesOf(cur.text).filter(function (s) { return (s.match(TOKEN) || []).some(function (w) { return !isElision(w) && w.length >= 2; }); }); }
+  function startCloze() {
+    if (!cur) return;
+    CZ.list = czSentences(); if (!CZ.list.length) { toast('There is nothing to practise.'); return; }
+    CZ.i = 0; CZ.got = 0; CZ.total = 0; CZ.missed = {};
+    $('dictBox').hidden = true; $('clozeBox').hidden = false; loadCloze(); $('clozeBox').scrollIntoView({ behavior: 'smooth' });
+  }
+  function loadCloze() {
+    var s = CZ.list[CZ.i], pick = czPick(s, $('czLevel').value), box = $('czSent'), mode = czMode(), last = 0;
+    box.textContent = ''; $('czBank').textContent = ''; $('czRes').hidden = true; $('czNext').hidden = true;
+    ['czCheck', 'czShow', 'czHint', 'czHear'].forEach(function (id) { $(id).hidden = false; });
+    CZ.inputs = []; CZ.chips = []; CZ.active = null; CZ.scored = false; CZ.checked = false;
+    $('czPos').textContent = 'Sentence ' + (CZ.i + 1) + ' of ' + CZ.list.length;
+    pick.toks.forEach(function (x) {
+      if (x.i > last) box.appendChild(document.createTextNode(s.slice(last, x.i)));
+      last = x.i + x.w.length;
+      if (!pick.set[x.i]) { box.appendChild(document.createTextNode(x.w)); return; }
+      var inp = el('input', 'blank'); inp.type = 'text'; inp.setAttribute('data-ans', x.w); inp.setAttribute('aria-label', 'Blank ' + (CZ.inputs.length + 1));
+      inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocorrect', 'off'); inp.spellcheck = false;
+      inp.style.width = Math.max(4, x.w.length + 2) + 'ch'; inp.readOnly = mode === 'choose';
+      inp.addEventListener('focus', function () { CZ.active = inp; });
+      inp.addEventListener('click', function () { if (mode === 'choose') czRelease(inp); });
+      box.appendChild(inp); CZ.inputs.push(inp);
+    });
+    if (last < s.length) box.appendChild(document.createTextNode(s.slice(last)));
+    if (mode === 'choose') {
+      var words = CZ.inputs.map(function (i) { return i.getAttribute('data-ans'); });
+      var pool = []; (cur.text.match(TOKEN) || []).forEach(function (w) { var k = normKey(w); if (!isElision(w) && w.length >= 3 && words.map(normKey).indexOf(k) < 0 && pool.indexOf(w) < 0) pool.push(w); });
+      var extra = shuffle(pool).slice(0, Math.min(3, Math.max(2, words.length)));
+      shuffle(words.concat(extra)).forEach(function (w) {
+        var b = el('button', 'chip', w), chip = { w: w, used: false, el: b };
+        b.onclick = function () { czUse(chip); }; CZ.chips.push(chip); $('czBank').appendChild(b);
+      });
+    }
+    $('czAccents').hidden = mode !== 'type';
+    if (CZ.inputs[0]) { CZ.active = CZ.inputs[0]; if (mode === 'type') CZ.inputs[0].focus(); }
+  }
+  function czUse(chip) {
+    if (CZ.checked || chip.used) return;
+    var target = (CZ.active && !CZ.active.value) ? CZ.active : CZ.inputs.filter(function (i) { return !i.value; })[0];
+    if (!target) { toast('All blanks are full. Tap a filled blank to take its word out.'); return; }
+    target.value = chip.w; target._chip = chip; chip.used = true; chip.el.classList.add('used'); chip.el.disabled = true;
+    CZ.active = CZ.inputs.filter(function (i) { return !i.value; })[0] || target;
+  }
+  function czRelease(inp) {
+    if (CZ.checked || !inp._chip) { CZ.active = inp; return; }
+    var chip = inp._chip; chip.used = false; chip.el.classList.remove('used'); chip.el.disabled = false; inp.value = ''; inp._chip = null; CZ.active = inp;
+  }
+  function wnorm(s) {   // the whole typed word, hyphens included
+    var low = String(s).trim().toLowerCase().replace(/[’‘]/g, "'");
+    return { low: low, n: low.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe') };
+  }
+  function czStatus(ans, val) {
+    var a = wnorm(ans), v = wnorm(val);
+    if (!v.low) return 'miss';
+    if (a.low === v.low) return 'ok';
+    if (a.n === v.n) return 'accent';
+    var a2 = a.n.replace(/[- ]/g, ''), v2 = v.n.replace(/[- ]/g, '');
+    if (a2 === v2) return 'close';
+    if (a2.length >= 4 && lev(a2, v2) <= 1) return 'close';
+    return 'miss';
+  }
+  function czScore(statuses) {
+    if (CZ.scored) return; CZ.scored = true;
+    CZ.inputs.forEach(function (inp, i) {
+      var s = statuses[i]; CZ.total++; CZ.got += s === 'ok' ? 1 : (s === 'miss' ? 0 : 0.5);
+      if (s !== 'ok') CZ.missed[wnorm(inp.getAttribute('data-ans')).low] = 1;
+    });
+  }
+  function czFinishSentence(statuses, showText) {
+    CZ.checked = true; var ok = 0, score = 0;
+    CZ.inputs.forEach(function (inp, i) {
+      var s = statuses[i], ans = inp.getAttribute('data-ans'); inp.readOnly = true; inp.disabled = false;
+      inp.className = 'blank ' + (s === 'ok' ? 'ok' : (s === 'miss' ? 'miss' : 'close'));
+      if (s !== 'ok') { var note = el('span', 'fixnote', '→ ' + ans); inp.parentNode.insertBefore(note, inp.nextSibling); }
+      if (s === 'ok') ok++; score += s === 'ok' ? 1 : (s === 'miss' ? 0 : 0.5);
+    });
+    CZ.chips.forEach(function (c) { c.el.disabled = true; });
+    czScore(statuses);
+    var box = $('czRes'); box.hidden = false; box.textContent = '';
+    var pct = Math.round(score / CZ.inputs.length * 100);
+    box.appendChild(el('div', '', showText ? 'Here are the answers.' : ok + ' of ' + CZ.inputs.length + ' blanks right — ' + pct + '%. ' + (pct === 100 ? 'Parfait ! 🎉' : '🟠 = accent or small slip, ❌ = wrong or empty.')));
+    box.appendChild(el('div', 'heard', 'Correct sentence: ' + CZ.list[CZ.i]));
+    ['czCheck', 'czShow', 'czHint'].forEach(function (id) { $(id).hidden = true; });
+    $('czNext').hidden = false; $('czNext').textContent = CZ.i + 1 < CZ.list.length ? 'Next ▶' : 'Finish ▶';
+  }
+  function czCheck() {
+    if (CZ.checked) return;
+    if (CZ.inputs.every(function (i) { return !i.value.trim(); })) { toast('Fill in at least one blank first.'); return; }
+    czFinishSentence(CZ.inputs.map(function (i) { return czStatus(i.getAttribute('data-ans'), i.value); }), false);
+  }
+  function czShowAnswers() {
+    if (CZ.checked) return;
+    var st = CZ.inputs.map(function () { return 'miss'; });
+    CZ.inputs.forEach(function (i) { i.value = ''; });
+    czFinishSentence(st, true);
+  }
+  function czNext() {
+    if (CZ.i + 1 < CZ.list.length) { CZ.i++; loadCloze(); return; }
+    var pct = CZ.total ? Math.round(CZ.got / CZ.total * 100) : 0, miss = Object.keys(CZ.missed), box = $('czRes');
+    $('czPos').textContent = 'finished'; box.hidden = false; box.textContent = ''; $('czSent').textContent = ''; $('czBank').textContent = '';
+    box.appendChild(el('div', '', 'Finished: ' + pct + '% of the blanks were right. ' + (pct >= 85 ? 'Très bien ! 🎉' : 'Try again to improve.')));
+    if (miss.length) {
+      box.appendChild(el('div', 'heard', 'Words to practise: ' + miss.join(', ')));
+      var b = el('button', 'sm pri', '⭐ Save these ' + miss.length + ' words for review');
+      b.onclick = function () {
+        var n = 0; miss.forEach(function (k) { if (!saved.some(function (s) { return s.w === k; })) { saved.push({ w: k, en: (cached(k) || [''])[0], box: 0, due: 0 }); n++; } });
+        store(LS_W, saved); renderWords(); b.disabled = true; toast(n + ' words saved. Tap 🧠 Review to practise them.');
+      };
+      var row = el('div', 'row'); row.appendChild(b); box.appendChild(row);
+    }
+    var again = el('button', 'sm', '🔁 Start again'); again.onclick = startCloze; var r2 = el('div', 'row'); r2.appendChild(again); box.appendChild(r2);
+    ['czNext', 'czCheck', 'czShow', 'czHint', 'czHear', 'czAccents'].forEach(function (id) { $(id).hidden = true; });
+  }
+  'é è à ù â ê î ô û ç œ ï ë ’'.split(' ').forEach(function (ch) {
+    var b = el('button', 'sm', ch); b.type = 'button'; b.setAttribute('aria-label', 'Insert ' + ch);
+    b.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); var ta = CZ.active; if (!ta || ta.readOnly) return;
+      var a = ta.selectionStart || 0, z = ta.selectionEnd || 0; ta.value = ta.value.slice(0, a) + ch + ta.value.slice(z); ta.selectionStart = ta.selectionEnd = a + ch.length; ta.focus();
+    });
+    $('czAccents').appendChild(b);
+  });
+
   /* ---------- wiring ---------- */
   var SAMPLE = "Bonjour ! Je m'appelle Aswin et j'habite à Ottawa. Le matin, je me lève à sept heures et je prends mon petit-déjeuner. Ensuite, je vais au travail en bus. Le soir, j'étudie le français parce que je veux parler avec mes amis.";
   $('text').addEventListener('input', updateCount);
@@ -667,6 +832,16 @@
   $('readAll').onclick = function () { if (cur) speak(cur.text); };
   $('listBtn').onclick = function () { var b = $('listBox'); b.hidden = !b.hidden; if (!b.hidden) { buildUniq(); paintList(); b.scrollIntoView({ behavior: 'smooth' }); } };
   $('loadAll').onclick = loadAll;
+  $('czBtn').onclick = startCloze; $('czCheck').onclick = czCheck; $('czShow').onclick = czShowAnswers; $('czNext').onclick = czNext;
+  $('czLevel').onchange = function () { if (!$('clozeBox').hidden && CZ.list.length && !CZ.checked) loadCloze(); };
+  $('czMode').onchange = function () { if (!$('clozeBox').hidden && CZ.list.length && !CZ.checked) loadCloze(); };
+  $('czHear').onclick = function () { speak(CZ.list[CZ.i]); };
+  $('czHint').onclick = function () {
+    var inp = (CZ.active && !CZ.active.value) ? CZ.active : CZ.inputs.filter(function (i) { return !i.value; })[0];
+    if (!inp) { toast('All blanks are full.'); return; }
+    var a = inp.getAttribute('data-ans'); toast('Starts with “' + a.charAt(0) + '” · ' + a.length + ' letters');
+  };
+  $('czClose').onclick = function () { $('clozeBox').hidden = true; try { speechSynthesis.cancel(); } catch (e) {} };
   $('dictBtn').onclick = startDictation; $('dCheck').onclick = checkDict; $('dShow').onclick = showAnswer; $('dNext').onclick = nextDict;
   $('dHear').onclick = function () { speak(DI.list[DI.i]); }; $('dSlow').onclick = function () { speak(DI.list[DI.i], 0.5); };
   $('dHint').onclick = function () { var f = dtoks(DI.list[DI.i])[0]; toast('First word: ' + (f ? f.shown : '')); };
