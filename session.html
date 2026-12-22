@@ -172,6 +172,15 @@
   <section class="card" id="wordsBox" hidden>
     <h2>⭐ My saved words</h2>
     <div class="row" style="margin:0 0 6px"><button class="pri sm" id="reviewBtn">🧠 Review</button><span class="hint" id="dueInfo"></span></div>
+    <div class="row" style="margin:0 0 6px"><button class="sm" id="ankiBtn">📤 Export for Anki</button><button class="sm" id="ankiCopy">📋 Copy as text</button></div>
+    <details class="hint" style="margin:0 0 8px"><summary>How to import into Anki</summary>
+      <ol style="margin:6px 0 0;padding-left:20px">
+        <li>Tap <b>Export for Anki</b>. It saves a file called <i>french-notes-anki.txt</i> (tab-separated, French on the front, meaning and your example sentence on the back).</li>
+        <li><b>Anki on a computer:</b> File → Import → choose that file → Import. In Anki 2.1.54 or newer it picks the “Basic” card type and a deck called <i>French Notes</i> by itself; in older versions choose them in the import window. Then sync to your phone with AnkiWeb.</li>
+        <li><b>On a phone:</b> I could not confirm that the Anki phone apps import this kind of text file, so please try it, or use the computer route above.</li>
+        <li>Other apps (for example Quizlet) can take the text from <b>Copy as text</b>: paste it and choose “tab” between term and definition. Ignore the lines that start with #.</li>
+      </ol>
+    </details>
     <div id="wordsList"></div>
   </section>
 
@@ -862,6 +871,62 @@
     $('czAccents').appendChild(b);
   });
 
+  /* ---------- export for Anki ---------- */
+  function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function cell(s) { return String(s).replace(/[\t\r\n]+/g, ' ').trim(); }
+  function exampleFor(key) {
+    for (var i = 0; i < paras.length; i++) {
+      var ss = sentencesOf(paras[i].text);
+      for (var j = 0; j < ss.length; j++) {
+        var s = ss[j], found = false, html = '', last = 0, m, re = new RegExp(TOKEN.source, 'gu');
+        while ((m = re.exec(s)) !== null) {
+          html += escH(s.slice(last, m.index));
+          if (normKey(m[0]) === key) { found = true; html += '<b>' + escH(m[0]) + '</b>'; } else html += escH(m[0]);
+          last = m.index + m[0].length;
+        }
+        html += escH(s.slice(last));
+        if (found) return html;
+      }
+    }
+    return '';
+  }
+  function ankiText() {
+    var lines = ['#separator:tab', '#html:true', '#deck:French Notes', '#notetype:Basic', '#tags column:3'], n = 0;
+    saved.forEach(function (s) {
+      if (!s.en) return;
+      var ex = exampleFor(s.w), back = escH(cell(s.en)) + (ex ? '<br><br><i>' + cell(ex) + '</i>' : '');
+      lines.push(cell(escH(s.w)) + '\t' + back + '\tfrench-notes'); n++;
+    });
+    return { text: lines.join('\n') + '\n', n: n };
+  }
+  function prepareAnki(done) {
+    var need = saved.filter(function (s) { return !s.en; }), i = 0, failed = 0, stop = false;
+    (function next() {
+      if (stop || i >= need.length) { store(LS_W, saved); renderWords(); done(failed); return; }
+      toast('Loading meanings… ' + (i + 1) + ' / ' + need.length);
+      lookup(need[i].w).then(function (r) { need[i].en = r.en[0]; i++; next(); },
+        function (e) { failed++; if (e && e.message === 'limit') { failed += need.length - i - 1; stop = true; } i++; next(); });
+    })();
+  }
+  function exportAnki(copy) {
+    if (!saved.length) { toast('Save some words first (tap a word, then ⭐ Save).'); return; }
+    prepareAnki(function (failed) {
+      var out = ankiText();
+      if (!out.n) { toast('No meanings could be loaded yet. Try again later.'); return; }
+      var note = failed ? ' (' + failed + ' words skipped: no meaning yet)' : '';
+      if (copy) {
+        try { navigator.clipboard.writeText(out.text).then(function () { toast('Copied ' + out.n + ' cards' + note + '.'); }, function () { toast('Copy failed.'); }); } catch (e) { toast('Copy failed.'); }
+        return;
+      }
+      try {
+        var blob = new Blob([out.text], { type: 'text/plain;charset=utf-8' }), a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'french-notes-anki.txt'; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+        toast('Saved ' + out.n + ' cards to french-notes-anki.txt' + note + '.');
+      } catch (e) { toast('Could not save the file. Try “Copy as text” instead.'); }
+    });
+  }
+
   /* ---------- wiring ---------- */
   var SAMPLE = "Bonjour ! Je m'appelle Aswin et j'habite à Ottawa. Le matin, je me lève à sept heures et je prends mon petit-déjeuner. Ensuite, je vais au travail en bus. Le soir, j'étudie le français parce que je veux parler avec mes amis.";
   $('text').addEventListener('input', updateCount);
@@ -877,6 +942,7 @@
   $('readAll').onclick = function () { if (cur) speak(cur.text); };
   $('listBtn').onclick = function () { var b = $('listBox'); b.hidden = !b.hidden; if (!b.hidden) { buildUniq(); paintList(); b.scrollIntoView({ behavior: 'smooth' }); } };
   $('loadAll').onclick = loadAll;
+  $('ankiBtn').onclick = function () { exportAnki(false); }; $('ankiCopy').onclick = function () { exportAnki(true); };
   $('coloursOn').onchange = function () { coloursOn = $('coloursOn').checked; store(LS_C, coloursOn); applyColours(); };
   $('knowAll').onclick = function () {
     var seen = {}, list = [];
