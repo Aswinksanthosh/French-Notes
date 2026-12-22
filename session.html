@@ -37,6 +37,11 @@
   .w { cursor:pointer; border-radius:5px; padding:3px 1px; }
   .w:hover, .w.sel { background:#fff3a8; }
   .w.seen { border-bottom:2px dotted #90a4c4; }
+  .colours .w.seen { border-bottom:0; }
+  .colours .w.st-new { background:#dbeafe; }
+  .colours .w.st-learning { background:#fff3a8; }
+  .w.sel, .colours .w.sel { background:#ffcc80 !important; }
+  .swatch { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin:0 3px 0 6px; border:1px solid #c9d3e6; }
   .sbar { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
   .trans { margin-top:8px; padding:8px 10px; background:#f3f7ff; border-radius:8px; color:#234; font-size:15px; }
   .result { margin-top:8px; padding:10px; background:#fbfbfb; border:1px solid #eee; border-radius:8px; font-size:16px; }
@@ -110,6 +115,12 @@
         <button class="sm" id="listBtn">📋 Word list</button>
         <button class="sm" id="editBtn">✏️ Edit</button>
       </div>
+      <div class="tools" style="margin-top:10px">
+        <label style="font-size:14px"><input type="checkbox" id="coloursOn" checked> 🎨 Colour the words</label>
+        <button class="sm" id="knowAll">✅ Mark the blue words as known</button>
+      </div>
+      <p class="hint" id="legend"><span class="swatch" style="background:#dbeafe;margin-left:0"></span>new <span class="swatch" style="background:#fff3a8"></span>learning <span class="swatch" style="background:#fff"></span>no colour = known. Tap a word to change its colour.</p>
+      <p class="hint" id="stats"></p>
     </div>
     <div class="card" id="dictBox" hidden>
       <h2>✍️ Dictation <span class="hint" id="dPos"></span></h2>
@@ -213,6 +224,35 @@
     "y":"there","très":"very","plus":"more","moins":"less","aussi":"also / too","bien":"well","ici":"here","là":"there","où":"where","quand":"when","comment":"how","pourquoi":"why","parce":"because (parce que)","puis":"then","ensuite":"then / next","alors":"so / then"
   };
   function normKey(w) { return w.toLowerCase().replace(/[’‘]/g, "'"); }
+
+  /* ---------- word colours: new (blue), learning (yellow), known (plain) ---------- */
+  var LS_S = 'study_states', LS_C = 'study_colours';
+  var states = load(LS_S, {}), coloursOn = load(LS_C, true) !== false;
+  function stateOf(word) {
+    var k = normKey(word);
+    if (states[k]) return states[k];
+    if (isElision(word) || BASIC[k]) return 'known';
+    if (saved.some(function (s) { return s.w === k; })) return 'learning';
+    return 'new';
+  }
+  function setState(word, st) { states[normKey(word)] = st; store(LS_S, states); }
+  function markLearning(keys) { keys.forEach(function (k) { states[k] = 'learning'; }); store(LS_S, states); paintWords(); }
+  function paintWords() {
+    var list = document.querySelectorAll('#sentences .w');
+    for (var i = 0; i < list.length; i++) {
+      var w = list[i], sel = w.classList.contains('sel'), seen = w.classList.contains('seen');
+      w.className = 'w st-' + stateOf(w.getAttribute('data-w')) + (seen ? ' seen' : '') + (sel ? ' sel' : '');
+    }
+    paintStats();
+  }
+  function paintStats() {
+    var box = $('stats'); if (!box) return;
+    if (!cur) { box.textContent = ''; return; }
+    var seen = {}, n = { new: 0, learning: 0, known: 0 }, total = 0;
+    (cur.text.match(TOKEN) || []).forEach(function (w) { var k = normKey(w); if (isElision(w) || seen[k]) return; seen[k] = 1; n[stateOf(w)]++; total++; });
+    box.textContent = total ? total + ' different words: 🔵 ' + n.new + ' new · 🟡 ' + n.learning + ' learning · ✅ ' + n.known + ' known (' + Math.round(n.known / total * 100) + '% known)' : '';
+  }
+  function applyColours() { $('sentences').classList.toggle('colours', coloursOn); $('legend').hidden = !coloursOn; $('coloursOn').checked = coloursOn; }
 
   /* ---------- translation service (one request at a time, with a pause) ---------- */
   var queue = Promise.resolve();
@@ -412,14 +452,14 @@
     $('studyTitle').textContent = p.title || 'Your paragraph';
     var wrap = $('sentences'); wrap.textContent = '';
     sentencesOf(p.text).forEach(function (s) { wrap.appendChild(buildSentence(s)); });
-    renderWords(); window.scrollTo(0, 0);
+    applyColours(); paintStats(); renderWords(); window.scrollTo(0, 0);
   }
   function buildSentence(s) {
     var box = el('div', 'sentence'), line = el('div', 'line'), last = 0, m;
     TOKEN.lastIndex = 0;
     while ((m = TOKEN.exec(s)) !== null) {
       if (m.index > last) line.appendChild(document.createTextNode(s.slice(last, m.index)));
-      var w = el('span', 'w' + (cached(m[0]) ? ' seen' : ''), m[0]); w.setAttribute('data-w', m[0]); w.setAttribute('role', 'button'); w.tabIndex = 0;
+      var w = el('span', 'w st-' + stateOf(m[0]) + (cached(m[0]) ? ' seen' : ''), m[0]); w.setAttribute('data-w', m[0]); w.setAttribute('role', 'button'); w.tabIndex = 0;
       line.appendChild(w); last = m.index + m[0].length;
     }
     if (last < s.length) line.appendChild(document.createTextNode(s.slice(last)));
@@ -470,6 +510,10 @@
     var mean = el('div', 'mean', 'Loading…'), alts = el('div', 'alts'), res = el('div', 'result'); res.hidden = true;
     sh.appendChild(mean); sh.appendChild(alts);
     var bar = el('div', 'row'), bHear = el('button', 'sm', '🔊 Hear'), bSlow = el('button', 'sm', '🐢 Slow'), bSay = el('button', 'sm pri', '🎤 Say it'), bStar = el('button', 'sm', '☆ Save');
+    var stbar = el('div', 'row'), sbtns = [['new', '🔵 New'], ['learning', '🟡 Learning'], ['known', '✅ I know it']].map(function (x) {
+      var b = el('button', 'sm', x[1]); b._st = x[0]; b.onclick = function () { setState(word, x[0]); paintStates(); }; stbar.appendChild(b); return b;
+    });
+    function paintStates() { var c = stateOf(word); sbtns.forEach(function (b) { b.className = 'sm' + (b._st === c ? ' pri' : ''); }); paintWords(); }
     function isSaved() { return saved.some(function (s) { return s.w === normKey(word); }); }
     function paintStar() { bStar.textContent = isSaved() ? '⭐ Saved' : '☆ Save'; }
     paintStar();
@@ -484,11 +528,12 @@
       var k = normKey(word);
       if (isSaved()) saved = saved.filter(function (s) { return s.w !== k; });
       else saved.unshift({ w: k, en: (cached(word) || [''])[0], box: 0, due: 0 });
-      store(LS_W, saved); paintStar(); renderWords();
+      if (isSaved()) { states[k] = 'learning'; } else if (states[k] === 'learning') { delete states[k]; }
+      store(LS_S, states); store(LS_W, saved); paintStar(); renderWords(); paintStates();
     };
     [bHear, bSlow, bSay, bStar].forEach(function (b) { bar.appendChild(b); });
-    sh.appendChild(bar); sh.appendChild(res);
-    sh.classList.add('open');
+    sh.appendChild(bar); sh.appendChild(stbar); sh.appendChild(res);
+    paintStates(); sh.classList.add('open');
     lookup(word).then(function (r) {
       if (sheetWord !== word) return;
       mean.textContent = r.en[0]; alts.textContent = r.en.length > 1 ? 'Also: ' + r.en.slice(1).join(' · ') : '';
@@ -578,8 +623,8 @@
   }
   function gradeCard(good) {
     var s = rv.cur; if (!s) return;
-    if (good) { s.box = Math.min((s.box || 0) + 1, STEPS.length - 1); s.due = Date.now() + STEPS[s.box] * DAY; rv.q.shift(); }
-    else { s.box = 0; s.due = Date.now() + 10 * 60000; rv.q.push(rv.q.shift()); }
+    if (good) { s.box = Math.min((s.box || 0) + 1, STEPS.length - 1); s.due = Date.now() + STEPS[s.box] * DAY; rv.q.shift(); if (s.box >= 4) { states[s.w] = 'known'; store(LS_S, states); paintWords(); } }
+    else { s.box = 0; s.due = Date.now() + 10 * 60000; rv.q.push(rv.q.shift()); states[s.w] = 'learning'; store(LS_S, states); paintWords(); }
     store(LS_W, saved); renderWords(); nextCard();
   }
 
@@ -662,7 +707,7 @@
       var b = el('button', 'sm pri', '⭐ Save these ' + miss.length + ' words for review');
       b.onclick = function () {
         var n = 0; miss.forEach(function (k) { if (!saved.some(function (s) { return s.w === k; })) { saved.push({ w: k, en: (cached(k) || [''])[0], box: 0, due: 0 }); n++; } });
-        store(LS_W, saved); renderWords(); b.disabled = true; toast(n + ' words saved. Tap 🧠 Review to practise them.');
+        store(LS_W, saved); markLearning(miss); renderWords(); b.disabled = true; toast(n + ' words saved. Tap 🧠 Review to practise them.');
       };
       var row = el('div', 'row'); row.appendChild(b); box.appendChild(row);
     }
@@ -801,7 +846,7 @@
       var b = el('button', 'sm pri', '⭐ Save these ' + miss.length + ' words for review');
       b.onclick = function () {
         var n = 0; miss.forEach(function (k) { if (!saved.some(function (s) { return s.w === k; })) { saved.push({ w: k, en: (cached(k) || [''])[0], box: 0, due: 0 }); n++; } });
-        store(LS_W, saved); renderWords(); b.disabled = true; toast(n + ' words saved. Tap 🧠 Review to practise them.');
+        store(LS_W, saved); markLearning(miss); renderWords(); b.disabled = true; toast(n + ' words saved. Tap 🧠 Review to practise them.');
       };
       var row = el('div', 'row'); row.appendChild(b); box.appendChild(row);
     }
@@ -832,6 +877,14 @@
   $('readAll').onclick = function () { if (cur) speak(cur.text); };
   $('listBtn').onclick = function () { var b = $('listBox'); b.hidden = !b.hidden; if (!b.hidden) { buildUniq(); paintList(); b.scrollIntoView({ behavior: 'smooth' }); } };
   $('loadAll').onclick = loadAll;
+  $('coloursOn').onchange = function () { coloursOn = $('coloursOn').checked; store(LS_C, coloursOn); applyColours(); };
+  $('knowAll').onclick = function () {
+    var seen = {}, list = [];
+    (cur ? cur.text.match(TOKEN) || [] : []).forEach(function (w) { var k = normKey(w); if (!seen[k] && !isElision(w) && stateOf(w) === 'new') { seen[k] = 1; list.push(k); } });
+    if (!list.length) { toast('There are no blue words left.'); return; }
+    if (!confirm('Mark ' + list.length + ' blue words as known?')) return;
+    list.forEach(function (k) { states[k] = 'known'; }); store(LS_S, states); paintWords(); toast(list.length + ' words marked as known.');
+  };
   $('czBtn').onclick = startCloze; $('czCheck').onclick = czCheck; $('czShow').onclick = czShowAnswers; $('czNext').onclick = czNext;
   $('czLevel').onchange = function () { if (!$('clozeBox').hidden && CZ.list.length && !CZ.checked) loadCloze(); };
   $('czMode').onchange = function () { if (!$('clozeBox').hidden && CZ.list.length && !CZ.checked) loadCloze(); };
@@ -853,7 +906,7 @@
       var k = normKey(w); if (isElision(w) || BASIC[k] || saved.some(function (s) { return s.w === k; })) return;
       saved.push({ w: k, en: (cached(w) || [''])[0], box: 0, due: 0 }); added++;
     });
-    store(LS_W, saved); renderWords(); toast(added ? added + ' new words saved. Tap 🧠 Review to practise them.' : 'Nothing new to save.');
+    store(LS_W, saved); markLearning(saved.filter(function (s) { return !states[s.w]; }).map(function (s) { return s.w; })); renderWords(); toast(added ? added + ' new words saved. Tap 🧠 Review to practise them.' : 'Nothing new to save.');
   };
   $('reviewBtn').onclick = startReview; $('rvShow').onclick = revealCard; $('rvGot').onclick = function () { gradeCard(true); }; $('rvAgain').onclick = function () { gradeCard(false); };
   $('rvHear').onclick = function () { if (rv.cur) speak(rv.cur.w); };
