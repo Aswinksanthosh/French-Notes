@@ -16084,12 +16084,13 @@ function speakFrench(text, el) {
   }
 }
 
-// Register the service worker so the browser will offer "Add to Home
-// Screen" / install (Chrome/Android requires one; see service-worker.js -
-// it doesn't cache anything, purely there for installability).
+// Register the service worker: it makes the site installable ("Add to Home
+// Screen") and lets it open offline (see service-worker.js for how).
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+    navigator.serviceWorker.register('service-worker.js').catch((err) => {
+      console.warn('Offline mode could not start:', err);
+    });
   });
 }
 
