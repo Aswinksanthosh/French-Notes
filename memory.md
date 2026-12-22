@@ -1,6 +1,6 @@
 # memory.md
 
-Read this first in a new chat. Last updated 2026-12-21. It is short on purpose (keep it to one screen; long history stays in the other files and is read only when needed): this repository is **public**, so no personal details are kept here.
+Read this first in a new chat. Last updated 2026-12-22. It is short on purpose (keep it to one screen; long history stays in the other files and is read only when needed): this repository is **public**, so no personal details are kept here.
 
 ## What this project is
 French-Notes: the owner's French study site (GitHub Pages) with class notes, a plan page and word lists.
@@ -20,7 +20,10 @@ French-Notes: the owner's French study site (GitHub Pages) with class notes, a p
 - Raw files (videos, SRT files, PDFs, Word files) stay on the owner's computer in the git-ignored folders `RawFiles/` (current) and `B1/` (`.gitignore` has `/RawFiles/` and `/B1/`). Never commit them; only processed notes go into the site.
 - Cloud sessions could not read the owner's local folders on 2026-12-21 (check first, this may change). Text, PDF and Word files reach Claude as chat attachments; a video must be turned into an `.srt` file first.
 
-## State (2026-12-21)
+## State (2026-12-22; the lines below it are from 2026-12-21)
+- **Offline mode** (`service-worker.js`): network first, saved copy when offline or slow, cache `french-notes-<VERSION>`; bump `VERSION` when you change the worker. Tested in a phone-sized headless browser, **not yet on a real phone** (ask the owner to open the site once, switch on aeroplane mode and reopen it).
+- **Checks:** run `node tools/check.mjs` before pushing (GitHub runs it on every push: `.github/workflows/check.yml`). The standing "fix the mistakes" list in `context.md` is ticked except: emulator test of `firestore.rules`, real-phone test, mobile/accessibility audit, backups (vault).
+- Open question for the owner: the site has Google sign-in and cloud sync but no short privacy note (what is stored: progress only, in Google Firebase; how to delete it). Not a lawyer: offer to draft one.
 - Nav has four sections: A1, A2, Cheat Sheets & Reference (64, 65, 71) and **B1 Revision** (72 to 84: Edito B1 Units 1 to 12 as 13 vocabulary pages with French | English tables, no checkboxes, optional Gemini button). B1 grammar is finished; B1 is revision only. Done 2026-12-21.
 - **Study Session** (`session.html`, a 🗣️ button in the top icon row of the home screen, next to 🔍 📅 👤): paste a paragraph, tap a word for its meaning (free MyMemory service, cached on the device), hear it, say it (browser speech recognition: Chrome on Android works, Brave does not, iPhone Home Screen apps cannot), save words and review them with spaced repetition, a dictation mode (hear a sentence, type it, every word marked right / accent or slip / wrong) a fill-in-the-blanks mode (tap words from a word bank, or type them) and word colours (new = blue, learning = yellow, known = plain; saved in the browser as `study_states`, shared by all paragraphs) and an Anki export of the saved words (tab-separated .txt with Anki 2.1.54+ header lines, example sentence on the back; import into Anki phone apps NOT confirmed). Built 2026-12-22; the real translation service and a real phone microphone were NOT tested (blocked in the cloud session). Ideas not built yet: read-along highlighting, an .apkg file for direct phone import.
 - Not processed (check with the owner first): the Edito Cahier workbook (exercises), the 250 mp3 audio files (Claude cannot listen to audio; it needs `.srt` transcripts) and the Reussir DELF audio folder.
