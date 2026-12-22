@@ -42,6 +42,8 @@
   .result { margin-top:8px; padding:10px; background:#fbfbfb; border:1px solid #eee; border-radius:8px; font-size:16px; }
   .result .ok { color:var(--green); font-weight:700; } .result .close { color:var(--amber); font-weight:700; } .result .miss { color:var(--red); font-weight:700; text-decoration:underline wavy; }
   .result .heard { color:#555; font-size:14px; margin-top:6px; }
+  .result ul { margin:6px 0 0; padding-left:20px; font-size:15px; }
+  #accents button { min-width:40px; padding:0 8px; font-size:18px; }
   .tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   select { min-height:44px; border-radius:10px; border:1px solid #c9d3e6; padding:0 8px; font-size:15px; background:#fff; }
   table { border-collapse:collapse; width:100%; font-size:15px; }
@@ -93,9 +95,24 @@
         <label class="muted" style="font-size:14px">Speed
           <select id="speed"><option value="0.55">Very slow</option><option value="0.75" selected>Slow</option><option value="1">Normal</option></select>
         </label>
+        <button class="sm" id="dictBtn">✍️ Dictation</button>
         <button class="sm" id="listBtn">📋 Word list</button>
         <button class="sm" id="editBtn">✏️ Edit</button>
       </div>
+    </div>
+    <div class="card" id="dictBox" hidden>
+      <h2>✍️ Dictation <span class="hint" id="dPos"></span></h2>
+      <p class="hint">Listen, then type the sentence. Accents count. Use the buttons for French letters.</p>
+      <div class="row" style="margin-top:4px">
+        <button class="sm pri" id="dHear">🔊 Hear</button><button class="sm" id="dSlow">🐢 Slow</button><button class="sm" id="dHint">💡 First word</button>
+      </div>
+      <div style="height:8px"></div>
+      <textarea id="dInput" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type what you hear…" style="min-height:84px" aria-label="Your dictation"></textarea>
+      <div class="row" id="accents" style="margin-top:6px"></div>
+      <div class="row">
+        <button class="pri sm" id="dCheck">✅ Check</button><button class="sm" id="dShow">👁 Show answer</button><button class="pri sm" id="dNext" hidden>Next ▶</button><button class="sm" id="dClose">Close</button>
+      </div>
+      <div class="result" id="dRes" hidden></div>
     </div>
     <div id="sentences"></div>
 
@@ -296,13 +313,14 @@
       var c1 = D[i - 1][j - 1] + sub(target[i - 1], heard[j - 1]), c2 = D[i - 1][j] + 1, c3 = D[i][j - 1] + 0.4;
       if (c1 <= c2 && c1 <= c3) { D[i][j] = c1; B[i][j] = 'sub'; } else if (c2 <= c3) { D[i][j] = c2; B[i][j] = 'del'; } else { D[i][j] = c3; B[i][j] = 'ins'; }
     }
-    var st = new Array(m), x = m, y = n;
+    var st = new Array(m), ix = new Array(m), x = m, y = n;
     while (x > 0 || y > 0) {
       var b = (x === 0) ? 'ins' : (y === 0 ? 'del' : B[x][y]);
-      if (b === 'sub') { var s = sub(target[x - 1], heard[y - 1]); st[x - 1] = s === 0 ? 'ok' : (s < 1 ? 'close' : 'miss'); x--; y--; }
-      else if (b === 'del') { st[x - 1] = 'miss'; x--; }
+      if (b === 'sub') { var s = sub(target[x - 1], heard[y - 1]); st[x - 1] = s === 0 ? 'ok' : (s < 1 ? 'close' : 'miss'); ix[x - 1] = y - 1; x--; y--; }
+      else if (b === 'del') { st[x - 1] = 'miss'; ix[x - 1] = -1; x--; }
       else { y--; }
     }
+    st.ix = ix;
     return st;
   }
   function judge(targetText, alts) {
@@ -361,7 +379,7 @@
 
   /* ---------- the study view ---------- */
   function startStudy(p) {
-    cur = p; closeSheet(); hideTip();
+    cur = p; closeSheet(); hideTip(); $('dictBox').hidden = true;
     $('addBox').hidden = true; $('savedBox').hidden = true; $('study').hidden = false; $('listBox').hidden = true;
     $('studyTitle').textContent = p.title || 'Your paragraph';
     var wrap = $('sentences'); wrap.textContent = '';
@@ -537,6 +555,103 @@
     store(LS_W, saved); renderWords(); nextCard();
   }
 
+  /* ---------- dictation: hear a sentence, type it, see every word marked ---------- */
+  var DI = { list: [], i: 0, got: 0, total: 0, missed: {}, done: false, scored: false };
+  function dtoks(s) {
+    var out = [], m, re = /[\p{L}\p{N}]+['’]?/gu;
+    while ((m = re.exec(String(s))) !== null) {
+      var low = m[0].toLowerCase().replace(/[’‘]/g, "'");
+      out.push({ shown: m[0], low: low, n: low.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe') });
+    }
+    return out;
+  }
+  function dictCompare(T, H) {
+    var st = align(T.map(function (x) { return x.n; }), H.map(function (x) { return x.n; })), res = [], used = {};
+    st.forEach(function (s, i) {
+      var j = st.ix[i], k = s;
+      if (j >= 0) used[j] = 1;
+      if (s === 'ok' && j >= 0 && H[j].low !== T[i].low) k = 'accent';
+      res.push({ s: k, typed: j >= 0 ? H[j].shown : '' });
+    });
+    return { res: res, extra: H.filter(function (x, j) { return !used[j]; }).map(function (x) { return x.shown; }) };
+  }
+  function startDictation() {
+    if (!cur) return;
+    DI.list = sentencesOf(cur.text).filter(function (s) { return dtoks(s).length > 0; });
+    if (!DI.list.length) { toast('There is nothing to dictate.'); return; }
+    DI.i = 0; DI.got = 0; DI.total = 0; DI.missed = {}; DI.done = false;
+    $('dictBox').hidden = false; loadDict(true); $('dictBox').scrollIntoView({ behavior: 'smooth' });
+  }
+  function loadDict(autoplay) {
+    $('dInput').value = ''; $('dRes').hidden = true; $('dNext').hidden = true; $('dCheck').hidden = false; $('dShow').hidden = false; DI.scored = false;
+    $('dHear').hidden = $('dSlow').hidden = $('dHint').hidden = $('dInput').hidden = $('accents').hidden = false;
+    $('dPos').textContent = 'Sentence ' + (DI.i + 1) + ' of ' + DI.list.length;
+    if (autoplay) speak(DI.list[DI.i]);
+    $('dInput').focus();
+  }
+  function scoreInto(T, R) {
+    if (DI.scored) return; DI.scored = true;
+    T.forEach(function (t, i) {
+      var s = R.res[i].s; DI.total++;
+      DI.got += s === 'ok' ? 1 : (s === 'miss' ? 0 : 0.5);
+      if (s !== 'ok' && !/'$/.test(t.low)) DI.missed[t.low] = 1;
+    });
+  }
+  function checkDict() {
+    var target = DI.list[DI.i], typed = $('dInput').value;
+    if (!typed.trim()) { toast('Type what you heard first.'); return; }
+    var T = dtoks(target), R = dictCompare(T, dtoks(typed)), box = $('dRes'); box.hidden = false; box.textContent = '';
+    var line = el('div'), fix = el('ul'), score = 0;
+    T.forEach(function (t, i) {
+      var r = R.res[i]; score += r.s === 'ok' ? 1 : (r.s === 'miss' ? 0 : 0.5);
+      line.appendChild(el('span', r.s === 'ok' ? 'ok' : (r.s === 'miss' ? 'miss' : 'close'), t.shown)); line.appendChild(document.createTextNode(' '));
+      if (r.s === 'accent') fix.appendChild(el('li', '', t.shown + '  ← you wrote “' + r.typed + '” (check the accent)'));
+      else if (r.s === 'close') fix.appendChild(el('li', '', t.shown + '  ← you wrote “' + r.typed + '” (small spelling slip)'));
+      else if (r.s === 'miss') fix.appendChild(el('li', '', t.shown + (r.typed ? '  ← you wrote “' + r.typed + '”' : '  ← missing')));
+    });
+    box.appendChild(line);
+    var pct = Math.round(score / T.length * 100);
+    box.appendChild(el('div', '', '✅ right · 🟠 accent or small slip · ❌ wrong or missing — ' + pct + '%. ' + (pct === 100 ? 'Parfait ! 🎉' : (pct >= 70 ? 'Nearly there.' : 'Listen again, slowly, and try once more.'))));
+    if (fix.childNodes.length) box.appendChild(fix);
+    if (R.extra.length) box.appendChild(el('div', 'heard', 'Extra words you typed: ' + R.extra.join(', ')));
+    box.appendChild(el('div', 'heard', 'Correct sentence: ' + target));
+    scoreInto(T, R); $('dCheck').hidden = true; $('dShow').hidden = true; $('dNext').hidden = false;
+    $('dNext').textContent = DI.i + 1 < DI.list.length ? 'Next ▶' : 'Finish ▶';
+  }
+  function showAnswer() {
+    var target = DI.list[DI.i], T = dtoks(target), box = $('dRes');
+    scoreInto(T, { res: T.map(function () { return { s: 'miss' }; }) });
+    box.hidden = false; box.textContent = ''; box.appendChild(el('div', 'heard', 'Correct sentence:')); box.appendChild(el('div', '', target));
+    $('dCheck').hidden = true; $('dShow').hidden = true; $('dNext').hidden = false; $('dNext').textContent = DI.i + 1 < DI.list.length ? 'Next ▶' : 'Finish ▶';
+  }
+  function nextDict() {
+    if (DI.i + 1 < DI.list.length) { DI.i++; loadDict(true); return; }
+    var pct = DI.total ? Math.round(DI.got / DI.total * 100) : 0, miss = Object.keys(DI.missed), box = $('dRes');
+    $('dPos').textContent = 'finished'; box.hidden = false; box.textContent = '';
+    box.appendChild(el('div', '', 'Dictation finished: ' + pct + '% of the words were right. ' + (pct >= 85 ? 'Très bien ! 🎉' : 'Do it again to improve.')));
+    if (miss.length) {
+      box.appendChild(el('div', 'heard', 'Words to practise: ' + miss.join(', ')));
+      var b = el('button', 'sm pri', '⭐ Save these ' + miss.length + ' words for review');
+      b.onclick = function () {
+        var n = 0; miss.forEach(function (k) { if (!saved.some(function (s) { return s.w === k; })) { saved.push({ w: k, en: (cached(k) || [''])[0], box: 0, due: 0 }); n++; } });
+        store(LS_W, saved); renderWords(); b.disabled = true; toast(n + ' words saved. Tap 🧠 Review to practise them.');
+      };
+      var row = el('div', 'row'); row.appendChild(b); box.appendChild(row);
+    }
+    var again = el('button', 'sm', '🔁 Start again'); again.onclick = startDictation; var r2 = el('div', 'row'); r2.appendChild(again); box.appendChild(r2);
+    ['dNext', 'dCheck', 'dShow', 'dHear', 'dSlow', 'dHint', 'dInput', 'accents'].forEach(function (id) { $(id).hidden = true; });
+  }
+  function insertAt(ch) {
+    var ta = $('dInput'), a = ta.selectionStart || 0, b = ta.selectionEnd || 0;
+    ta.value = ta.value.slice(0, a) + ch + ta.value.slice(b); ta.selectionStart = ta.selectionEnd = a + ch.length; ta.focus();
+  }
+  'é è à ù â ê î ô û ç œ ï ë ’'.split(' ').forEach(function (ch) {
+    var b = el('button', 'sm', ch); b.type = 'button'; b.setAttribute('aria-label', 'Insert ' + ch);
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); insertAt(ch); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); insertAt(ch); } });
+    $('accents').appendChild(b);
+  });
+
   /* ---------- wiring ---------- */
   var SAMPLE = "Bonjour ! Je m'appelle Aswin et j'habite à Ottawa. Le matin, je me lève à sept heures et je prends mon petit-déjeuner. Ensuite, je vais au travail en bus. Le soir, j'étudie le français parce que je veux parler avec mes amis.";
   $('text').addEventListener('input', updateCount);
@@ -552,6 +667,11 @@
   $('readAll').onclick = function () { if (cur) speak(cur.text); };
   $('listBtn').onclick = function () { var b = $('listBox'); b.hidden = !b.hidden; if (!b.hidden) { buildUniq(); paintList(); b.scrollIntoView({ behavior: 'smooth' }); } };
   $('loadAll').onclick = loadAll;
+  $('dictBtn').onclick = startDictation; $('dCheck').onclick = checkDict; $('dShow').onclick = showAnswer; $('dNext').onclick = nextDict;
+  $('dHear').onclick = function () { speak(DI.list[DI.i]); }; $('dSlow').onclick = function () { speak(DI.list[DI.i], 0.5); };
+  $('dHint').onclick = function () { var f = dtoks(DI.list[DI.i])[0]; toast('First word: ' + (f ? f.shown : '')); };
+  $('dClose').onclick = function () { $('dictBox').hidden = true; try { speechSynthesis.cancel(); } catch (e) {} };
+  $('dInput').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!$('dCheck').hidden) checkDict(); } });
   $('saveAll').onclick = function () {
     var added = 0;
     uniq.forEach(function (w) {
