@@ -111,6 +111,9 @@
      B1 revision pages (72, 73, ...) follow the same rules but live in the nav's
      `.level-content.b1` ("B1 Revision") section, use `lesson-card cheat cheat-b1`
      and are also in `REFERENCE`.
+     B1 CLASS chapters (85, ...) are normal chapters WITH checkboxes: a link in the nav's
+     `.level-content.b1c` ("B1 Classes") section, its number in `classOrder` right after 70,
+     NOT in `REFERENCE`, and its number added to both `.checklist[data-lesson=...]` CSS lists.
      new reference page: new card with class `lesson-card cheat cheat-ref`,
      a link in `.level-content.ref`, its number at the end of `classOrder`
      and in `REFERENCE`.
@@ -283,6 +286,8 @@
   .checklist[data-lesson="class49"] label,
   /* two narrow columns fit a phone without sideways scrolling */
   #class71 table { min-width: 0; }
+  #class85 table { min-width: 0; }
+  .checklist[data-lesson="class85"] label,
   .checklist[data-lesson="class70"] label,
   .checklist[data-lesson="class69"] label,
   .checklist[data-lesson="class68"] label,
@@ -326,6 +331,7 @@
   .checklist[data-lesson="class45"] input:checked + label,
   .checklist[data-lesson="class48"] input:checked + label,
   .checklist[data-lesson="class49"] input:checked + label,
+  .checklist[data-lesson="class85"] input:checked + label,
   .checklist[data-lesson="class70"] input:checked + label,
   .checklist[data-lesson="class69"] input:checked + label,
   .checklist[data-lesson="class68"] input:checked + label,
@@ -969,6 +975,10 @@
       <a href="#" onclick="goToClass(68)">Speaking: Beach vs Mountain <span class="study-time">· 40 min</span></a>
       <a href="#" onclick="goToClass(69)">Speaking: Role-Play, Ask for Information <span class="study-time">· 30 min</span></a>
       <a href="#" onclick="goToClass(70)">Speaking: Connectors for Convincing <span class="study-time">· 35 min</span></a>
+    </div>
+    <button class="level-btn" onclick="toggleLevel(this, 'b1c')" style="background: #e8f5e9; color: #1b5e20; border: 2px solid #1b5e20;">📗 B1 Classes</button>
+    <div class="level-content b1c" style="display: none;">
+      <a href="#" onclick="goToClass(85)">Class 1: Plus-que-parfait &amp; Questions <span class="study-time">· 50 min</span></a>
     </div>
     <button class="level-btn" onclick="toggleLevel(this, 'ref')" style="background: #f3e5f5; color: #6a1b9a; border: 2px solid #6a1b9a;">📌 Cheat Sheets &amp; Reference</button>
     <div class="level-content ref" style="display: none;">
@@ -12754,6 +12764,255 @@
   <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Back to Top</button>
 </div>
 
+<!-- ===================== CLASS 85: B1 CLASS 1 - PLUS-QUE-PARFAIT AND ASKING QUESTIONS ===================== -->
+<div class="lesson-card" id="class85">
+  <div class="lesson-header">
+    <h2>B1 Class 1: Plus-que-parfait &amp; Asking Questions <span class="date">— Class review</span></h2>
+  </div>
+
+  <p class="topic">Topic: A family-vocabulary quiz, le plus-que-parfait (the past of the past), and the three ways to ask a question (rising voice, est-ce que, inversion).</p>
+
+  <button class="expand-btn section-summary-btn" onclick="toggleSectionSummary(this)" data-audio="This chapter covers the first B1 class. A family vocabulary quiz, the plus-que-parfait, which is the past of the past, built with avoir or être in the imparfait plus the past participle, and the three ways to ask a question: with a rising voice, with est-ce que, and with inversion. It ends with the homework list and ten practice sentences." data-lang="en-US">🔎 What's in this chapter?</button>
+
+  <div class="progress-label"><span class="progress-count" data-lesson="class85">0 / 9 done</span></div>
+  <div class="progress-bar-wrap"><div class="progress-bar" data-lesson="class85"></div></div>
+
+  <h3>1️⃣ Warm-up: the Family Quiz</h3>
+  <div class="note">
+  The teacher quizzed the <strong>Unit 1 vocabulary</strong> (family relations, uploaded on the class portal). Your full lists are on <a href="#" onclick="goToClass(72)">U1 Family, Love &amp; Relations</a> and <a href="#" onclick="goToClass(73)">U1 Friendship</a>. <strong>✱ = my own example, not said in class.</strong>
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Question</th><th>Réponse</th><th>English</th></tr>
+  <tr><td>le fils de ma tante</td><td><span class="fr">mon cousin</span> (a girl: <span class="fr">ma cousine</span>)</td><td>my cousin</td></tr>
+  <tr><td>la mère de mon père</td><td><span class="fr">ma grand-mère</span></td><td>my grandmother</td></tr>
+  <tr><td>les enfants de mon fils</td><td><span class="fr">mes petits-enfants</span></td><td>my grandchildren</td></tr>
+  <tr><td>la fille de mon petit-fils</td><td><span class="fr">mon arrière-petite-fille</span></td><td>my great-granddaughter</td></tr>
+  <tr><td><span class="fr">la petite enfance</span></td><td>—</td><td>early childhood (it does <strong>not</strong> mean grandchildren)</td></tr>
+  <tr><td><span class="fr">arrière-grand-mère</span> ✱</td><td><span class="fr">arrière-</span> = great-</td><td>great-grandmother</td></tr>
+  </table>
+</div>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-1"><label for="c85-1"><strong>FAMILY:</strong> I can say cousin, grand-mère, petits-enfants and arrière-petite-fille in French</label></li>
+  </ul>
+
+  <h3>2️⃣ Le Plus-que-parfait: What and When</h3>
+  <div class="note">
+  In English it is the <strong>past perfect</strong> (<em>I had eaten</em>). Use it for <strong>the past of the past</strong>: an action that was already finished before another moment in the past.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Tense</th><th>Auxiliary avoir / être</th><th>+ Past participle</th><th>Example</th></tr>
+  <tr><td>passé composé</td><td>présent</td><td>participe passé</td><td><span class="fr">J'ai mangé</span> = I ate / I have eaten</td></tr>
+  <tr><td><strong>plus-que-parfait</strong></td><td><strong>imparfait</strong></td><td>participe passé</td><td><span class="fr">J'avais mangé</span> = I had eaten</td></tr>
+  </table>
+</div>
+  <p class="example"><span class="fr">J'avais oublié de vous informer de mon absence d'hier.</span> = I had forgotten to inform you about my absence yesterday.<br>Class example: the absence was yesterday, and the forgetting came before the moment you are talking about, so it is the past of the past.<br>More detail, with être verbs: <a href="#" onclick="goToClass(57)">class 57, Le Plus-que-parfait</a>.</p>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-2"><label for="c85-2"><strong>STRUCTURE:</strong> I can explain when to use the plus-que-parfait and that it is avoir/être in the imparfait + participe passé</label></li>
+  </ul>
+
+  <h3>3️⃣ Imparfait of Avoir and Être (by heart)</h3>
+  <div class="note">
+  The teacher said: learn these <strong>by heart</strong>; they should be automatic. The stem rule is only for when you forget: take the <em>nous</em> form of the present, drop <em>-ons</em>, add the endings (<em>nous avons</em> → <em>av-</em> → <em>j'avais</em>). <strong>Être is the exception</strong>: <em>nous sommes</em> has no <em>-ons</em>, so the stem is <em>ét-</em>.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Pronoun</th><th>avoir</th><th>être</th></tr>
+  <tr><td>je / j'</td><td><span class="fr">j'avais</span></td><td><span class="fr">j'étais</span></td></tr>
+  <tr><td>tu</td><td><span class="fr">tu avais</span></td><td><span class="fr">tu étais</span></td></tr>
+  <tr><td>il / elle / on</td><td><span class="fr">il avait</span></td><td><span class="fr">il était</span></td></tr>
+  <tr><td>nous</td><td><span class="fr">nous avions</span></td><td><span class="fr">nous étions</span></td></tr>
+  <tr><td>vous</td><td><span class="fr">vous aviez</span></td><td><span class="fr">vous étiez</span></td></tr>
+  <tr><td>ils / elles</td><td><span class="fr">ils avaient</span></td><td><span class="fr">ils étaient</span></td></tr>
+  </table>
+</div>
+  <p class="example">Imparfait endings: <span class="fr">-ais, -ais, -ait, -ions, -iez, -aient</span></p>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-3"><label for="c85-3"><strong>IMPARFAIT:</strong> I know the imparfait of avoir and être by heart</label></li>
+  </ul>
+
+  <h3>4️⃣ The Past Participle</h3>
+  <div class="note">
+  Group 1 (<em>-er</em>) → <strong>-é</strong>. Group 2 (<em>-ir</em>) → <strong>-i</strong>. Group 3 is irregular: the teacher called the list of verbs <strong>non-negotiable</strong>, learn it by heart. In class the students practised <em>manger, parler, pouvoir, vendre, vouloir, faire</em>. ✱ = my example (<em>finir</em>).
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Verb</th><th>Participe passé</th><th>Plus-que-parfait</th></tr>
+  <tr><td>parler (group 1)</td><td><span class="fr">parlé</span></td><td><span class="fr">J'avais parlé</span></td></tr>
+  <tr><td>manger (group 1)</td><td><span class="fr">mangé</span></td><td><span class="fr">J'avais mangé</span></td></tr>
+  <tr><td>finir (group 2) ✱</td><td><span class="fr">fini</span></td><td><span class="fr">J'avais fini</span></td></tr>
+  <tr><td>pouvoir</td><td><span class="fr">pu</span></td><td><span class="fr">J'avais pu</span></td></tr>
+  <tr><td>vendre</td><td><span class="fr">vendu</span></td><td><span class="fr">J'avais vendu</span></td></tr>
+  <tr><td>vouloir</td><td><span class="fr">voulu</span></td><td><span class="fr">J'avais voulu</span></td></tr>
+  <tr><td>faire</td><td><span class="fr">fait</span></td><td><span class="fr">J'avais fait</span></td></tr>
+  </table>
+</div>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-4"><label for="c85-4"><strong>PARTICIPLES:</strong> I can make the participle of -er and -ir verbs and I know pu, vendu, voulu, fait</label></li>
+  </ul>
+
+  <h3>5️⃣ Asking Questions: 3 Ways</h3>
+  <div class="note">
+  The teacher said this is <strong>very important</strong> and that he will ask about it. Choose the way that fits <strong>who you speak to</strong>. Everything in <strong>(brackets)</strong> is optional. <em>Registre familier</em> = everyday talk; <em>standard</em> = neutral, middle level; <em>soutenu</em> = high, formal level (writing, official speech).
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Way</th><th>Register</th><th>Pattern</th><th>Example</th></tr>
+  <tr><td><strong>1. Rising voice</strong></td><td>familier / standard</td><td>Sujet + verbe (+ complément) (+ mot interrogatif) + voix montante ?</td><td><span class="fr">On peut annuler par SMS ?</span><br><span class="fr">On peut faire quoi ?</span></td></tr>
+  <tr><td><strong>2. Est-ce que</strong></td><td>familier / standard</td><td>(mot interrogatif) + est-ce que + sujet + verbe (+ complément) ?</td><td><span class="fr">Est-ce qu'on peut annuler par SMS ?</span><br><span class="fr">Qu'est-ce qu'on peut faire ?</span></td></tr>
+  <tr><td><strong>3. Inversion</strong></td><td>soutenu</td><td>(mot interrogatif) + verbe + sujet (+ complément) ?</td><td><span class="fr">Peut-on annuler par SMS ?</span><br><span class="fr">Que peut-on faire ?</span></td></tr>
+  </table>
+</div>
+  <h3>6️⃣ Way 1: Rising Voice</h3>
+  <div class="note">
+  Same word order as a statement, only your <strong>voice goes up</strong> at the end. The teacher's rule: <strong>subject first, then the verb</strong>. In writing, only the <strong>?</strong> shows it. A question word goes <strong>at the end</strong>.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Statement (voice down)</th><th>Question (voice up)</th></tr>
+  <tr><td><span class="fr">Tu manges du riz.</span></td><td><span class="fr">Tu manges du riz ?</span></td></tr>
+  <tr><td><span class="fr">On peut annuler par SMS.</span></td><td><span class="fr">On peut annuler par SMS ?</span></td></tr>
+  <tr><td><span class="fr">Tu parles français.</span> ✱</td><td><span class="fr">Tu parles français ?</span></td></tr>
+  <tr><td>(question word at the end)</td><td><span class="fr">On peut faire quoi ?</span><br><span class="fr">Tu pars quand ?</span> ✱</td></tr>
+  </table>
+</div>
+  <p class="example">French nouns need an article: <span class="fr">du riz</span> (<em>du / de la / des</em> = some, when the amount is not exact).</p>
+  <h3>7️⃣ Way 2: Est-ce que</h3>
+  <div class="note">
+  <em>Est-ce que</em> works like <strong>do</strong> in English (<em>Do you eat rice?</em>): put it in front of a statement and it becomes a question. A question word goes <strong>before</strong> it. Before a vowel it shortens: <em>est-ce que</em> → <strong>est-ce qu'</strong>. It works in any tense: put the verb in the tense you need.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Statement</th><th>With est-ce que</th></tr>
+  <tr><td><span class="fr">Tu manges du riz.</span></td><td><span class="fr">Est-ce que tu manges du riz ?</span></td></tr>
+  <tr><td><span class="fr">On peut annuler par SMS.</span></td><td><span class="fr">Est-ce qu'on peut annuler par SMS ?</span></td></tr>
+  <tr><td><span class="fr">On pouvait annuler par SMS.</span> (past)</td><td><span class="fr">Est-ce qu'on pouvait annuler par SMS ?</span></td></tr>
+  <tr><td><span class="fr">On pourra annuler par SMS.</span> ✱ (future)</td><td><span class="fr">Est-ce qu'on pourra annuler par SMS ?</span></td></tr>
+  <tr><td>(question word) on peut faire quoi</td><td><span class="fr">Qu'est-ce qu'on peut faire ?</span> (<em>que</em> + <em>est-ce que</em>)</td></tr>
+  <tr><td>où ✱</td><td><span class="fr">Où est-ce que tu habites ?</span></td></tr>
+  </table>
+</div>
+  <h3>8️⃣ Way 3: Inversion and the -t- Rule</h3>
+  <div class="note">
+  Swap them: <strong>verb first, then the subject</strong>, joined with a hyphen: <em>tu parles</em> → <em>parles-tu</em>. The teacher said that for the formal way you also need <strong>vous</strong>, not only the inversion.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Statement</th><th>Inversion</th></tr>
+  <tr><td><span class="fr">On peut annuler par SMS.</span></td><td><span class="fr">Peut-on annuler par SMS ?</span></td></tr>
+  <tr><td><span class="fr">Vous pouvez annuler par SMS.</span> ✱</td><td><span class="fr">Pouvez-vous annuler par SMS ?</span></td></tr>
+  <tr><td><span class="fr">Tu parles français.</span> ✱</td><td><span class="fr">Parles-tu français ?</span></td></tr>
+  <tr><td>(question word)</td><td><span class="fr">Que peut-on faire ?</span><br><span class="fr">Où habitez-vous ?</span> ✱</td></tr>
+  </table>
+</div>
+  <div class="note">
+  <strong>The -t- rule (class):</strong> when the verb ends in a <strong>vowel</strong> and the subject is <em>il, elle</em> or <em>on</em>, add <strong>-t-</strong> between them so two vowels do not meet.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Case</th><th>Example</th></tr>
+  <tr><td>Verb ends in a <strong>vowel</strong> + il / elle / on → add <strong>-t-</strong></td><td><span class="fr">Quand va-t-elle ?</span><br><span class="fr">Pourquoi va-t-elle ?</span><br><span class="fr">Parle-t-il français ?</span> ✱</td></tr>
+  <tr><td>Verb ends in a <strong>consonant</strong> → no -t-</td><td><span class="fr">Quand vient-elle ?</span><br><span class="fr">Peut-on annuler ?</span></td></tr>
+  <tr><td>Wrong</td><td>✗ <span class="fr">va-elle</span> · ✗ <span class="fr">parle-il</span> ✱</td></tr>
+  </table>
+</div>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-5"><label for="c85-5"><strong>3 WAYS:</strong> I can ask the same question in 3 ways: rising voice, est-ce que, inversion</label></li>
+  </ul>
+
+  <h3>9️⃣ Question Words and Which Way to Use</h3>
+  <div class="note">
+  The teacher listed the question words and said you cannot use them anyhow: <strong>it depends on the context</strong>. ✱ = my own example.
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Word</th><th>English</th><th>Example</th></tr>
+  <tr><td><span class="fr">où</span></td><td>where</td><td><span class="fr">Où va-t-elle ?</span></td></tr>
+  <tr><td><span class="fr">quand</span></td><td>when</td><td><span class="fr">Quand va-t-elle ?</span></td></tr>
+  <tr><td><span class="fr">pourquoi</span></td><td>why</td><td><span class="fr">Pourquoi va-t-elle ?</span></td></tr>
+  <tr><td><span class="fr">que / qu' / quoi</span></td><td>what</td><td><span class="fr">Que peut-on faire ?</span> · <span class="fr">On peut faire quoi ?</span></td></tr>
+  <tr><td><span class="fr">qui</span></td><td>who</td><td><span class="fr">Qui peut venir ?</span> ✱</td></tr>
+  <tr><td><span class="fr">combien</span></td><td>how much / how many</td><td><span class="fr">Combien ça coûte ?</span> ✱</td></tr>
+  <tr><td><span class="fr">quel / quelle</span></td><td>which</td><td><span class="fr">Quelle heure est-il ?</span> ✱</td></tr>
+  <tr><td><span class="fr">comment</span></td><td>how (not clearly heard in class)</td><td><span class="fr">Comment peut-on annuler ?</span> ✱</td></tr>
+  </table>
+</div>
+  <div class="table-wrap">
+<table>
+  <tr><th>Who you talk to</th><th>Use</th><th>Example</th></tr>
+  <tr><td>a friend, everyday</td><td>tu + rising voice or est-ce que</td><td><span class="fr">Tu viens ?</span> · <span class="fr">Est-ce que tu viens ?</span> ✱</td></tr>
+  <tr><td>a boss, teacher or the examiner</td><td>vous + est-ce que, or inversion</td><td><span class="fr">Est-ce que vous pouvez annuler ?</span> ✱ · <span class="fr">Pouvez-vous annuler ?</span> ✱</td></tr>
+  <tr><td>formal writing</td><td>inversion</td><td><span class="fr">Peut-on annuler par SMS ?</span></td></tr>
+  </table>
+</div>
+  <p class="example">Class discussion: the three ways are not locked to one person. You choose <em>tu</em> or <em>vous</em> by the situation (friend or boss); the word order follows the way you choose. Learn to <strong>understand all three</strong>: the examiner may use any of them.</p>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-6"><label for="c85-6"><strong>QUESTION WORDS:</strong> I know où, quand, pourquoi, que/quoi, qui, combien, quel and the -t- rule</label></li>
+  </ul>
+
+  <h3>🔟 Practice: 10 Plus-que-parfait Sentences</h3>
+  <div class="note">
+  These are <strong>my own</strong> sentences, not from the class. Say each one in French first, then tap <em>Show</em> to check. Number 9 uses <em>être</em> (the participle agrees with <em>elle</em>).
+  </div>
+  <div class="table-wrap">
+<table>
+  <tr><th>English</th><th>Français</th></tr>
+  <tr><td>I had eaten before the class.</td><td><details><summary>Show</summary><span class="fr">J'avais mangé avant le cours.</span></details></td></tr>
+  <tr><td>You had spoken with the teacher.</td><td><details><summary>Show</summary><span class="fr">Tu avais parlé avec le professeur.</span></details></td></tr>
+  <tr><td>He had sold his bike.</td><td><details><summary>Show</summary><span class="fr">Il avait vendu son vélo.</span></details></td></tr>
+  <tr><td>We had wanted to come.</td><td><details><summary>Show</summary><span class="fr">Nous avions voulu venir.</span></details></td></tr>
+  <tr><td>You (plural) had done the exercise.</td><td><details><summary>Show</summary><span class="fr">Vous aviez fait l'exercice.</span></details></td></tr>
+  <tr><td>They had forgotten their keys.</td><td><details><summary>Show</summary><span class="fr">Ils avaient oublié leurs clés.</span></details></td></tr>
+  <tr><td>I had been able to call my friend.</td><td><details><summary>Show</summary><span class="fr">J'avais pu appeler mon ami.</span></details></td></tr>
+  <tr><td>She had finished her work before six o'clock.</td><td><details><summary>Show</summary><span class="fr">Elle avait fini son travail avant six heures.</span></details></td></tr>
+  <tr><td>She had already left.</td><td><details><summary>Show</summary><span class="fr">Elle était déjà partie.</span></details></td></tr>
+  <tr><td>We had already eaten when you arrived.</td><td><details><summary>Show</summary><span class="fr">Nous avions déjà mangé quand tu es arrivé.</span></details></td></tr>
+  </table>
+</div>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-7"><label for="c85-7"><strong>PRACTICE:</strong> I said all 10 sentences in French and checked them</label></li>
+  </ul>
+
+  <h3>📝 Homework and What to Learn</h3>
+  <div class="note">
+  From the recording. <strong>No deadline was said.</strong>
+  </div>
+  <ul>
+    <li>Learn the <strong>imparfait of avoir and être</strong> by heart.</li>
+    <li>Learn the <strong>past participles of group 3</strong> (the teacher: non-negotiable, by heart).</li>
+    <li>Revise the vocabulary on the class portal: family relations (Unit 1), the friendship words (<em>les relations amicales</em>), and <em>Vivre ensemble</em> (Unit 2). The teacher said he would send the friendship list again.</li>
+    <li>Know the <strong>3 ways to ask a question</strong>: the teacher said he will ask you.</li>
+    <li>From the previous class: a student said you were asked to go through <strong>one paragraph</strong> (no details in this recording).</li>
+  </ul>
+  <ul class="checklist" data-lesson="class85" style="margin: 12px 0 20px;">
+    <li><input type="checkbox" id="c85-8"><label for="c85-8"><strong>HOMEWORK:</strong> I read the homework list and know what to learn</label></li>
+  </ul>
+
+  <h3>⚠️ Doubtful Lines (check with your teacher)</h3>
+  <div class="note">
+  The recordings are noisy, so I mark what I could not hear clearly instead of guessing.
+  </div>
+  <ul>
+    <li><strong>Transcripts:</strong> the English file catches the spoken French better; the French file is an automatic translation with several mistakes.</li>
+    <li><strong>arrière-petite-fille:</strong> the teacher's answer is hard to hear. It is the standard French word; if your teacher said something else, trust your teacher.</li>
+    <li><strong>Registre standard:</strong> the description was mixed (neutral and professional; he also mentioned news, TV and writers). The table follows the Édito book's grouping.</li>
+    <li><strong>Question words:</strong> the teacher listed what, where, when, why, who, how much or how many, and which. <em>Comment</em> was not clearly heard.</li>
+    <li><strong>Exam:</strong> the recording says this is very important for "the D1"; I could not tell which exam that means.</li>
+    <li><strong>Unit 2 title:</strong> the teacher asked what <em>Vivre ensemble…</em> means (answer: live together on Earth); the rest of the title is unclear.</li>
+    <li><strong>Thursday:</strong> the teacher said both that there is and is not a class on Thursday.</li>
+    <li><strong>✱</strong> = my own example, not said in class.</li>
+  </ul>
+  <h3>✅ Overall Mastery</h3>
+  <div class="gem-bottom"><button class="copy-btn" onclick="mergeClassAndPrompt(this, '📚 COMPLETE SITE FEATURES &amp; HOW TO USE THEM\n═════════════════════════════════════════\n\n✅ INTERACTIVE CHECKLISTS:\n• 💚 GREEN CHECKBOXES: Light green unchecked, dark green when mastered\n• 📊 PROGRESS BAR: Shows % complete at top\n• 📈 COUNTER: Displays &quot;X / Y done&quot;\n• 💙 BLUE TEXT: A2 checklists in blue (#1565c0), fades to gray + strikethrough once checked\n• ⚪ SMOOTH ANIMATIONS: Fade to gray when checked\n\n🎓 LEVEL COMPLETION BADGES:\n• Shows 🎓 on A2 button when all A2 classes are 100% complete\n\n📖 LEARNING CONTENT:\n• 🔊 AUDIO BUTTONS for explanations\n• 📝 PRACTICE TABLES with examples\n• 📋 EXPANDABLE SECTIONS\n\n🚀 LEARNING STRATEGY:\n• ✅ CHECKLIST ITEMS SIT RIGHT AFTER THEIR OWN TOPIC: read a topic\'s content, check its item(s), then move to the next topic\n• 📌 One general &quot;Overall Mastery&quot; item stays at the very bottom\n• 💡 ALWAYS GIVE A CONCRETE EXAMPLE: never ask or explain a grammar point in the abstract (e.g. don\'t just ask “is this word feminine or masculine?” with no context). Every explanation and every question needs a real French sentence attached, so I can see how it is actually used - grammar rules alone are useless to me without seeing them in a sentence I could really say.\n• 🎯 CHECK ONLY WHEN YOU UNDERSTAND\n• 💾 AUTO-SAVE with localStorage\n• 🎤 BEFORE ANY SPEAKING/PRONUNCIATION PRACTICE: ask me to turn on your voice/speaking mode first (tap the mic/voice icon in Gemini), so you can actually hear me say the words out loud\n• 🌐 ALWAYS EXPLAIN IN ENGLISH: keep every explanation, correction, hint and instruction in English, even when I answer in French or the lesson text is in French. Only French examples and my own French answers stay in French. Never switch your explanations to French unless I ask for it.\n• 🚫 DURING THE EXAM: never tell me to check off a box or go back to the website - that interrupts my focus mid-test. Just keep testing me straight through both passes. The checklist is something I handle myself afterward, not something you should mention or prompt while I am being tested.\n• 📝 MAKE THE EXAM THOROUGH: ask at least 2-3 questions per topic, not just one - a 4-5 question exam is too short. Mix it up: fill-in-the-blank, translate a sentence, build your own sentence, correct a mistake. Give me example sentences alongside your questions so I have a model to work from, not just a bare question.\n• ✅ GRADE CAREFULLY, DON\'T JUST MOVE ON: before saying &quot;Correct&quot;, compare what I said word-for-word against the actual expected answer - a fragment, a partial sentence, or something that only reuses one or two words from the question is NOT correct, even if it sounds close. If I say &quot;I don\'t know&quot;, skip the question, or give an incomplete/wrong answer, do NOT silently move to the next question - tell me the correct answer, then ask me to repeat it back correctly myself, and only move on once I\'ve actually said the right answer out loud or in writing.\n• 🏁 RUN THE EXAM TWICE: first pass with typed answers — when I finish, say &quot;Well done! Now turn on voice mode and let\'s do this exam again, out loud this time.&quot; Second pass with spoken answers — only once I finish THAT, say &quot;Excellent ✅ You are done here, go back to next lesson.&quot;\n\n═════════════════════════════════════════\n\nTEACH ME SLOWLY\n\nThis chapter is B1 Class 1: a family-vocabulary quiz, le plus-que-parfait and the three ways to ask a question.\n\nFAMILY: le fils de ma tante = mon cousin (ma cousine for a girl); la mere de mon pere = ma grand-mere; les enfants de mon fils = mes petits-enfants; la fille de mon petit-fils = mon arriere-petite-fille; la petite enfance = early childhood (not grandchildren).\n\nPLUS-QUE-PARFAIT = English past perfect (I had eaten). Use: the past of the past, an action finished before another past moment. Structure: avoir or etre in the imparfait + past participle. (Passe compose = avoir or etre in the present + past participle.) Model: J\'avais oublie de vous informer de mon absence d\'hier.\n\nIMPARFAIT OF AVOIR: j\'avais, tu avais, il/elle/on avait, nous avions, vous aviez, ils/elles avaient. ETRE: j\'etais, tu etais, il/elle/on etait, nous etions, vous etiez, ils/elles etaient. If I forget: nous form of the present, drop -ons, add -ais -ais -ait -ions -iez -aient (nous avons -> j\'avais). Exception: etre (nous sommes -> et-).\n\nPAST PARTICIPLES: -er -> e (parler -> parle, manger -> mange); -ir -> i (finir -> fini); group 3 irregular, by heart: pouvoir -> pu, vendre -> vendu, vouloir -> voulu, faire -> fait.\n\nTHREE WAYS TO ASK A QUESTION (brackets = optional): 1 RISING VOICE (familier, standard): Sujet + verbe (+ complement) (+ mot interrogatif) + voix montante: On peut annuler par SMS ? / On peut faire quoi ? 2 EST-CE QUE (familier, standard): (mot interrogatif) + est-ce que + sujet + verbe (+ complement) ?: Est-ce qu\'on peut annuler par SMS ? / Qu\'est-ce qu\'on peut faire ? 3 INVERSION (soutenu, formal): (mot interrogatif) + verbe + sujet (+ complement) ?: Peut-on annuler par SMS ? / Que peut-on faire ? In a formal talk also use vous: Pouvez-vous annuler par SMS ?\n\nTHE -T- RULE: verb ends in a vowel + il/elle/on: add -t-: Quand va-t-elle ? Pourquoi va-t-elle ? If the verb ends in a consonant: Quand vient-elle ?\n\nQUESTION WORDS: ou, quand, pourquoi, que/qu\'/quoi, qui, combien, quel/quelle, comment.\n\nTeach me in this order: (1) the family words, (2) what the plus-que-parfait is and when to use it, (3) the imparfait of avoir and etre, (4) the participles, (5) the three ways to ask a question, (6) question words and the -t- rule. Test me after each part. At the end ask me to turn 5 statements into questions in all 3 ways and to say 5 plus-que-parfait sentences. Mark me strictly on grammar, accents and word order.')" style="background: #e8f5e9; color: #2e7d32; border-color: #2e7d32;">📋 Copy for Gemini</button>
+  <span class="copy-hint">Copy to Gemini for practicing</span></div>
+  <ul class="checklist" data-lesson="class85">
+    <li><input type="checkbox" id="gemini-skill-class85"><label for="gemini-skill-class85"><strong>GEMINI TEST:</strong> I completed the Gemini skill test for this chapter</label></li>
+  </ul>
+
+  <button class="back-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Back to Top</button>
+</div>
+
 <!-- ===================== CLASS 71: TENSES AT A GLANCE (REFERENCE PAGE) ===================== -->
 <div class="lesson-card cheat cheat-ref" id="class71">
   <div class="lesson-header">
@@ -15695,7 +15954,7 @@
 let currentClass = 1;
 // Real class numbers in order. There is no class 24 (renumbered away), so
 // navigation must walk this list instead of assuming a contiguous 1..N range.
-const classOrder = [1,2,35,36,37,38,39,40,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31,32,33,34,50,41,42,45,66,43,44,46,48,49,51,52,53,54,55,56,57,58,59,20,60,61,62,63,67,68,69,70,64,65,71,72,73,74,75,76,77,78,79,80,81,82,83,84];
+const classOrder = [1,2,35,36,37,38,39,40,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31,32,33,34,50,41,42,45,66,43,44,46,48,49,51,52,53,54,55,56,57,58,59,20,60,61,62,63,67,68,69,70,85,64,65,71,72,73,74,75,76,77,78,79,80,81,82,83,84];
 const totalClasses = classOrder.length;
 
 // Update chapter colors based on completion
@@ -16304,7 +16563,7 @@ window.addEventListener('DOMContentLoaded', function() {
       const label = link && link.firstChild ? link.firstChild.textContent.trim() : '';
       const h2 = card.querySelector('h2');
       const title = (h2 ? h2.firstChild.textContent : label).replace(/\s+/g, ' ').trim() || label;
-      const lvl = link && link.classList.contains('cs-b1') ? 'B1' : link && link.classList.contains('cs-link') ? '' : (link && link.closest('.level-content') && link.closest('.level-content').classList.contains('a2') ? 'A2' : 'A1');
+      const lvl = link && (link.classList.contains('cs-b1') || (link.closest('.level-content') && link.closest('.level-content').classList.contains('b1c'))) ? 'B1' : link && link.classList.contains('cs-link') ? '' : (link && link.closest('.level-content') && link.closest('.level-content').classList.contains('a2') ? 'A2' : 'A1');
       const text = card.textContent.replace(/\s+/g, ' ');
       index.push({ n, name: label || title, title, lvl, text, ntext: norm(text), nname: norm(label + ' ' + title) });
     });
