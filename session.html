@@ -117,6 +117,7 @@
       </div>
       <div class="tools" style="margin-top:10px">
         <label style="font-size:14px"><input type="checkbox" id="coloursOn" checked> 🎨 Colour the words</label>
+        <label style="font-size:14px"><input type="checkbox" id="autoSay" checked> 🔊 Say a word when I tap it</label>
         <button class="sm" id="knowAll">✅ Mark the blue words as known</button>
       </div>
       <p class="hint" id="legend"><span class="swatch" style="background:#dbeafe;margin-left:0"></span>new <span class="swatch" style="background:#fff3a8"></span>learning <span class="swatch" style="background:#fff"></span>no colour = known. Tap a word to change its colour.</p>
@@ -237,6 +238,14 @@
   /* ---------- word colours: new (blue), learning (yellow), known (plain) ---------- */
   var LS_S = 'study_states', LS_C = 'study_colours';
   var states = load(LS_S, {}), coloursOn = load(LS_C, true) !== false;
+  var LS_A = 'study_autosay', autoSay = load(LS_A, true) !== false;
+  // what to say for a tapped word: an elision like l' or j' is said together with the word after it
+  function sayText(wEl) {
+    var w = wEl.getAttribute('data-w');
+    if (!/['’]$/.test(w)) return w;
+    var all = wEl.parentNode ? wEl.parentNode.querySelectorAll('.w') : [], i = Array.prototype.indexOf.call(all, wEl);
+    return all[i + 1] ? w + all[i + 1].getAttribute('data-w') : w;
+  }
   function stateOf(word) {
     var k = normKey(word);
     if (states[k]) return states[k];
@@ -512,6 +521,7 @@
   function closeSheet() { $('sheet').classList.remove('open'); var s = document.querySelector('.w.sel'); if (s) s.classList.remove('sel'); sheetWord = null; }
   function openSheet(wEl) {
     var word = wEl.getAttribute('data-w'), sh = $('sheet');
+    if (autoSay) speak(sayText(wEl));
     var prev = document.querySelector('.w.sel'); if (prev) prev.classList.remove('sel'); wEl.classList.add('sel'); sheetWord = word;
     sh.textContent = '';
     var x = el('button', 'x sm', '✕'); x.setAttribute('aria-label', 'Close'); x.onclick = closeSheet; sh.appendChild(x);
@@ -577,7 +587,7 @@
       var tr = el('tr'), c = cached(w), en = el('td', 'en' + (c ? '' : ''), c ? c[0] : '—');
       if (!c && !isElision(w)) left++;
       en.onclick = function () { en.classList.toggle('show'); };
-      var f = el('td', 'fr', w), s = el('td'); var b = el('button', 'sm', '🔊'); b.setAttribute('aria-label', 'Hear ' + w); b.onclick = function () { speak(w); }; s.appendChild(b);
+      var f = el('td', 'fr', w), s = el('td'); f.style.cursor = 'pointer'; f.onclick = function () { speak(w); }; var b = el('button', 'sm', '🔊'); b.setAttribute('aria-label', 'Hear ' + w); b.onclick = function () { speak(w); }; s.appendChild(b);
       tr.appendChild(f); tr.appendChild(en); tr.appendChild(s); tb.appendChild(tr);
     });
     $('listStatus').textContent = uniq.length + ' different words' + (left ? ' · ' + left + ' meanings still to load' : ' · all meanings loaded');
@@ -622,6 +632,7 @@
     if (!rv.cur) { rv.q.shift(); return nextCard(); }
     $('rvShow').hidden = false; $('rvHear').hidden = false; $('rvSay').hidden = false;
     $('rvWord').textContent = rv.cur.w; $('rvCount').textContent = rv.q.length + ' left';
+    if (autoSay) speak(rv.cur.w);
   }
   function revealCard() {
     var s = rv.cur; if (!s) return;
@@ -943,6 +954,8 @@
   $('listBtn').onclick = function () { var b = $('listBox'); b.hidden = !b.hidden; if (!b.hidden) { buildUniq(); paintList(); b.scrollIntoView({ behavior: 'smooth' }); } };
   $('loadAll').onclick = loadAll;
   $('ankiBtn').onclick = function () { exportAnki(false); }; $('ankiCopy').onclick = function () { exportAnki(true); };
+  $('autoSay').checked = autoSay;
+  $('autoSay').onchange = function () { autoSay = $('autoSay').checked; store(LS_A, autoSay); if (!autoSay) { try { speechSynthesis.cancel(); } catch (e) {} } };
   $('coloursOn').onchange = function () { coloursOn = $('coloursOn').checked; store(LS_C, coloursOn); applyColours(); };
   $('knowAll').onclick = function () {
     var seen = {}, list = [];
