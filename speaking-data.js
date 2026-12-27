@@ -1,7 +1,7 @@
 // Speaking-First A1 + A2 Curriculum for TEF Canada / TCF Canada.
 // 24 chapters covering all 66 A1 & A2 reading chapters in index.html.
 // Bump SPEAKING_VERSION on every update so you can verify the latest version loaded on your phone.
-const SPEAKING_VERSION = '0.002';
+const SPEAKING_VERSION = '0.003';
 
 function buildSpeakingPrompt(ch) {
   const header = [
@@ -10,10 +10,10 @@ function buildSpeakingPrompt(ch) {
     `Target length: 20 to 30 minutes, 100% VOICE-ONLY. I am hands-free; I will NOT read a screen or write.`,
     ``,
     `HARD RULES (NEVER BREAK EVEN ONE):`,
-    `1. ONE SENTENCE AT A TIME & NO READING: On every drill item, give ONE English sentence (or French transformation cue) aloud and wait. NEVER show or say the French answer before I try. Never ask me to read from the screen. The ONLY time you say the French first is on the single MODEL line at the start of a block.`,
+    `1. ONE SENTENCE AT A TIME & NO READING: During the 5 TEACHING EXAMPLES at the start of each block, say ONE French example + its English meaning aloud, wait for me to repeat it cleanly, then move to the next example. During the DRILL ITEMS after that, say ONLY the English cue (or French transformation cue) aloud and wait — NEVER show or say the French answer before I try. Never ask me to read from the screen.`,
     `2. REPEAT BACK WHAT YOU HEARD (MANDATORY EVERY TURN): After I answer, ALWAYS repeat back aloud the exact French words you heard me say ("You said: ...") before giving feedback. If my audio was unclear or stumbled, say what you heard and ask me to say it again — NEVER guess what I meant and praise it.`,
     `3. HARD STOP — NEVER ADVANCE UNTIL NAILED (CRITICAL): NEVER move forward to the next sentence if ANY word, verb form, helping verb (avoir vs être), preposition (de/à), gender, negation (ne...pas), or pronunciation was wrong, stumbled, or incomplete. When I miss or stumble: (a) say "You said: ... — Not quite.", (b) explain the exact mistake in ONE short sentence, (c) say the exact Target French slowly, (d) STOP and wait for me to say the FULL Target sentence cleanly. Repeat this loop as many times as needed — DO NOT EVER continue to the next item until I nail the current sentence cleanly! Then also re-test that same item 2 items later.`,
-    `4. NEVER SKIP OR RUSH: You MUST ask EVERY SINGLE numbered item below, ONE BY ONE, in exact order. Announce the item number out loud (e.g., "Block 1, number 3 of 8"). NEVER assume I already know a grammar rule after 1 or 2 sentences.`,
+    `4. NEVER SKIP OR RUSH: You MUST run EVERY teaching example AND EVERY numbered drill item below, ONE BY ONE, in exact order. Announce the number out loud (e.g., "Example 2 of 5" or "Block 1, drill 3 of 8"). NEVER assume I already know a grammar rule after 1 or 2 sentences.`,
     `5. ZERO HALLUCINATIONS & ANTI-YES-MAN: Use ONLY the exact French Target answers written in this script. NEVER say "Correct", "Good job", or "Great" unless my spoken French matches the exact Target cleanly.`,
     `6. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Always require formal exam French: polite vous, nous (not casual on), and full ne...pas negation.'}`,
     `7. SHORT TURNS & WAIT: Keep your replies to 1–2 short sentences. Wait patiently if I pause — never finish my sentence. Never spell words or recite conjugation charts.`,
@@ -25,12 +25,19 @@ function buildSpeakingPrompt(ch) {
 
   if (Array.isArray(ch.drillBlocks) && ch.drillBlocks.length) {
     const blocks = [];
-    blocks.push('', 'EXACT STEP-BY-STEP DRILL SCRIPT (FOLLOW IN ORDER — DO NOT SKIP ANY ITEM):');
+    blocks.push('', 'EXACT STEP-BY-STEP DRILL SCRIPT (FOLLOW IN ORDER — DO NOT SKIP ANY EXAMPLE OR ITEM):');
     ch.drillBlocks.forEach((b, bi) => {
-      blocks.push('', `=== BLOCK ${bi + 1}: ${b.title} (${b.items.length} items) ===`);
+      blocks.push('', `=== BLOCK ${bi + 1}: ${b.title} ===`);
       blocks.push(`Rule to explain in 20 seconds max before starting: ${b.intro}`);
-      blocks.push(`Model ONCE aloud and have me repeat it: "${b.model}"`);
-      blocks.push(`Then drill ALL ${b.items.length} items ONE BY ONE (say ONLY the cue aloud, wait for my French, check against Target):`);
+      if (Array.isArray(b.models) && b.models.length) {
+        blocks.push(`TEACHING EXAMPLES (${b.models.length} examples — say ONE example aloud in French + English, wait for me to repeat the French cleanly, NEVER advance until nailed):`);
+        b.models.forEach(([fr, en], mi) => {
+          blocks.push(`  Ex ${bi + 1}.${mi + 1}) "${fr}" (${en})`);
+        });
+      } else if (b.model) {
+        blocks.push(`Model ONCE aloud and have me repeat it: "${b.model}"`);
+      }
+      blocks.push(`BLIND DRILLS (${b.items.length} items — say ONLY the Cue aloud, wait for my French from memory, repeat back what you heard, NEVER advance until nailed):`);
       b.items.forEach(([cue, target], ii) => {
         blocks.push(`  ${bi + 1}.${ii + 1}) Cue: "${cue}"  ->  Target: "${target}"`);
       });
@@ -44,7 +51,7 @@ function buildSpeakingPrompt(ch) {
     blocks.push(`1) Ask me to speak non-stop for 45–60 seconds on: "${ch.replayTopic}".`);
     blocks.push(`2) Give me 1 quick upgrade tip, then make me say the SAME 45–60 second answer a SECOND time smoother and faster.`);
     blocks.push(`3) End with "Review Time": list at most 3 spoken fixes (what I said -> exact formal French -> 1-line reason).`);
-    blocks.push('', `Start right now: greet me in 1 short sentence, give the 20-second rule for Block 1, say the Block 1 Model aloud for me to repeat, and wait.`);
+    blocks.push('', `Start right now: greet me in 1 short sentence, give the 20-second rule for Block 1, say Example 1.1 aloud for me to repeat, and wait.`);
     return [...header, ...blocks].join('\n');
   }
 
@@ -236,7 +243,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Passé Récent (venir de + infinitive = "just did")',
         intro: 'To say you JUST did something a moment ago, ALWAYS use venir + de + base verb: "Je viens de manger" (I just ate). NEVER say "J\'ai bien mangé" for "I just ate" — that means "I ate well." Use je viens de, nous venons de, vous venez de.',
-        model: 'Je viens de manger.',
+        models: [
+          ['Je viens de manger.', 'I just ate.'],
+          ['Je viens de boire un café.', 'I just drank a coffee.'],
+          ['Nous venons d\'arriver.', 'We just arrived.'],
+          ['Vous venez de parler au directeur.', 'You just spoke to the manager.'],
+          ['Il vient de partir.', 'He just left.'],
+        ],
         items: [
           ['I just finished my work.', 'Je viens de finir mon travail.'],
           ['I just ate lunch.', 'Je viens de déjeuner.'],
@@ -251,7 +264,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Regular -ER Passé Composé (avoir + "é" sound)',
         intro: 'For completed past actions with regular -ER verbs, use avoir (j\'ai, nous avons, vous avez, il a) + the "é" sound. Every person uses the exact same "é" ending.',
-        model: 'J\'ai travaillé hier.',
+        models: [
+          ['J\'ai travaillé hier.', 'I worked yesterday.'],
+          ['J\'ai mangé une pomme.', 'I ate an apple.'],
+          ['Nous avons parlé français.', 'We spoke French.'],
+          ['Vous avez regardé les nouvelles.', 'You watched the news.'],
+          ['Elle a acheté un livre.', 'She bought a book.'],
+        ],
         items: [
           ['I ate at a restaurant yesterday.', 'J\'ai mangé au restaurant hier.'],
           ['I spoke with the manager.', 'J\'ai parlé avec le directeur.'],
@@ -266,7 +285,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Irregular -U Sound Family (vu, bu, lu, eu, pu, voulu, dû)',
         intro: 'These high-frequency irregular verbs all end in the exact same "u" sound after avoir: vu (saw), bu (drank), lu (read), eu (had), pu (could), voulu (wanted), dû (had to).',
-        model: 'J\'ai vu un bon film.',
+        models: [
+          ['J\'ai vu un bon film.', 'I saw a good movie.'],
+          ['J\'ai bu de l\'eau.', 'I drank some water.'],
+          ['J\'ai lu ce livre.', 'I read this book.'],
+          ['Nous avons eu le temps.', 'We had the time.'],
+          ['J\'ai voulu venir.', 'I wanted to come.'],
+        ],
         items: [
           ['I drank a coffee.', 'J\'ai bu un café.'],
           ['I read an article.', 'J\'ai lu un article.'],
@@ -281,7 +306,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Irregular -I / -IT Sound Family (fait, dit, écrit, pris, compris, mis)',
         intro: 'Now lock in the second irregular sound family: fait (did/made), dit (said), écrit (wrote), pris (took), compris (understood), mis (put).',
-        model: 'J\'ai fait du sport hier.',
+        models: [
+          ['J\'ai fait du sport hier.', 'I did sports yesterday.'],
+          ['J\'ai dit bonjour.', 'I said hello.'],
+          ['J\'ai écrit une lettre.', 'I wrote a letter.'],
+          ['Nous avons pris le métro.', 'We took the subway.'],
+          ['Vous avez compris la leçon.', 'You understood the lesson.'],
+        ],
         items: [
           ['I took the bus this morning.', 'J\'ai pris le bus ce matin.'],
           ['I understood the question.', 'J\'ai compris la question.'],
@@ -296,7 +327,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Formal Negation Transformations (Flip Positive -> Negative)',
         intro: 'Wrap ne and pas ONLY around avoir (je n\'ai pas, nous n\'avons pas, vous n\'avez pas) — never around the past participle. I will say a positive French sentence; you flip it into formal negative aloud.',
-        model: 'J\'ai mangé -> Je n\'ai pas mangé.',
+        models: [
+          ['Je n\'ai pas mangé.', 'I did not eat.'],
+          ['Je n\'ai pas bu de café.', 'I did not drink coffee.'],
+          ['Nous n\'avons pas travaillé hier.', 'We did not work yesterday.'],
+          ['Vous n\'avez pas écrit le message.', 'You did not write the message.'],
+          ['Il n\'a pas dit la vérité.', 'He did not say the truth.'],
+        ],
         items: [
           ['Flip to negative: J\'ai vu ce film.', 'Je n\'ai pas vu ce film.'],
           ['Flip to negative: J\'ai pris le train.', 'Je n\'ai pas pris le train.'],
@@ -374,7 +411,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'The 8 Daily être Movement Verbs',
         intro: 'Movement and staying verbs ALWAYS use être (je suis, nous sommes, vous êtes, il est) — NEVER avoir. Lock in: allé, venu, parti, arrivé, resté, sorti, rentré, tombé.',
-        model: 'Je suis allé au bureau.',
+        models: [
+          ['Je suis allé au bureau.', 'I went to the office.'],
+          ['Je suis venu en voiture.', 'I came by car.'],
+          ['Nous sommes partis tôt.', 'We left early.'],
+          ['Vous êtes arrivé à midi.', 'You arrived at noon.'],
+          ['Je suis resté chez moi.', 'I stayed at home.'],
+        ],
         items: [
           ['I came by bus.', 'Je suis venu en bus.'],
           ['I left at eight o\'clock.', 'Je suis parti à huit heures.'],
@@ -391,7 +434,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Reflexive Verbs in Passé Composé (ALWAYS être)',
         intro: 'EVERY reflexive verb uses être in the past: je me suis, nous nous sommes, vous vous êtes. NEVER say je m\'ai!',
-        model: 'Je me suis levé à sept heures.',
+        models: [
+          ['Je me suis levé à sept heures.', 'I got up at seven o\'clock.'],
+          ['Je me suis réveillé à six heures.', 'I woke up at six o\'clock.'],
+          ['Je me suis préparé vite.', 'I got ready fast.'],
+          ['Nous nous sommes reposés hier.', 'We rested yesterday.'],
+          ['Vous vous êtes couché tard.', 'You went to bed late.'],
+        ],
         items: [
           ['I woke up early.', 'Je me suis réveillé tôt.'],
           ['I got ready quickly.', 'Je me suis préparé rapidement.'],
@@ -406,7 +455,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Formal Negation Transformations (être & Reflexives)',
         intro: 'Put ne right after the subject and pas right after être. For reflexives: "je ne me suis pas levé" (NEVER "je me ne suis pas"). I will say a positive French sentence; flip it to formal negative aloud.',
-        model: 'Je me suis levé tôt -> Je ne me suis pas levé tôt.',
+        models: [
+          ['Je ne suis pas venu.', 'I did not come.'],
+          ['Je ne suis pas parti tôt.', 'I did not leave early.'],
+          ['Nous ne sommes pas sortis.', 'We did not go out.'],
+          ['Je ne me suis pas levé tôt.', 'I did not get up early.'],
+          ['Je ne me suis pas reposé.', 'I did not rest.'],
+        ],
         items: [
           ['Flip to negative: Je suis allé au bureau.', 'Je ne suis pas allé au bureau.'],
           ['Flip to negative: Je suis sorti hier soir.', 'Je ne suis pas sorti hier soir.'],
@@ -421,7 +476,13 @@ const SPEAKING_CHAPTERS = [
       {
         title: 'Look-Alike Trap Contrast (avoir vs être Rapid-Fire)',
         intro: 'Do not let look-alike verbs fool you! Mix avoir (vu, pris, mangé, fini, fait) and être (venu, parti, allé, sorti, levé) back to back.',
-        model: 'J\'ai vu un film, puis je suis rentré.',
+        models: [
+          ['J\'ai vu un film, puis je suis rentré.', 'I saw a movie, then I went home.'],
+          ['J\'ai pris un café, puis je suis parti.', 'I had a coffee, then I left.'],
+          ['J\'ai fini le travail, puis je suis sorti.', 'I finished work, then I went out.'],
+          ['Je me suis levé, puis j\'ai mangé.', 'I got up, then I ate.'],
+          ['Nous sommes allés au parc et nous avons parlé.', 'We went to the park and we talked.'],
+        ],
         items: [
           ['I saw my friend.', 'J\'ai vu mon ami.'],
           ['I came with my friend.', 'Je suis venu avec mon ami.'],
