@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking Practice — TEF / TCF Canada</title>
+<meta name="theme-color" content="#1a4d8f">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { --blue:#1a4d8f; --lightblue:#eef2fa; --border:#e0e0e0; --green:#2e7d32; --greenbg:#e6f4ea; --amber:#e65100; --muted:#555; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:#fafafa; color:#222; line-height:1.5; }
+  .top { background:var(--blue); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:12px; position:sticky; top:0; z-index:20; }
+  .top h1 { margin:0; font-size:18px; border:0; color:#fff; padding:0; }
+  .back { color:#fff; text-decoration:none; font-weight:600; background:rgba(255,255,255,.18); padding:8px 12px; border-radius:8px; white-space:nowrap; }
+  main { max-width:760px; margin:0 auto; padding:14px 14px 120px; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .summary-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--lightblue); color:var(--blue); }
+  .badge.a2 { background:#fff3e0; color:var(--amber); }
+  .badge.done { background:var(--greenbg); color:var(--green); }
+  .badge.soon { background:#f0f0f0; color:#666; }
+  .bar-track { height:10px; background:#e8edf6; border-radius:999px; overflow:hidden; margin:6px 0 10px; }
+  .bar-fill { height:100%; background:var(--green); width:0%; transition:width .25s ease; }
+  .hint { color:var(--muted); font-size:13px; margin:4px 0 0; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  button { font:600 15px 'Segoe UI',system-ui,sans-serif; min-height:44px; padding:0 14px; border-radius:10px; border:1px solid #c9d3e6; background:var(--lightblue); color:var(--blue); cursor:pointer; }
+  button.pri { background:var(--blue); border-color:var(--blue); color:#fff; }
+  button.sm { min-height:36px; padding:0 12px; font-size:14px; }
+  button[aria-pressed="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .ch-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .ch-card.is-done { border-left:4px solid var(--green); }
+  .ch-card.is-soon { opacity:.78; }
+  .ch-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .ch-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .ch-title { margin:0; font-size:17px; color:#111; line-height:1.3; }
+  .ch-goal { margin:6px 0 0; font-size:14px; color:#444; }
+  .done-lbl { display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:#222; white-space:nowrap; min-height:36px; cursor:pointer; }
+  .done-lbl input { width:20px; height:20px; accent-color:var(--green); cursor:pointer; }
+  .covers { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px; font-size:12px; color:var(--muted); }
+  .covers a { text-decoration:none; color:var(--blue); background:var(--lightblue); padding:2px 8px; border-radius:6px; font-weight:600; }
+  .actions { display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px; }
+  @media (min-width:520px) { .actions { grid-template-columns:1fr 1fr; } }
+  .sess-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding-top:8px; border-top:1px solid #eee; font-size:13px; color:var(--muted); }
+  .sess-btns { display:flex; gap:6px; align-items:center; }
+  details.peek { margin-top:10px; border-top:1px solid #eee; padding-top:8px; }
+  details.peek summary { font-size:13px; font-weight:600; color:var(--blue); cursor:pointer; min-height:32px; display:flex; align-items:center; }
+  .prompt-box { width:100%; min-height:160px; margin-top:8px; padding:10px; border:1px solid #c9d3e6; border-radius:8px; font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; background:#f8faff; color:#222; }
+  .player { position:fixed; left:0; right:0; bottom:0; z-index:40; background:#102542; color:#fff; padding:10px 14px; box-shadow:0 -4px 20px rgba(0,0,0,.28); }
+  .player-in { max-width:760px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .player-title { font-size:14px; font-weight:700; flex:1 1 200px; min-width:0; }
+  .player-sub { display:block; font-size:12px; font-weight:400; color:#c8daf5; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .player-ctl { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .player button { background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.28); color:#fff; min-height:38px; padding:0 12px; font-size:14px; }
+  .player button.pri { background:#38bdf8; border-color:#38bdf8; color:#082032; }
+  #toast { position:fixed; left:50%; transform:translateX(-50%); bottom:76px; background:#1b2a3a; color:#fff; padding:10px 14px; border-radius:10px; font-size:14px; z-index:60; max-width:92vw; text-align:center; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html">← Notes</a>
+  <h1>🎙️ Speaking Practice</h1>
+</header>
+
+<main>
+  <section class="card" aria-label="Progress summary">
+    <div class="summary-top">
+      <span class="badge">TEF / TCF Canada · A1 + A2</span>
+      <span id="progStats" class="hint">0 / 24 done · 0 sessions</span>
+    </div>
+    <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="progBar">
+      <div class="bar-fill" id="progFill"></div>
+    </div>
+    <p class="hint">Hands-free voice track (15–20 min/chapter). Tap <strong>Copy Gemini Live Prompt</strong> to paste into Gemini Live (includes 60–90s mini-lectures &amp; strict anti-yes-man corrections), or tap <strong>Listen</strong> for a quick phone TTS lecture when you cannot talk.</p>
+    <div class="filters" role="group" aria-label="Filter by level">
+      <button type="button" class="sm" data-filter="all" aria-pressed="true">All (24)</button>
+      <button type="button" class="sm" data-filter="A1" aria-pressed="false">A1 (10)</button>
+      <button type="button" class="sm" data-filter="A2" aria-pressed="false">A2 (14)</button>
+      <button type="button" class="sm" data-filter="ready" aria-pressed="false">Ready Now (3)</button>
+    </div>
+  </section>
+
+  <div id="chapterList"></div>
+</main>
+
+<div id="player" class="player" hidden>
+  <div class="player-in">
+    <div class="player-title">
+      <span id="playerTitle">Audio Lecture</span>
+      <span id="playerSub" class="player-sub">Ready</span>
+    </div>
+    <div class="player-ctl">
+      <button type="button" id="pPlayBtn" class="pri">⏸ Pause</button>
+      <button type="button" id="pSpeedBtn">1×</button>
+      <button type="button" id="pStopBtn">■ Stop</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="speaking-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const STORE_KEY = 'speaking_progress_v1';
+  const SPEEDS = [0.85, 1, 1.15];
+  let filter = 'all';
+  let state = loadState();
+  let toastTimer = null;
+
+  // TTS Lecture Player state
+  let activeChapter = null;
+  let segIndex = 0;
+  let speedIdx = 1;
+  let isPaused = false;
+  let isPlaying = false;
+  let voices = [];
+
+  const listEl = document.getElementById('chapterList');
+  const progStats = document.getElementById('progStats');
+  const progBar = document.getElementById('progBar');
+  const progFill = document.getElementById('progFill');
+  const playerEl = document.getElementById('player');
+  const playerTitle = document.getElementById('playerTitle');
+  const playerSub = document.getElementById('playerSub');
+  const pPlayBtn = document.getElementById('pPlayBtn');
+  const pSpeedBtn = document.getElementById('pSpeedBtn');
+  const pStopBtn = document.getElementById('pStopBtn');
+  const toastEl = document.getElementById('toast');
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
+  function getEntry(id) {
+    const e = state[String(id)];
+    return { done: Boolean(e && e.done), sessions: Number(e && e.sessions) || 0 };
+  }
+
+  function setEntry(id, patch) {
+    const cur = getEntry(id);
+    state[String(id)] = { ...cur, ...patch };
+    saveState();
+    updateSummary();
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function refreshVoices() {
+    if (!('speechSynthesis' in window)) return;
+    voices = window.speechSynthesis.getVoices() || [];
+  }
+  refreshVoices();
+  if ('speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = refreshVoices;
+  }
+
+  function pickVoice(lang) {
+    if (!voices.length) refreshVoices();
+    const prefix = lang === 'fr' ? 'fr' : 'en';
+    const pref = lang === 'fr'
+      ? voices.find((v) => /^fr(-CA|-FR)?$/i.test(v.lang))
+      : voices.find((v) => /^en(-CA|-US|-GB)?$/i.test(v.lang));
+    return pref || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) || null;
+  }
+
+  function stopLecture() {
+    isPlaying = false;
+    isPaused = false;
+    activeChapter = null;
+    segIndex = 0;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+    playerEl.hidden = true;
+    render();
+  }
+
+  function speakSegment() {
+    if (!activeChapter || !isPlaying) return;
+    const segs = activeChapter.lecture || [];
+    if (segIndex >= segs.length) {
+      showToast('Lecture finished! Tap Copy Gemini Live Prompt to practice.');
+      stopLecture();
+      return;
+    }
+    const seg = segs[segIndex];
+    playerTitle.textContent = `Ch ${activeChapter.id}: ${activeChapter.title}`;
+    playerSub.textContent = `Part ${segIndex + 1} / ${segs.length} (${seg.lang.toUpperCase()}) · ${seg.text}`;
+    const u = new SpeechSynthesisUtterance(seg.text);
+    u.lang = seg.lang === 'fr' ? 'fr-FR' : 'en-US';
+    const v = pickVoice(seg.lang);
+    if (v) u.voice = v;
+    u.rate = SPEEDS[speedIdx];
+    u.onend = () => {
+      if (!isPlaying || isPaused) return;
+      segIndex += 1;
+      speakSegment();
+    };
+    u.onerror = () => {
+      if (!isPlaying) return;
+      showToast('Phone audio stopped. Try Chrome or check device volume.');
+      stopLecture();
+    };
+    window.speechSynthesis.speak(u);
+  }
+
+  function startLecture(ch) {
+    if (!('speechSynthesis' in window)) {
+      showToast('Phone text-to-speech is not available in this browser.');
+      return;
+    }
+    try { window.speechSynthesis.cancel(); } catch {}
+    activeChapter = ch;
+    segIndex = 0;
+    isPlaying = true;
+    isPaused = false;
+    playerEl.hidden = false;
+    pPlayBtn.textContent = '⏸ Pause';
+    pSpeedBtn.textContent = SPEEDS[speedIdx] + '×';
+    render();
+    speakSegment();
+  }
+
+  pPlayBtn.addEventListener('click', () => {
+    if (!activeChapter || !('speechSynthesis' in window)) return;
+    if (isPaused) {
+      isPaused = false;
+      pPlayBtn.textContent = '⏸ Pause';
+      try { window.speechSynthesis.resume(); } catch {}
+      if (!window.speechSynthesis.speaking) speakSegment();
+    } else {
+      isPaused = true;
+      pPlayBtn.textContent = '▶ Resume';
+      try { window.speechSynthesis.pause(); } catch {}
+    }
+  });
+
+  pSpeedBtn.addEventListener('click', () => {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    pSpeedBtn.textContent = SPEEDS[speedIdx] + '×';
+    if (activeChapter && isPlaying && !isPaused) {
+      try { window.speechSynthesis.cancel(); } catch {}
+      speakSegment();
+    }
+  });
+
+  pStopBtn.addEventListener('click', stopLecture);
+
+  async function copyPrompt(ch, fallbackArea) {
+    let ok = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(ch.prompt);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok && fallbackArea) {
+      const det = fallbackArea.closest('details');
+      if (det) det.open = true;
+      fallbackArea.focus();
+      fallbackArea.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+    }
+    const cur = getEntry(ch.id);
+    setEntry(ch.id, { sessions: cur.sessions + 1 });
+    render();
+    showToast(ok ? 'Copied! Open Gemini Live and paste.' : 'Prompt opened below — copy it manually.');
+  }
+
+  function updateSummary() {
+    const total = SPEAKING_CHAPTERS.length;
+    let doneCount = 0;
+    let totalSessions = 0;
+    for (const ch of SPEAKING_CHAPTERS) {
+      const e = getEntry(ch.id);
+      if (e.done) doneCount += 1;
+      totalSessions += e.sessions;
+    }
+    progStats.textContent = `${doneCount} / ${total} done · ${totalSessions} session${totalSessions === 1 ? '' : 's'}`;
+    progBar.setAttribute('aria-valuenow', String(doneCount));
+    progFill.style.width = `${Math.round((doneCount / total) * 100)}%`;
+  }
+
+  function render() {
+    updateSummary();
+    listEl.replaceChildren();
+    const visible = SPEAKING_CHAPTERS.filter((ch) => {
+      if (filter === 'A1') return ch.level === 'A1';
+      if (filter === 'A2') return ch.level === 'A2';
+      if (filter === 'ready') return ch.ready;
+      return true;
+    });
+
+    for (const ch of visible) {
+      const e = getEntry(ch.id);
+      const card = el('article', 'ch-card' + (e.done ? ' is-done' : '') + (!ch.ready ? ' is-soon' : ''));
+
+      const head = el('div', 'ch-head');
+      const left = el('div');
+      const meta = el('div', 'ch-meta');
+      meta.append(el('span', 'badge' + (ch.level === 'A2' ? ' a2' : ''), ch.level));
+      meta.append(el('span', '', ch.minutes));
+      if (e.done) meta.append(el('span', 'badge done', 'Done'));
+      if (!ch.ready) meta.append(el('span', 'badge soon', 'Coming after pilot'));
+      left.append(meta, el('h2', 'ch-title', `${ch.id}. ${ch.title}`));
+
+      const doneLbl = el('label', 'done-lbl');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = e.done;
+      chk.setAttribute('aria-label', `Mark Chapter ${ch.id} done`);
+      chk.addEventListener('change', () => {
+        setEntry(ch.id, { done: chk.checked });
+        render();
+      });
+      doneLbl.append(chk, document.createTextNode('Done'));
+
+      head.append(left, doneLbl);
+      card.append(head, el('p', 'ch-goal', ch.goal));
+
+      if (ch.covers && ch.covers.length) {
+        const cov = el('div', 'covers');
+        cov.append(el('span', '', 'Reading notes:'));
+        for (const num of ch.covers) {
+          const a = el('a', '', `Ch ${num}`);
+          a.href = `index.html#class${num}`;
+          cov.append(a);
+        }
+        card.append(cov);
+      }
+
+      if (ch.ready) {
+        const det = el('details', 'peek');
+        det.append(el('summary', '', 'View Gemini Live prompt text'));
+        const ta = el('textarea', 'prompt-box');
+        ta.readOnly = true;
+        ta.value = ch.prompt;
+        ta.setAttribute('aria-label', `Gemini Live prompt for Chapter ${ch.id}`);
+        det.append(ta);
+
+        const actions = el('div', 'actions');
+        const copyBtn = el('button', 'pri', '🎙️ Copy Gemini Live Prompt');
+        copyBtn.type = 'button';
+        copyBtn.addEventListener('click', () => copyPrompt(ch, ta));
+
+        const listeningThis = activeChapter && activeChapter.id === ch.id && isPlaying;
+        const ttsBtn = el('button', '', listeningThis ? '■ Stop Phone Lecture' : '🔊 Listen: Phone Lecture');
+        ttsBtn.type = 'button';
+        ttsBtn.addEventListener('click', () => {
+          if (listeningThis) stopLecture();
+          else startLecture(ch);
+        });
+        actions.append(copyBtn, ttsBtn);
+        card.append(actions);
+
+        const sessRow = el('div', 'sess-row');
+        sessRow.append(el('span', '', `Sessions: ${e.sessions}`));
+        const sBtns = el('div', 'sess-btns');
+        const plusBtn = el('button', 'sm', '+1');
+        plusBtn.type = 'button';
+        plusBtn.setAttribute('aria-label', `Add session for Chapter ${ch.id}`);
+        plusBtn.addEventListener('click', () => {
+          setEntry(ch.id, { sessions: e.sessions + 1 });
+          render();
+        });
+        const resetBtn = el('button', 'sm', 'Reset');
+        resetBtn.type = 'button';
+        resetBtn.disabled = e.sessions === 0;
+        resetBtn.addEventListener('click', () => {
+          setEntry(ch.id, { sessions: 0 });
+          render();
+        });
+        sBtns.append(plusBtn, resetBtn);
+        sessRow.append(sBtns);
+        card.append(sessRow, det);
+      }
+
+      listEl.append(card);
+    }
+  }
+
+  document.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      render();
+    });
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch {}
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

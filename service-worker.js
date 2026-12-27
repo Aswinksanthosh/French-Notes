@@ -15,13 +15,13 @@
 // Add a page to PRECACHE only if it must work offline straight after the very first visit; every page that was
 // opened once while online is saved anyway.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PREFIX = 'french-notes-';
 const CACHE = PREFIX + VERSION;
 const NETWORK_WAIT_MS = 4000; // a slow network gives up after this long when a saved copy exists
 const PRECACHE = [
-  'index.html', 'plan.html', 'session.html', 'private.html', 'a2-adjectives-adverbs.html',
-  'plan-data.js', 'study-timer.js', 'device-guard.js', 'cloud-sync.js',
+  'index.html', 'plan.html', 'session.html', 'speaking.html', 'private.html', 'a2-adjectives-adverbs.html',
+  'plan-data.js', 'speaking-data.js', 'study-timer.js', 'device-guard.js', 'cloud-sync.js',
   'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
 ];
 
