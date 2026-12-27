@@ -1,7 +1,7 @@
 // Speaking-First A1 + A2 Curriculum for TEF Canada / TCF Canada.
 // 24 chapters covering all 66 A1 & A2 reading chapters in index.html.
 // Bump SPEAKING_VERSION on every update so you can verify the latest version loaded on your phone.
-const SPEAKING_VERSION = '0.004';
+const SPEAKING_VERSION = '0.005';
 
 function buildSpeakingPrompt(ch) {
   const header = [
@@ -10,14 +10,14 @@ function buildSpeakingPrompt(ch) {
     `Target length: 20 to 30 minutes, 100% VOICE-ONLY. I am hands-free; I will NOT read a screen or write.`,
     ``,
     `HARD RULES (NEVER BREAK EVEN ONE):`,
-    `1. ONE SENTENCE AT A TIME & NO READING: During the 5 TEACHING EXAMPLES at the start of each block, say ONE French example + its English meaning aloud, wait for me to repeat it cleanly, then move to the next example. During the DRILL ITEMS after that, say ONLY the English cue (or French transformation cue) aloud and wait — NEVER show or say the French answer before I try. Never ask me to read from the screen.`,
+    `1. ONE SENTENCE AT A TIME & NO READING: During the TEACHING EXAMPLES at the start of each block, say ONE French example + its English meaning aloud, wait for me to repeat it cleanly, then move to the next example. During the DRILL ITEMS after that, say ONLY the English cue (or French transformation cue) aloud and wait — NEVER show or say the French answer before I try. Never ask me to read from the screen.`,
     `2. REPEAT BACK WHAT YOU HEARD (MANDATORY EVERY TURN): After I answer, ALWAYS repeat back aloud the exact French words you heard me say ("You said: ...") before giving feedback. If my audio was unclear or stumbled, say what you heard and ask me to say it again — NEVER guess what I meant and praise it.`,
     `3. 4-TRY CLUE LOOP + HARD STOP (CRITICAL): NEVER move forward to the next sentence if ANY word, verb form, helping verb (avoir vs être), preposition (de/à), gender, negation (ne...pas), or pronunciation was wrong, stumbled, or incomplete. NEVER reveal the full French Target on Try 1, Try 2, or Try 3! Follow this exact 4-try ladder:`,
     `   - After Try 1 fails: Say "You said: ... — Not quite. Try 2 of 4." Give CLUE 1 (small nudge: name only WHICH part is wrong — e.g. helping verb, negation, or verb ending — without saying the French answer). Wait.`,
     `   - After Try 2 fails: Say "You said: ... — Almost. Try 3 of 4." Give CLUE 2 (medium clue: give the starter words or exact pattern, NOT the full sentence). Wait.`,
     `   - After Try 3 fails: Say "You said: ... — Last try, 4 of 4." Give CLUE 3 (big clue: give the tricky French word to plug in, still let me build the full sentence). Wait.`,
     `   - After Try 4 fails (ONLY after 4 tries): Say "You said: ... — Here is the full answer." Explain the mistake in 1 short sentence, say the exact Target French slowly, and STOP until I repeat the FULL Target sentence cleanly. DO NOT EVER advance until I say the full Target cleanly! Then re-test that same item 2 items later.`,
-    `4. NEVER SKIP OR RUSH: You MUST run EVERY teaching example AND EVERY numbered drill item below, ONE BY ONE, in exact order. Announce the number out loud (e.g., "Example 2 of 5" or "Block 1, drill 3 of 8"). NEVER assume I already know a grammar rule after 1 or 2 sentences.`,
+    `4. MASTERY GATE (5–10 EXAMPLES, AT LEAST 5 CORRECT & 3 IN A ROW): In EVERY grammar block's teaching examples, run between 5 and 10 examples ONE BY ONE. Track my clean first-try streak out loud (e.g., "Streak 2 of 3"). Do NOT move to the blind drills until I have gotten AT LEAST 5 examples correct total AND at least 3 correct IN A ROW cleanly (if I miss, reset the streak to 0 and keep going up to 10 examples or recycle missed ones until I hit 3 in a row). In the BLIND DRILLS, run ALL numbered items in order and also require my last 3 answers in a row to be clean before moving to the next block. NEVER assume I already know a rule after 1 or 2 sentences.`,
     `5. ZERO HALLUCINATIONS & ANTI-YES-MAN: Use ONLY the exact French Target answers written in this script. NEVER say "Correct", "Good job", or "Great" unless my spoken French matches the exact Target cleanly.`,
     `6. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Always require formal exam French: polite vous, nous (not casual on), and full ne...pas negation.'}`,
     `7. SHORT TURNS & WAIT: Keep your replies to 1–2 short sentences. Wait patiently if I pause — never finish my sentence. Never spell words or recite conjugation charts.`,
@@ -34,18 +34,18 @@ function buildSpeakingPrompt(ch) {
       blocks.push('', `=== BLOCK ${bi + 1}: ${b.title} ===`);
       blocks.push(`Rule to explain in 20 seconds max before starting: ${b.intro}`);
       if (Array.isArray(b.models) && b.models.length) {
-        blocks.push(`TEACHING EXAMPLES (${b.models.length} examples — say ONE example aloud in French + English, wait for me to repeat the French cleanly, NEVER advance until nailed):`);
+        blocks.push(`TEACHING EXAMPLES (5–10 pool: ${b.models.length} scripted examples — say ONE example aloud in French + English, wait for me to repeat cleanly; do NOT move on until I get AT LEAST 5 correct total AND 3 IN A ROW cleanly):`);
         b.models.forEach(([fr, en], mi) => {
           blocks.push(`  Ex ${bi + 1}.${mi + 1}) "${fr}" (${en})`);
         });
       } else if (b.model) {
         blocks.push(`Model ONCE aloud and have me repeat it: "${b.model}"`);
       }
-      blocks.push(`BLIND DRILLS (${b.items.length} items — say ONLY the Cue aloud, wait for my French from memory, repeat back what you heard, NEVER advance until nailed):`);
+      blocks.push(`BLIND DRILLS (${b.items.length} items — say ONLY the Cue aloud, wait for my French from memory, repeat back what you heard, use the 4-try clue loop, NEVER advance until nailed, and finish with 3 clean answers in a row):`);
       b.items.forEach(([cue, target], ii) => {
         blocks.push(`  ${bi + 1}.${ii + 1}) Cue: "${cue}"  ->  Target: "${target}"`);
       });
-      blocks.push(`Check-in after ${bi + 1}.${b.items.length}: Re-test any item I missed in Block ${bi + 1}, then ask "Ready for Block ${bi + 2}?"`);
+      blocks.push(`Check-in after ${bi + 1}.${b.items.length}: Re-test any item I missed in Block ${bi + 1} until I hit 3 clean answers in a row, then ask "Ready for Block ${bi + 2}?"`);
     });
     blocks.push('', `=== FINAL BLOCK A: TEF/TCF CANADA EXAM ROLE-PLAY (${ch.examQuestions.length} questions) ===`);
     blocks.push(`Setup: ${ch.roleplay}`);
@@ -253,6 +253,9 @@ const SPEAKING_CHAPTERS = [
           ['Nous venons d\'arriver.', 'We just arrived.'],
           ['Vous venez de parler au directeur.', 'You just spoke to the manager.'],
           ['Il vient de partir.', 'He just left.'],
+          ['Je viens de fermer la porte.', 'I just closed the door.'],
+          ['Nous venons de voir le message.', 'We just saw the message.'],
+          ['Elle vient de rentrer chez elle.', 'She just got home.'],
         ],
         items: [
           ['I just finished my work.', 'Je viens de finir mon travail.'],
@@ -274,6 +277,9 @@ const SPEAKING_CHAPTERS = [
           ['Nous avons parlé français.', 'We spoke French.'],
           ['Vous avez regardé les nouvelles.', 'You watched the news.'],
           ['Elle a acheté un livre.', 'She bought a book.'],
+          ['J\'ai fermé la fenêtre.', 'I closed the window.'],
+          ['Nous avons commencé à neuf heures.', 'We started at nine o\'clock.'],
+          ['Il a invité ses collègues.', 'He invited his colleagues.'],
         ],
         items: [
           ['I ate at a restaurant yesterday.', 'J\'ai mangé au restaurant hier.'],
@@ -295,6 +301,9 @@ const SPEAKING_CHAPTERS = [
           ['J\'ai lu ce livre.', 'I read this book.'],
           ['Nous avons eu le temps.', 'We had the time.'],
           ['J\'ai voulu venir.', 'I wanted to come.'],
+          ['J\'ai pu finir tôt.', 'I was able to finish early.'],
+          ['Nous avons dû attendre.', 'We had to wait.'],
+          ['Vous avez vu la nouvelle ?', 'Did you see the news?'],
         ],
         items: [
           ['I drank a coffee.', 'J\'ai bu un café.'],
@@ -316,6 +325,9 @@ const SPEAKING_CHAPTERS = [
           ['J\'ai écrit une lettre.', 'I wrote a letter.'],
           ['Nous avons pris le métro.', 'We took the subway.'],
           ['Vous avez compris la leçon.', 'You understood the lesson.'],
+          ['J\'ai mis mon manteau.', 'I put on my coat.'],
+          ['Nous avons fait les courses.', 'We did the groceries.'],
+          ['Elle a écrit un message.', 'She wrote a message.'],
         ],
         items: [
           ['I took the bus this morning.', 'J\'ai pris le bus ce matin.'],
@@ -337,6 +349,9 @@ const SPEAKING_CHAPTERS = [
           ['Nous n\'avons pas travaillé hier.', 'We did not work yesterday.'],
           ['Vous n\'avez pas écrit le message.', 'You did not write the message.'],
           ['Il n\'a pas dit la vérité.', 'He did not say the truth.'],
+          ['Je n\'ai pas eu le temps.', 'I did not have the time.'],
+          ['Nous n\'avons pas acheté de pain.', 'We did not buy bread.'],
+          ['Elle n\'a pas regardé la télé.', 'She did not watch TV.'],
         ],
         items: [
           ['Flip to negative: J\'ai vu ce film.', 'Je n\'ai pas vu ce film.'],
@@ -421,6 +436,9 @@ const SPEAKING_CHAPTERS = [
           ['Nous sommes partis tôt.', 'We left early.'],
           ['Vous êtes arrivé à midi.', 'You arrived at noon.'],
           ['Je suis resté chez moi.', 'I stayed at home.'],
+          ['Je suis sorti à dix-neuf heures.', 'I went out at 7 PM.'],
+          ['Nous sommes rentrés tard.', 'We came home late.'],
+          ['Il est tombé dans l\'escalier.', 'He fell on the stairs.'],
         ],
         items: [
           ['I came by bus.', 'Je suis venu en bus.'],
@@ -444,6 +462,9 @@ const SPEAKING_CHAPTERS = [
           ['Je me suis préparé vite.', 'I got ready fast.'],
           ['Nous nous sommes reposés hier.', 'We rested yesterday.'],
           ['Vous vous êtes couché tard.', 'You went to bed late.'],
+          ['Je me suis habillé rapidement.', 'I got dressed quickly.'],
+          ['Nous nous sommes dépêchés ce matin.', 'We hurried this morning.'],
+          ['Je me suis promené au centre-ville.', 'I walked downtown.'],
         ],
         items: [
           ['I woke up early.', 'Je me suis réveillé tôt.'],
@@ -465,6 +486,9 @@ const SPEAKING_CHAPTERS = [
           ['Nous ne sommes pas sortis.', 'We did not go out.'],
           ['Je ne me suis pas levé tôt.', 'I did not get up early.'],
           ['Je ne me suis pas reposé.', 'I did not rest.'],
+          ['Je ne suis pas resté au bureau.', 'I did not stay at the office.'],
+          ['Vous n\'êtes pas arrivé en retard.', 'You did not arrive late.'],
+          ['Nous ne nous sommes pas couchés tard.', 'We did not go to bed late.'],
         ],
         items: [
           ['Flip to negative: Je suis allé au bureau.', 'Je ne suis pas allé au bureau.'],
@@ -486,6 +510,9 @@ const SPEAKING_CHAPTERS = [
           ['J\'ai fini le travail, puis je suis sorti.', 'I finished work, then I went out.'],
           ['Je me suis levé, puis j\'ai mangé.', 'I got up, then I ate.'],
           ['Nous sommes allés au parc et nous avons parlé.', 'We went to the park and we talked.'],
+          ['Je suis venu tôt et j\'ai lu mes courriels.', 'I came early and I read my emails.'],
+          ['Je n\'ai pas bu de café et je ne suis pas sorti.', 'I did not drink coffee and I did not go out.'],
+          ['Elle est arrivée à huit heures et elle a commencé.', 'She arrived at eight and she started.'],
         ],
         items: [
           ['I saw my friend.', 'J\'ai vu mon ami.'],
