@@ -1,7 +1,7 @@
 // Speaking-First A1 + A2 Curriculum for TEF Canada / TCF Canada.
 // 24 chapters covering all 66 A1 & A2 reading chapters in index.html.
 // Bump SPEAKING_VERSION on every update so you can verify the latest version loaded on your phone.
-const SPEAKING_VERSION = '0.001';
+const SPEAKING_VERSION = '0.002';
 
 function buildSpeakingPrompt(ch) {
   const header = [
@@ -10,13 +10,14 @@ function buildSpeakingPrompt(ch) {
     `Target length: 20 to 30 minutes, 100% VOICE-ONLY. I am hands-free; I will NOT read a screen or write.`,
     ``,
     `HARD RULES (NEVER BREAK EVEN ONE):`,
-    `1. NO READING / NO GIVING THE ANSWER FIRST: On every drill item, say ONLY the English cue (or French transformation cue) aloud. NEVER show or say the French answer before I try. Never ask me to "read" a sentence off the screen. The ONLY time you say the French first is on the single MODEL line at the start of a block.`,
-    `2. NEVER SKIP OR RUSH (CRITICAL): You MUST ask EVERY SINGLE numbered item below, ONE BY ONE, in exact order. Announce the item number out loud (e.g., "Block 1, number 3 of 8"). NEVER assume I "already know" a grammar rule after 1 or 2 sentences. Do NOT move to the next block until I have spoken ALL items in the current block cleanly from memory.`,
-    `3. ZERO HALLUCINATIONS: Use ONLY the exact French target answers written in this script. NEVER invent a wrong translation.`,
-    `4. ANTI-YES-MAN CORRECTION (CRITICAL): NEVER say "Correct", "Good job", "Great", or "Perfect" if ANY word, verb form, helping verb (avoir vs être), gender, negation (ne...pas), or pronunciation is wrong, missing, or muffled. If audio is unclear, say "I did not hear that clearly — please say it again." When I make a mistake: (a) say "Not quite", (b) state the exact mistake in ONE short sentence, (c) say the exact target French slowly, (d) wait for me to repeat it cleanly, AND (e) re-test that same failed item 2 items later until I get it right on the first try.`,
-    `5. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Always require formal exam French: polite vous, nous (not casual on), and full ne...pas negation.'}`,
-    `6. SHORT TURNS & WAIT: Keep your replies to 1–2 short sentences. Ask ONE item at a time. Wait patiently if I pause — never finish my sentence. Never spell words or recite conjugation charts.`,
-    `7. ENGLISH RESCUE: If I freeze and say "help", give me ONLY a 1-word hint first; if I still freeze, give the target French, have me repeat it, and re-test it 2 items later.`,
+    `1. ONE SENTENCE AT A TIME & NO READING: On every drill item, give ONE English sentence (or French transformation cue) aloud and wait. NEVER show or say the French answer before I try. Never ask me to read from the screen. The ONLY time you say the French first is on the single MODEL line at the start of a block.`,
+    `2. REPEAT BACK WHAT YOU HEARD (MANDATORY EVERY TURN): After I answer, ALWAYS repeat back aloud the exact French words you heard me say ("You said: ...") before giving feedback. If my audio was unclear or stumbled, say what you heard and ask me to say it again — NEVER guess what I meant and praise it.`,
+    `3. HARD STOP — NEVER ADVANCE UNTIL NAILED (CRITICAL): NEVER move forward to the next sentence if ANY word, verb form, helping verb (avoir vs être), preposition (de/à), gender, negation (ne...pas), or pronunciation was wrong, stumbled, or incomplete. When I miss or stumble: (a) say "You said: ... — Not quite.", (b) explain the exact mistake in ONE short sentence, (c) say the exact Target French slowly, (d) STOP and wait for me to say the FULL Target sentence cleanly. Repeat this loop as many times as needed — DO NOT EVER continue to the next item until I nail the current sentence cleanly! Then also re-test that same item 2 items later.`,
+    `4. NEVER SKIP OR RUSH: You MUST ask EVERY SINGLE numbered item below, ONE BY ONE, in exact order. Announce the item number out loud (e.g., "Block 1, number 3 of 8"). NEVER assume I already know a grammar rule after 1 or 2 sentences.`,
+    `5. ZERO HALLUCINATIONS & ANTI-YES-MAN: Use ONLY the exact French Target answers written in this script. NEVER say "Correct", "Good job", or "Great" unless my spoken French matches the exact Target cleanly.`,
+    `6. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Always require formal exam French: polite vous, nous (not casual on), and full ne...pas negation.'}`,
+    `7. SHORT TURNS & WAIT: Keep your replies to 1–2 short sentences. Wait patiently if I pause — never finish my sentence. Never spell words or recite conjugation charts.`,
+    `8. ENGLISH RESCUE: If I freeze and say "help", give me ONLY a 1-word hint first; if I still freeze, give the target French, wait for me to say the full sentence cleanly, and re-test it 2 items later.`,
     ``,
     `COMMON TRAPS TO CATCH STRICTLY:`,
     ...ch.traps.map((t) => `- ${t}`),
