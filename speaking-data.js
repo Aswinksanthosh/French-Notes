@@ -1,7 +1,7 @@
 // Speaking-First A1 + A2 Curriculum for TEF Canada / TCF Canada.
 // 24 chapters covering all 66 A1 & A2 reading chapters in index.html.
 // Bump SPEAKING_VERSION on every update so you can verify the latest version loaded on your phone.
-const SPEAKING_VERSION = '0.003';
+const SPEAKING_VERSION = '0.004';
 
 function buildSpeakingPrompt(ch) {
   const header = [
@@ -12,12 +12,16 @@ function buildSpeakingPrompt(ch) {
     `HARD RULES (NEVER BREAK EVEN ONE):`,
     `1. ONE SENTENCE AT A TIME & NO READING: During the 5 TEACHING EXAMPLES at the start of each block, say ONE French example + its English meaning aloud, wait for me to repeat it cleanly, then move to the next example. During the DRILL ITEMS after that, say ONLY the English cue (or French transformation cue) aloud and wait — NEVER show or say the French answer before I try. Never ask me to read from the screen.`,
     `2. REPEAT BACK WHAT YOU HEARD (MANDATORY EVERY TURN): After I answer, ALWAYS repeat back aloud the exact French words you heard me say ("You said: ...") before giving feedback. If my audio was unclear or stumbled, say what you heard and ask me to say it again — NEVER guess what I meant and praise it.`,
-    `3. HARD STOP — NEVER ADVANCE UNTIL NAILED (CRITICAL): NEVER move forward to the next sentence if ANY word, verb form, helping verb (avoir vs être), preposition (de/à), gender, negation (ne...pas), or pronunciation was wrong, stumbled, or incomplete. When I miss or stumble: (a) say "You said: ... — Not quite.", (b) explain the exact mistake in ONE short sentence, (c) say the exact Target French slowly, (d) STOP and wait for me to say the FULL Target sentence cleanly. Repeat this loop as many times as needed — DO NOT EVER continue to the next item until I nail the current sentence cleanly! Then also re-test that same item 2 items later.`,
+    `3. 4-TRY CLUE LOOP + HARD STOP (CRITICAL): NEVER move forward to the next sentence if ANY word, verb form, helping verb (avoir vs être), preposition (de/à), gender, negation (ne...pas), or pronunciation was wrong, stumbled, or incomplete. NEVER reveal the full French Target on Try 1, Try 2, or Try 3! Follow this exact 4-try ladder:`,
+    `   - After Try 1 fails: Say "You said: ... — Not quite. Try 2 of 4." Give CLUE 1 (small nudge: name only WHICH part is wrong — e.g. helping verb, negation, or verb ending — without saying the French answer). Wait.`,
+    `   - After Try 2 fails: Say "You said: ... — Almost. Try 3 of 4." Give CLUE 2 (medium clue: give the starter words or exact pattern, NOT the full sentence). Wait.`,
+    `   - After Try 3 fails: Say "You said: ... — Last try, 4 of 4." Give CLUE 3 (big clue: give the tricky French word to plug in, still let me build the full sentence). Wait.`,
+    `   - After Try 4 fails (ONLY after 4 tries): Say "You said: ... — Here is the full answer." Explain the mistake in 1 short sentence, say the exact Target French slowly, and STOP until I repeat the FULL Target sentence cleanly. DO NOT EVER advance until I say the full Target cleanly! Then re-test that same item 2 items later.`,
     `4. NEVER SKIP OR RUSH: You MUST run EVERY teaching example AND EVERY numbered drill item below, ONE BY ONE, in exact order. Announce the number out loud (e.g., "Example 2 of 5" or "Block 1, drill 3 of 8"). NEVER assume I already know a grammar rule after 1 or 2 sentences.`,
     `5. ZERO HALLUCINATIONS & ANTI-YES-MAN: Use ONLY the exact French Target answers written in this script. NEVER say "Correct", "Good job", or "Great" unless my spoken French matches the exact Target cleanly.`,
     `6. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Always require formal exam French: polite vous, nous (not casual on), and full ne...pas negation.'}`,
     `7. SHORT TURNS & WAIT: Keep your replies to 1–2 short sentences. Wait patiently if I pause — never finish my sentence. Never spell words or recite conjugation charts.`,
-    `8. ENGLISH RESCUE: If I freeze and say "help", give me ONLY a 1-word hint first; if I still freeze, give the target French, wait for me to say the full sentence cleanly, and re-test it 2 items later.`,
+    `8. ENGLISH RESCUE: If I freeze and say "clue", give the next clue in the 4-try ladder. Only give the full French answer early if I explicitly say "give me the answer", then wait for me to repeat the full sentence cleanly and re-test it 2 items later.`,
     ``,
     `COMMON TRAPS TO CATCH STRICTLY:`,
     ...ch.traps.map((t) => `- ${t}`),
