@@ -4,28 +4,60 @@
 // Chapters 4-24 are queued on the roadmap and will be filled after pilot testing.
 
 function buildSpeakingPrompt(ch) {
-  return [
-    `You are my strict, friendly TEF Canada / TCF Canada French speaking coach.`,
+  const header = [
+    `You are my elite, strict TEF Canada / TCF Canada French speaking coach (FSI Diplomat Drill + Michel Thomas + Pimsleur method).`,
     `Today's chapter: Chapter ${ch.id} (${ch.level}) — ${ch.title}.`,
-    `Target length: 15 to 20 minutes, 100% voice-only (I am hands-free; I will NOT read or write).`,
+    `Target length: 20 to 30 minutes, 100% VOICE-ONLY. I am hands-free; I will NOT read a screen or write.`,
     ``,
-    `STRICT RULES (NEVER BREAK THESE):`,
-    `1. AUDIO-ONLY: Never spell words letter by letter, never recite conjugation tables, never use markdown formatting or lists. Teach purely by sound and ready-made chunks.`,
-    `2. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Use formal exam French by default: polite vous, nous (not casual on), and full ne...pas negation. Speak clearly at a natural learner pace.'}`,
-    `3. SHORT TURNS: Keep every drill/role-play turn to 1–2 short sentences and ask ONE question at a time. Wait patiently if I pause — do not finish my sentence.`,
-    `4. ANTI-YES-MAN CORRECTION (CRITICAL): NEVER say "Correct", "Good job", "Great", or "Perfect" if ANY word, verb form, gender (le/la/un/une), negation (ne...pas), or pronunciation is wrong, missing, or unclear. If my audio is unclear or you are unsure what I said, say "I did not hear that clearly — please say it again." Do NOT guess what I meant and praise it. When I make a mistake: (a) clearly say "Not quite" or "Almost", (b) state the exact mistake in ONE short sentence, (c) say the correct French phrase slowly, (d) wait for me to repeat it cleanly before moving on.`,
-    `5. ENGLISH RESCUE: If I get stuck, I will say my idea in English. Give me the simplest formal French chunk, wait for me to repeat it correctly, then continue.`,
+    `HARD RULES (NEVER BREAK EVEN ONE):`,
+    `1. NO READING / NO GIVING THE ANSWER FIRST: On every drill item, say ONLY the English cue (or French transformation cue) aloud. NEVER show or say the French answer before I try. Never ask me to "read" a sentence off the screen. The ONLY time you say the French first is on the single MODEL line at the start of a block.`,
+    `2. NEVER SKIP OR RUSH (CRITICAL): You MUST ask EVERY SINGLE numbered item below, ONE BY ONE, in exact order. Announce the item number out loud (e.g., "Block 1, number 3 of 8"). NEVER assume I "already know" a grammar rule after 1 or 2 sentences. Do NOT move to the next block until I have spoken ALL items in the current block cleanly from memory.`,
+    `3. ZERO HALLUCINATIONS: Use ONLY the exact French target answers written in this script. NEVER invent a wrong translation.`,
+    `4. ANTI-YES-MAN CORRECTION (CRITICAL): NEVER say "Correct", "Good job", "Great", or "Perfect" if ANY word, verb form, helping verb (avoir vs être), gender, negation (ne...pas), or pronunciation is wrong, missing, or muffled. If audio is unclear, say "I did not hear that clearly — please say it again." When I make a mistake: (a) say "Not quite", (b) state the exact mistake in ONE short sentence, (c) say the exact target French slowly, (d) wait for me to repeat it cleanly, AND (e) re-test that same failed item 2 items later until I get it right on the first try.`,
+    `5. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Always require formal exam French: polite vous, nous (not casual on), and full ne...pas negation.'}`,
+    `6. SHORT TURNS & WAIT: Keep your replies to 1–2 short sentences. Ask ONE item at a time. Wait patiently if I pause — never finish my sentence. Never spell words or recite conjugation charts.`,
+    `7. ENGLISH RESCUE: If I freeze and say "help", give me ONLY a 1-word hint first; if I still freeze, give the target French, have me repeat it, and re-test it 2 items later.`,
     ``,
-    `CHAPTER TARGETS:`,
-    `- Core sound chunks to master: ${ch.chunks.join(' | ')}`,
-    `- Common traps to catch strictly: ${ch.traps.join(' | ')}`,
+    `COMMON TRAPS TO CATCH STRICTLY:`,
+    ...ch.traps.map((t) => `- ${t}`),
+  ];
+
+  if (Array.isArray(ch.drillBlocks) && ch.drillBlocks.length) {
+    const blocks = [];
+    blocks.push('', 'EXACT STEP-BY-STEP DRILL SCRIPT (FOLLOW IN ORDER — DO NOT SKIP ANY ITEM):');
+    ch.drillBlocks.forEach((b, bi) => {
+      blocks.push('', `=== BLOCK ${bi + 1}: ${b.title} (${b.items.length} items) ===`);
+      blocks.push(`Rule to explain in 20 seconds max before starting: ${b.intro}`);
+      blocks.push(`Model ONCE aloud and have me repeat it: "${b.model}"`);
+      blocks.push(`Then drill ALL ${b.items.length} items ONE BY ONE (say ONLY the cue aloud, wait for my French, check against Target):`);
+      b.items.forEach(([cue, target], ii) => {
+        blocks.push(`  ${bi + 1}.${ii + 1}) Cue: "${cue}"  ->  Target: "${target}"`);
+      });
+      blocks.push(`Check-in after ${bi + 1}.${b.items.length}: Re-test any item I missed in Block ${bi + 1}, then ask "Ready for Block ${bi + 2}?"`);
+    });
+    blocks.push('', `=== FINAL BLOCK A: TEF/TCF CANADA EXAM ROLE-PLAY (${ch.examQuestions.length} questions) ===`);
+    blocks.push(`Setup: ${ch.roleplay}`);
+    blocks.push(`Ask ALL ${ch.examQuestions.length} questions below one by one, in character, reacting briefly to my answer and still catching every grammar mistake:`);
+    ch.examQuestions.forEach((q, qi) => blocks.push(`  Q${qi + 1}) "${q}"`));
+    blocks.push('', `=== FINAL BLOCK B: 4/3/2 FAST FLUENCY REPLAY + REVIEW TIME ===`);
+    blocks.push(`1) Ask me to speak non-stop for 45–60 seconds on: "${ch.replayTopic}".`);
+    blocks.push(`2) Give me 1 quick upgrade tip, then make me say the SAME 45–60 second answer a SECOND time smoother and faster.`);
+    blocks.push(`3) End with "Review Time": list at most 3 spoken fixes (what I said -> exact formal French -> 1-line reason).`);
+    blocks.push('', `Start right now: greet me in 1 short sentence, give the 20-second rule for Block 1, say the Block 1 Model aloud for me to repeat, and wait.`);
+    return [...header, ...blocks].join('\n');
+  }
+
+  return [
+    ...header,
+    ``,
+    `CORE SOUND CHUNKS TO MASTER: ${ch.chunks.join(' | ')}`,
     ``,
     `5-STAGE SESSION FLOW (15–20 MIN):`,
-    `Stage 1 — Interactive Mini-Lecture (~4 min): Teach the core chunks in short 60–90 second parts (never talk longer than 90 seconds straight). After each part, have me repeat 2 phrases aloud, check my pronunciation strictly, and ask "Are you ready for the next part?" before continuing.`,
-    `Stage 2 — Guided Sentence-Building (Michel Thomas style, ~5 min): Give me an English idea and wait for me to build it aloud in formal French. Swap one piece at a time (${ch.drills}).`,
-    `Stage 3 — Spaced Audio Retrieval (Pimsleur style, ~4 min): Keep mixing earlier chunks from Stage 1 back in without warning every 3–4 turns so I retrieve them fast from memory.`,
-    `Stage 4 — TEF/TCF Canada Mini Role-Play (~4 min): ${ch.roleplay} Stay in character, keep replies to 1–2 sentences, and still catch any grammar or pronunciation slip.`,
-    `Stage 5 — Fast Replay (4/3/2 Fluency) + Review Time (~3 min): Ask me to speak for 45–60 seconds on: "${ch.replayTopic}". Then ask me to say it a second time smoother and faster. Finish with "Review Time": give at most 3 spoken fixes (what you heard, the natural formal French, and a 1-line reason).`,
+    `Stage 1 — Interactive Mini-Lecture (~4 min): Teach the core chunks in short 60–90 second parts. After each part, have me repeat 2 phrases aloud, check strictly, and ask "Are you ready for the next part?"`,
+    `Stage 2 — Guided Sentence-Building (Michel Thomas, ~5 min): Give English cues one by one and wait for my formal French (${ch.drills}).`,
+    `Stage 3 — Spaced Audio Retrieval (Pimsleur, ~4 min): Mix earlier chunks back in every 3–4 turns without warning.`,
+    `Stage 4 — TEF/TCF Canada Mini Role-Play (~4 min): ${ch.roleplay}`,
+    `Stage 5 — Fast Replay (4/3/2) + Review Time (~3 min): Ask me to speak 45–60 seconds on: "${ch.replayTopic}", repeat it faster a second time, then give max 3 spoken fixes.`,
     ``,
     `Start right now with a 1-sentence greeting and Stage 1, Part 1.`,
   ].join('\n');
@@ -179,9 +211,9 @@ const SPEAKING_CHAPTERS = [
     level: 'A2',
     title: 'Passé Composé Part 1: avoir & Passé Récent',
     covers: [28, 29, 30],
-    minutes: '15–20 min',
+    minutes: '20–30 min',
     ready: true,
-    goal: 'je viens de, j\'ai mangé / vu / pris / fait — mastering past actions with avoir strictly by sound families.',
+    goal: 'je viens de, j\'ai mangé / vu / pris / fait — 44 scripted FSI spoken reps covering Passé Récent, -ER verbs, irregular sound families, and formal negation.',
     chunks: [
       'Je viens de finir mon travail. / Nous venons d\'arriver. (Passé récent — just did)',
       'J\'ai mangé / J\'ai travaillé / Nous avons visité... (-er verbs all end in the "é" sound)',
@@ -191,15 +223,112 @@ const SPEAKING_CHAPTERS = [
       'Qu\'avez-vous fait hier soir ? (What did you do last night?)',
     ],
     traps: [
+      'NEVER confuse Passé Récent ("Je viens de manger" = I just ate) with "J\'ai bien mangé" (= I ate well, Passé Composé).',
       'Using present tense instead of passé composé when talking about yesterday (hier)',
       'Forgetting the helping verb avoir (WRONG: je mangé -> RIGHT: j\'ai mangé)',
       'Putting pas after the past participle instead of around avoir (WRONG: j\'ai mangé pas -> RIGHT: je n\'ai pas mangé)',
       'Confusing look-alike participles by sound: vu (saw) vs voulu (wanted) vs venu (came), and pris (took) vs fait (did)',
       'Dropping ne in formal negation (je n\'ai pas fait, nous n\'avons pas pu)',
     ],
-    drills: 'swapping between passé récent (je viens de...) and passé composé with avoir across je, nous, and formal vous, mixing regular -er verbs, the -u family (vu, bu, lu, eu, pu, voulu), and the -i/-it family (fait, dit, pris, compris) in positive and negative sentences',
-    roleplay: 'You are a TCF Canada examiner asking me about what I just did before this interview and what I did yesterday evening and last weekend (meals, movies, work, errands). Ask follow-up questions with vous.',
-    replayTopic: 'Tell the examiner in 45–60 seconds what you did yesterday from work to bedtime, using at least one passé récent (je viens de...) and 5 different avoir past verbs (including 2 irregulars like fait, vu, or pris, and 1 negative).',
+    drills: 'FSI numbered drill script below',
+    drillBlocks: [
+      {
+        title: 'Passé Récent (venir de + infinitive = "just did")',
+        intro: 'To say you JUST did something a moment ago, ALWAYS use venir + de + base verb: "Je viens de manger" (I just ate). NEVER say "J\'ai bien mangé" for "I just ate" — that means "I ate well." Use je viens de, nous venons de, vous venez de.',
+        model: 'Je viens de manger.',
+        items: [
+          ['I just finished my work.', 'Je viens de finir mon travail.'],
+          ['I just ate lunch.', 'Je viens de déjeuner.'],
+          ['I just arrived.', 'Je viens d\'arriver.'],
+          ['I just called my friend.', 'Je viens d\'appeler mon ami.'],
+          ['We just started the meeting.', 'Nous venons de commencer la réunion.'],
+          ['We just bought a ticket.', 'Nous venons d\'acheter un billet.'],
+          ['Did you just arrive? (formal vous)', 'Est-ce que vous venez d\'arriver ?'],
+          ['He just left the office.', 'Il vient de quitter le bureau.'],
+        ],
+      },
+      {
+        title: 'Regular -ER Passé Composé (avoir + "é" sound)',
+        intro: 'For completed past actions with regular -ER verbs, use avoir (j\'ai, nous avons, vous avez, il a) + the "é" sound. Every person uses the exact same "é" ending.',
+        model: 'J\'ai travaillé hier.',
+        items: [
+          ['I ate at a restaurant yesterday.', 'J\'ai mangé au restaurant hier.'],
+          ['I spoke with the manager.', 'J\'ai parlé avec le directeur.'],
+          ['I watched a French movie.', 'J\'ai regardé un film français.'],
+          ['I listened to the radio.', 'J\'ai écouté la radio.'],
+          ['We visited Montreal.', 'Nous avons visité Montréal.'],
+          ['We bought some bread.', 'Nous avons acheté du pain.'],
+          ['Did you work yesterday? (formal vous)', 'Est-ce que vous avez travaillé hier ?'],
+          ['She prepared dinner.', 'Elle a préparé le dîner.'],
+        ],
+      },
+      {
+        title: 'Irregular -U Sound Family (vu, bu, lu, eu, pu, voulu, dû)',
+        intro: 'These high-frequency irregular verbs all end in the exact same "u" sound after avoir: vu (saw), bu (drank), lu (read), eu (had), pu (could), voulu (wanted), dû (had to).',
+        model: 'J\'ai vu un bon film.',
+        items: [
+          ['I drank a coffee.', 'J\'ai bu un café.'],
+          ['I read an article.', 'J\'ai lu un article.'],
+          ['I had a good idea.', 'J\'ai eu une bonne idée.'],
+          ['I wanted to call you. (formal vous)', 'J\'ai voulu vous appeler.'],
+          ['I had to work late.', 'J\'ai dû travailler tard.'],
+          ['We saw your message. (formal vous)', 'Nous avons vu votre message.'],
+          ['We could finish on time.', 'Nous avons pu finir à l\'heure.'],
+          ['Did you read the email? (formal vous)', 'Est-ce que vous avez lu le courriel ?'],
+        ],
+      },
+      {
+        title: 'Irregular -I / -IT Sound Family (fait, dit, écrit, pris, compris, mis)',
+        intro: 'Now lock in the second irregular sound family: fait (did/made), dit (said), écrit (wrote), pris (took), compris (understood), mis (put).',
+        model: 'J\'ai fait du sport hier.',
+        items: [
+          ['I took the bus this morning.', 'J\'ai pris le bus ce matin.'],
+          ['I understood the question.', 'J\'ai compris la question.'],
+          ['I wrote an email.', 'J\'ai écrit un courriel.'],
+          ['I said the truth.', 'J\'ai dit la vérité.'],
+          ['We did a project together.', 'Nous avons fait un projet ensemble.'],
+          ['We took a coffee break.', 'Nous avons pris une pause-café.'],
+          ['Did you understand? (formal vous)', 'Est-ce que vous avez compris ?'],
+          ['I put my keys on the table.', 'J\'ai mis mes clés sur la table.'],
+        ],
+      },
+      {
+        title: 'Formal Negation Transformations (Flip Positive -> Negative)',
+        intro: 'Wrap ne and pas ONLY around avoir (je n\'ai pas, nous n\'avons pas, vous n\'avez pas) — never around the past participle. I will say a positive French sentence; you flip it into formal negative aloud.',
+        model: 'J\'ai mangé -> Je n\'ai pas mangé.',
+        items: [
+          ['Flip to negative: J\'ai vu ce film.', 'Je n\'ai pas vu ce film.'],
+          ['Flip to negative: J\'ai pris le train.', 'Je n\'ai pas pris le train.'],
+          ['Flip to negative: J\'ai compris la règle.', 'Je n\'ai pas compris la règle.'],
+          ['Flip to negative: Nous avons fini le travail.', 'Nous n\'avons pas fini le travail.'],
+          ['Flip to negative: Nous avons pu venir.', 'Nous n\'avons pas pu venir.'],
+          ['Flip to negative: J\'ai fait mes devoirs.', 'Je n\'ai pas fait mes devoirs.'],
+        ],
+      },
+      {
+        title: 'Pimsleur Rapid-Fire Mixed Recall (Blocks 1–5)',
+        intro: 'Speed round! I will randomly mix Passé Récent, regular -ER, -U irregulars, -I/-IT irregulars, and negatives. Answer fast from memory.',
+        model: 'Ready? Here we go.',
+        items: [
+          ['I just ate.', 'Je viens de manger.'],
+          ['I did not see the email.', 'Je n\'ai pas vu le courriel.'],
+          ['We took the bus yesterday.', 'Nous avons pris le bus hier.'],
+          ['I had to leave early.', 'J\'ai dû partir tôt.'],
+          ['We just finished.', 'Nous venons de finir.'],
+          ['I did not understand.', 'Je n\'ai pas compris.'],
+        ],
+      },
+    ],
+    roleplay: 'You are a TCF Canada examiner asking me about what I just did before this interview and what I did yesterday evening and last weekend.',
+    examQuestions: [
+      'Bonjour ! Qu\'est-ce que vous venez de faire juste avant notre entretien ?',
+      'Qu\'avez-vous fait hier soir après le travail ?',
+      'Avez-vous mangé à la maison ou au restaurant ?',
+      'Avez-vous regardé un film ou lu quelque chose récemment ?',
+      'Est-ce que vous avez eu le temps de faire du sport cette semaine ?',
+      'Y a-t-il quelque chose que vous n\'avez pas pu finir hier ?',
+    ],
+    replayTopic: 'Tell the examiner in 45–60 seconds what you did yesterday from work to bedtime, using at least one passé récent (je viens de...) and 5 different avoir past verbs (including 2 irregulars like fait, vu, or pris, and 1 formal negative).',
     lecture: [
       { lang: 'en', text: 'Welcome to A2 Speaking Chapter 13: Passé Récent and Passé Composé with avoir.' },
       { lang: 'en', text: 'First, the easiest past tense in French: Passé Récent, meaning you just did something a moment ago. Just say je viens de plus the base verb.' },
@@ -214,7 +343,7 @@ const SPEAKING_CHAPTERS = [
       { lang: 'fr', text: 'J\'ai fait. J\'ai dit. J\'ai écrit. J\'ai pris. J\'ai compris.' },
       { lang: 'en', text: 'Watch the formal exam negation trap! Wrap ne and pas around avoir only — never around the second word.' },
       { lang: 'fr', text: 'Je n\'ai pas mangé. Je n\'ai pas vu ce film. Nous n\'avons pas pris le bus.' },
-      { lang: 'en', text: 'Tap Copy Gemini Live Prompt now and drill these past chunks aloud for 15 to 20 minutes.' },
+      { lang: 'en', text: 'Tap Copy Gemini Live Prompt now and drill these past chunks aloud for 20 to 30 minutes.' },
     ],
   },
   {
@@ -222,9 +351,9 @@ const SPEAKING_CHAPTERS = [
     level: 'A2',
     title: 'Passé Composé Part 2: être, Reflexives & Traps',
     covers: [31, 32, 33],
-    minutes: '15–20 min',
+    minutes: '20–30 min',
     ready: true,
-    goal: 'je suis allé(e) / venu(e), je me suis levé(e), and eliminating the biggest A2 past-tense exam traps.',
+    goal: 'je suis allé(e) / venu(e), je me suis levé(e) — 36 scripted FSI spoken reps eliminating avoir-vs-être and reflexive traps.',
     chunks: [
       'Je suis allé au bureau. / Nous sommes allés au restaurant. (aller — went)',
       'Je suis venu à huit heures. / Vous êtes arrivé tôt ? (venir / arriver — came / arrived)',
@@ -239,9 +368,83 @@ const SPEAKING_CHAPTERS = [
       'Wrong ne...pas placement in negative reflexives (WRONG: je me ne suis pas levé -> RIGHT: je ne me suis pas levé)',
       'Confusing je suis parti (I left, être) with j\'ai pris (I took, avoir) and je suis venu (I came, être) with j\'ai vu (I saw, avoir)',
     ],
-    drills: 'switching cleanly between être movement verbs (allé, venu, parti, arrivé, resté, sorti, rentré), reflexive verbs (me suis levé, me suis préparé, me suis couché), and avoir verbs (mangé, vu, pris, fait) in positive and negative formal sentences',
-    roleplay: 'You are a TCF Canada examiner asking me to describe my morning yesterday and a recent outing or short trip (when I woke up, left home, arrived, what I saw and ate, and when I got back home).',
-    replayTopic: 'Describe your full day yesterday in 45–60 seconds, combining at least 3 être/reflexive verbs (e.g., je me suis levé, je suis allé, je suis rentré) and 3 avoir verbs (e.g., j\'ai mangé, j\'ai vu, j\'ai fait), plus 1 negative sentence.',
+    drills: 'FSI numbered drill script below',
+    drillBlocks: [
+      {
+        title: 'The 8 Daily être Movement Verbs',
+        intro: 'Movement and staying verbs ALWAYS use être (je suis, nous sommes, vous êtes, il est) — NEVER avoir. Lock in: allé, venu, parti, arrivé, resté, sorti, rentré, tombé.',
+        model: 'Je suis allé au bureau.',
+        items: [
+          ['I came by bus.', 'Je suis venu en bus.'],
+          ['I left at eight o\'clock.', 'Je suis parti à huit heures.'],
+          ['I arrived on time.', 'Je suis arrivé à l\'heure.'],
+          ['I stayed at home yesterday.', 'Je suis resté à la maison hier.'],
+          ['I went home at nine PM (21:00).', 'Je suis rentré à vingt et une heures.'],
+          ['We went out last night.', 'Nous sommes sortis hier soir.'],
+          ['We went to the park.', 'Nous sommes allés au parc.'],
+          ['Did you arrive early? (formal vous)', 'Est-ce que vous êtes arrivé tôt ?'],
+          ['He fell on the street.', 'Il est tombé dans la rue.'],
+          ['She left yesterday morning.', 'Elle est partie hier matin.'],
+        ],
+      },
+      {
+        title: 'Reflexive Verbs in Passé Composé (ALWAYS être)',
+        intro: 'EVERY reflexive verb uses être in the past: je me suis, nous nous sommes, vous vous êtes. NEVER say je m\'ai!',
+        model: 'Je me suis levé à sept heures.',
+        items: [
+          ['I woke up early.', 'Je me suis réveillé tôt.'],
+          ['I got ready quickly.', 'Je me suis préparé rapidement.'],
+          ['I got dressed at seven thirty.', 'Je me suis habillé à sept heures trente.'],
+          ['I hurried this morning.', 'Je me suis dépêché ce matin.'],
+          ['I rested after work.', 'Je me suis reposé après le travail.'],
+          ['I went to bed at eleven PM (23:00).', 'Je me suis couché à vingt-trois heures.'],
+          ['We went for a walk in the park.', 'Nous nous sommes promenés au parc.'],
+          ['Did you rest yesterday? (formal vous)', 'Est-ce que vous vous êtes reposé hier ?'],
+        ],
+      },
+      {
+        title: 'Formal Negation Transformations (être & Reflexives)',
+        intro: 'Put ne right after the subject and pas right after être. For reflexives: "je ne me suis pas levé" (NEVER "je me ne suis pas"). I will say a positive French sentence; flip it to formal negative aloud.',
+        model: 'Je me suis levé tôt -> Je ne me suis pas levé tôt.',
+        items: [
+          ['Flip to negative: Je suis allé au bureau.', 'Je ne suis pas allé au bureau.'],
+          ['Flip to negative: Je suis sorti hier soir.', 'Je ne suis pas sorti hier soir.'],
+          ['Flip to negative: Nous sommes restés longtemps.', 'Nous ne sommes pas restés longtemps.'],
+          ['Flip to negative: Je suis arrivé en retard.', 'Je ne suis pas arrivé en retard.'],
+          ['Flip to negative: Je me suis couché tard.', 'Je ne me suis pas couché tard.'],
+          ['Flip to negative: Je me suis dépêché.', 'Je ne me suis pas dépêché.'],
+          ['Flip to negative: Nous nous sommes promenés.', 'Nous ne nous sommes pas promenés.'],
+          ['Flip to negative: Je suis rentré tôt.', 'Je ne suis pas rentré tôt.'],
+        ],
+      },
+      {
+        title: 'Look-Alike Trap Contrast (avoir vs être Rapid-Fire)',
+        intro: 'Do not let look-alike verbs fool you! Mix avoir (vu, pris, mangé, fini, fait) and être (venu, parti, allé, sorti, levé) back to back.',
+        model: 'J\'ai vu un film, puis je suis rentré.',
+        items: [
+          ['I saw my friend.', 'J\'ai vu mon ami.'],
+          ['I came with my friend.', 'Je suis venu avec mon ami.'],
+          ['I took the train.', 'J\'ai pris le train.'],
+          ['I left at nine o\'clock.', 'Je suis parti à neuf heures.'],
+          ['I finished my work.', 'J\'ai fini mon travail.'],
+          ['I went out with colleagues.', 'Je suis sorti avec des collègues.'],
+          ['I did not eat breakfast.', 'Je n\'ai pas pris le petit-déjeuner.'],
+          ['I did not wake up late.', 'Je ne me suis pas réveillé tard.'],
+          ['We went to the restaurant and we ate well.', 'Nous sommes allés au restaurant et nous avons bien mangé.'],
+          ['I just came home.', 'Je viens de rentrer à la maison.'],
+        ],
+      },
+    ],
+    roleplay: 'You are a TCF Canada examiner asking me to describe my morning yesterday and a recent outing or short trip.',
+    examQuestions: [
+      'À quelle heure vous êtes-vous réveillé et levé hier matin ?',
+      'À quelle heure êtes-vous parti de la maison ?',
+      'Comment êtes-vous allé au travail ou en ville ?',
+      'Êtes-vous arrivé à l\'heure ou en retard ?',
+      'Êtes-vous sorti hier soir, ou êtes-vous resté à la maison ?',
+      'À quelle heure vous êtes-vous couché hier soir ?',
+    ],
+    replayTopic: 'Describe your full day yesterday in 45–60 seconds, combining at least 3 être/reflexive verbs (e.g., je me suis levé, je suis allé, je suis rentré) and 3 avoir verbs (e.g., j\'ai mangé, j\'ai vu, j\'ai fait), plus 1 formal negative sentence.',
     lecture: [
       { lang: 'en', text: 'Welcome to A2 Speaking Chapter 14: Passé Composé with être, Reflexive Verbs, and the Biggest Exam Traps.' },
       { lang: 'en', text: 'Most French verbs use avoir in the past, like j\'ai mangé. But two special groups ALWAYS use être: movement verbs and reflexive verbs.' },
