@@ -1,7 +1,7 @@
 // Speaking-First A1 + A2 Curriculum for TEF Canada / TCF Canada.
 // 24 chapters covering all 66 A1 & A2 reading chapters in index.html.
-// Pilot Chapters 1-3 are fully authored (bilingual Phone TTS lecture + 15-20 min Gemini Live prompt).
-// Chapters 4-24 are queued on the roadmap and will be filled after pilot testing.
+// Bump SPEAKING_VERSION on every update so you can verify the latest version loaded on your phone.
+const SPEAKING_VERSION = '0.001';
 
 function buildSpeakingPrompt(ch) {
   const header = [
