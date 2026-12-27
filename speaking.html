@@ -78,7 +78,7 @@
       <button type="button" class="sm" data-filter="all" aria-pressed="true">All (24)</button>
       <button type="button" class="sm" data-filter="A1" aria-pressed="false">A1 (10)</button>
       <button type="button" class="sm" data-filter="A2" aria-pressed="false">A2 (14)</button>
-      <button type="button" class="sm" data-filter="ready" aria-pressed="false">Ready Now (3)</button>
+      <button type="button" class="sm" data-filter="ready" id="readyFilterBtn" aria-pressed="false">Ready Now</button>
     </div>
   </section>
 
@@ -308,14 +308,18 @@
     const total = SPEAKING_CHAPTERS.length;
     let doneCount = 0;
     let totalSessions = 0;
+    let readyCount = 0;
     for (const ch of SPEAKING_CHAPTERS) {
       const e = getEntry(ch.id);
       if (e.done) doneCount += 1;
+      if (ch.ready) readyCount += 1;
       totalSessions += e.sessions;
     }
     progStats.textContent = `${doneCount} / ${total} done · ${totalSessions} session${totalSessions === 1 ? '' : 's'}`;
     progBar.setAttribute('aria-valuenow', String(doneCount));
     progFill.style.width = `${Math.round((doneCount / total) * 100)}%`;
+    const rf = document.getElementById('readyFilterBtn');
+    if (rf) rf.textContent = `Ready Now (${readyCount})`;
   }
 
   function render() {
