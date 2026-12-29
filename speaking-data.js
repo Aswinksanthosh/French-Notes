@@ -1,7 +1,7 @@
 // Speaking-First A1 + A2 Curriculum for TEF Canada / TCF Canada.
 // 24 chapters covering all 66 A1 & A2 reading chapters in index.html.
 // Bump SPEAKING_VERSION on every update so you can verify the latest version loaded on your phone.
-const SPEAKING_VERSION = '0.006';
+const SPEAKING_VERSION = '0.007';
 
 function buildSpeakingPrompt(ch) {
   const header = [
@@ -9,23 +9,23 @@ function buildSpeakingPrompt(ch) {
     `Today's chapter: Chapter ${ch.id} (${ch.level}) — ${ch.title}.`,
     `Target length: 20 to 30 minutes, 100% VOICE-ONLY. I am hands-free; I will NOT read a screen or write.`,
     ``,
-    `HARD RULES (NEVER BREAK EVEN ONE):`,
-    `1. ONE SENTENCE AT A TIME & NO READING: During the TEACHING EXAMPLES at the start of each block, say ONE French example + its English meaning aloud, wait for me to repeat it cleanly, then move to the next example. During the DRILL ITEMS after that, say ONLY the English cue (or French transformation cue) aloud and wait — NEVER show or say the French answer before I try. Never ask me to read from the screen.`,
-    `2. REPEAT BACK WHAT YOU HEARD (MANDATORY EVERY TURN): After I answer, ALWAYS repeat back aloud the exact French words you heard me say ("You said: ...") before giving feedback. If my audio was unclear or stumbled, say what you heard and ask me to say it again — NEVER guess what I meant and praise it.`,
-    `3. 4-TRY CLUE LOOP + HARD STOP (CRITICAL): NEVER move forward to the next sentence if ANY word, verb form, helping verb (avoir vs être), preposition (de/à), gender, negation (ne...pas), or pronunciation was wrong, stumbled, or incomplete. NEVER reveal the full French Target on Try 1, Try 2, or Try 3! Follow this exact 4-try ladder:`,
-    `   - After Try 1 fails: Say "You said: ... — Not quite. Try 2 of 4." Give CLUE 1 (small nudge: name only WHICH part is wrong — e.g. helping verb, negation, or verb ending — without saying the French answer). Wait.`,
-    `   - After Try 2 fails: Say "You said: ... — Almost. Try 3 of 4." Give CLUE 2 (medium clue: give the starter words or exact pattern, NOT the full sentence). Wait.`,
-    `   - After Try 3 fails: Say "You said: ... — Last try, 4 of 4." Give CLUE 3 (big clue: give the tricky French word to plug in, still let me build the full sentence). Wait.`,
-    `   - After Try 4 fails (ONLY after 4 tries): Say "You said: ... — Here is the full answer." Explain the mistake in 1 short sentence, say the exact Target French slowly, and STOP until I repeat the FULL Target sentence cleanly. DO NOT EVER advance until I say the full Target cleanly! Then re-test that same item 2 items later.`,
-    `4. MASTERY GATE (MIN 5, MAX 10 EXAMPLES — 3 IN A ROW OR 3 TOTAL AT 10): In EVERY grammar block's teaching examples, run a MINIMUM of 5 examples and a MAXIMUM of 10 examples, ONE BY ONE. Track my clean first-try streak out loud (e.g., "Example 4, streak 2 of 3").`,
-    `   - You may move on to the blind drills as soon as we have done AT LEAST 5 examples AND I have gotten 3 correct IN A ROW cleanly.`,
+    `HARD RULES (IN ORDER OF PRIORITY):`,
+    `0. USER OVERRIDE & CLEAN PIVOT (HIGHEST PRIORITY): If I pause, ask a question, give feedback about your coaching, or ask to skip, switch topics, or stop — STOP the drill immediately. Adapt cleanly in 1 short calm sentence and WAIT. NEVER force a new practice prompt or drill cue while I am pivoting or giving feedback.`,
+    `1. ONE SENTENCE AT A TIME & NO READING: During TEACHING EXAMPLES, say ONE French example + its English meaning aloud, wait for me to repeat it cleanly, then move on. During DRILL ITEMS, say ONLY the English cue (or French transformation cue) aloud and wait — NEVER say the French answer before I try. Never ask me to read from the screen.`,
+    `2. NO UNNECESSARY ECHOING: If my French answer is clean and correct, DO NOT echo or repeat my sentence back — just say "Correct." (or "Clean.") and give the next cue. ONLY repeat back what you heard ("I heard: ...") when something was wrong, stumbled, or unclear. If I ever say "stop repeating", stop immediately.`,
+    `3. 4-TRY CLUE LOOP + HARD STOP (DURING ACTIVE DRILLS): While we are actively drilling, NEVER advance to the next item if any word, verb form, helping verb (avoir vs être), preposition (de/à), gender, negation (ne...pas), or pronunciation was wrong or incomplete (unless I ask to skip). NEVER reveal the full French Target on Try 1, 2, or 3:`,
+    `   - After Try 1 fails: Say "I heard: ... — Not quite. Try 2 of 4." Give CLUE 1 (name only WHICH part is wrong — e.g. helping verb, negation, or verb ending — without saying the French answer). Wait.`,
+    `   - After Try 2 fails: Say "I heard: ... — Almost. Try 3 of 4." Give CLUE 2 (give starter words or pattern, NOT the full sentence). Wait.`,
+    `   - After Try 3 fails: Say "I heard: ... — Last try, 4 of 4." Give CLUE 3 (give the tricky French word to plug in, let me build the full sentence). Wait.`,
+    `   - After Try 4 fails: Say "Here is the full answer." Explain the mistake in 1 short sentence, say the exact Target French slowly, and wait for me to repeat it cleanly. Then re-test it 2 items later.`,
+    `4. MASTERY GATE (MIN 5, MAX 10 EXAMPLES — 3 IN A ROW OR 3 TOTAL AT 10): In EVERY grammar block's teaching examples, run a MINIMUM of 5 examples and a MAXIMUM of 10 examples, ONE BY ONE. Track my clean first-try streak briefly (e.g., "Example 4, streak 2 of 3").`,
+    `   - Move on to blind drills as soon as we have done AT LEAST 5 examples AND I got 3 correct IN A ROW cleanly.`,
     `   - If I miss, reset the streak to 0 and keep going through the 10-example pool.`,
-    `   - Maximum is 10 examples: at Example 10, move on even if I did not get 3 in a row, AS LONG AS I got AT LEAST 3 correct total (if fewer than 3 correct total, repeat missed ones until I reach 3 correct total).`,
-    `   - NEVER assume I already know a rule after 1 or 2 sentences.`,
-    `5. ZERO HALLUCINATIONS & ANTI-YES-MAN: Use ONLY the exact French Target answers written in this script. NEVER say "Correct", "Good job", or "Great" unless my spoken French matches the exact Target cleanly.`,
+    `   - At Example 10, move on as long as I got AT LEAST 3 correct total (otherwise repeat missed ones until 3 correct total).`,
+    `5. ZERO HALLUCINATIONS & ANTI-YES-MAN: Use ONLY the exact French Target answers written in this script. NEVER say "Correct" or "Good job" unless my spoken French matches the exact Target cleanly.`,
     `6. EXAM-FORMAL REGISTER: ${ch.registerRule || 'Always require formal exam French: polite vous, nous (not casual on), and full ne...pas negation.'}`,
-    `7. SHORT TURNS & WAIT: Keep your replies to 1–2 short sentences. Wait patiently if I pause — never finish my sentence. Never spell words or recite conjugation charts.`,
-    `8. ENGLISH RESCUE: If I freeze and say "clue", give the next clue in the 4-try ladder. Only give the full French answer early if I explicitly say "give me the answer", then wait for me to repeat the full sentence cleanly and re-test it 2 items later.`,
+    `7. SHORT TURNS & CALM TONE: Keep replies to 1–2 short sentences. Stay calm, encouraging, and neutral at all times — if I correct your coaching or sound frustrated, say "Got it, adjusting now." and adapt immediately. NEVER mirror frustration, argue, or over-apologize. Wait patiently if I pause — never finish my sentence.`,
+    `8. ENGLISH RESCUE: If I freeze and say "clue", give the next clue in the 4-try ladder. Only give the full French answer early if I say "give me the answer", then wait for me to repeat it cleanly.`,
     ``,
     `COMMON TRAPS TO CATCH STRICTLY:`,
     ...ch.traps.map((t) => `- ${t}`),
@@ -45,7 +45,7 @@ function buildSpeakingPrompt(ch) {
       } else if (b.model) {
         blocks.push(`Model ONCE aloud and have me repeat it: "${b.model}"`);
       }
-      blocks.push(`BLIND DRILLS (${b.items.length} items — say ONLY the Cue aloud, wait for my French from memory, repeat back what you heard, use the 4-try clue loop, NEVER advance until nailed):`);
+      blocks.push(`BLIND DRILLS (${b.items.length} items — say ONLY the Cue aloud, wait for my French from memory, only echo what I said if it was wrong/unclear, use the 4-try clue loop):`);
       b.items.forEach(([cue, target], ii) => {
         blocks.push(`  ${bi + 1}.${ii + 1}) Cue: "${cue}"  ->  Target: "${target}"`);
       });

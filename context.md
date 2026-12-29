@@ -33,3 +33,9 @@ When the owner says "fix the mistakes" (or a session has spare time), audit this
 - [ ] Mobile and accessibility basics: tap targets, contrast, zoom allowed, text readable at phone size.
 - [ ] Backups before anything risky: keep the vault's bundles current (see the private memory).
 
+
+## Recent changes
+- **2026-12-29 (Antigravity):** Bumped Speaking Practice (`speaking.html` + `speaking-data.js`) to `v0.007` to fix Gemini Live voice glitches — added Rule 0 (immediate stop/pivot when user gives feedback or changes topic), updated Rule 2 (no echoing on clean answers; repeat back only when wrong/unclear), and added Rule 7 (calm, neutral tone that never mirrors frustration).
+
+## Next
+- Test `speaking.html` `v0.007` prompt live with Gemini Live on real phone.
