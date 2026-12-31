@@ -1,6 +1,6 @@
 # memory.md
 
-Read this first in a new chat. Last updated 2026-12-29 (Antigravity). It is short on purpose (keep it to one screen; long history stays in the other files and is read only when needed): this repository is **public**, so no personal details are kept here.
+Read this first in a new chat. Last updated 2026-12-31 (Antigravity: added Voice-First Gamified UI via `voice-ui.css` + `voice-ui.js` with hamburger menu and collapsible notes dropdown). It is short on purpose (keep it to one screen; long history stays in the other files and is read only when needed): this repository is **public**, so no personal details are kept here.
 
 ## What this project is
 French-Notes: the owner's French study site (GitHub Pages) with class notes, a plan page and word lists.
