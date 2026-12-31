@@ -143,6 +143,29 @@ body:not(.v-notes-open) .lesson-card {
   flex-shrink: 0;
 }
 
+.v-resume-btn {
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 13px;
+  border: 2px solid var(--v-green);
+  border-bottom: 4px solid var(--v-green-dark);
+  background: var(--v-green);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.08s ease;
+}
+
+.v-resume-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
 .v-stat-pill {
   display: inline-flex;
   align-items: center;

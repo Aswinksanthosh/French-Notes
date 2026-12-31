@@ -528,11 +528,23 @@
     left.append(hamBtn, brand);
 
     const statsWrap = el('div', 'v-stats');
+    const resumeBtn = el('button', 'v-resume-btn', 'Resume');
+    resumeBtn.type = 'button';
+    resumeBtn.setAttribute('aria-label', 'Resume current study progress');
+    resumeBtn.addEventListener('click', () => {
+      const realStart = document.getElementById('howtoStart');
+      if (realStart) {
+        realStart.click();
+        const nameEl = document.getElementById('howtoStartName');
+        const label = nameEl && nameEl.textContent ? nameEl.textContent.replace(/^·\s*/, '').trim() : '';
+        showToast(label ? 'Resumed · ' + label : 'Resumed current study!');
+      }
+    });
     const streakPill = el('span', 'v-stat-pill streak');
     streakPill.append('🔥 ', ui.streakVal = el('span', '', '0'));
     const xpPill = el('span', 'v-stat-pill xp');
-    xpPill.append('⚡ ', ui.xpVal = el('span', '', '0'), ' XP');
-    statsWrap.append(streakPill, xpPill);
+    xpPill.append('⚡ ', ui.xpVal = el('span', '', '0'));
+    statsWrap.append(resumeBtn, streakPill, xpPill);
     topbar.append(left, statsWrap);
 
     // 2. Daily Goal Bar
