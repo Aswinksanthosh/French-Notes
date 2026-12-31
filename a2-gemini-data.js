@@ -1,7 +1,9 @@
 /* ==========================================================================
    a2-gemini-data.js — Pre-authored 5-minute Gemini Live sessions for ALL 40 A2 chapters.
    Common tutor rules live ONLY in gemini-rules.js (edit that one file to update all prompts!).
-   Total 5-minute sessions: 121 across 40 A2 chapters.
+   Hand-crafted structured teaching chapters: 20 (Futur Simple), 60 (Conditionnel),
+   62 (Pronoms Vue d'Ensemble), 44 (Y et EN), 22 (Adjectives).
+   Total 5-minute sessions: 119 across 40 A2 chapters.
    ========================================================================== */
 window.A2_GEMINI_LIVE = {
   "20": {
@@ -12,35 +14,112 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 1,
-        "focus": "Grammar: Future tense — First & Second group · Grammar: Future tense — Third group ending in -DRE or -RE",
+        "total": 3,
+        "focus": "Regular Stem + Endings Formula (parler, finir, prendre)",
+        "teachingStyle": "FORMULA BUILDER — Teach the 2-piece Lego formula (full infinitive + avoir ending: -ai, -as, -a, -ons, -ez, -ont), then build real future-plan sentences together.",
+        "teachSteps": [
+          "Explain in plain English: Futur Simple means 'will do' (e.g., tomorrow, next year). Take the full verb (like parler or finir) and glue on the endings: je -> -ai, tu -> -as, il/elle/on -> -a, nous -> -ons, vous -> -ez, ils/elles -> -ont.",
+          "For -RE verbs like prendre, just drop the final silent -e first (prendr- + ending).",
+          "Model 2 sentences slowly in French and have me repeat each: 'Demain, je parlerai français.' (Tomorrow, I will speak French.) and 'Nous finirons le travail à cinq heures.' (We will finish work at 5 o'clock.)"
+        ],
+        "trapAlert": "Warn me in English: Never drop the -r- sound! In Futur Simple you ALWAYS hear the R right before the ending (parle-Rai, fini-Rons).",
         "phrases": [
           {
-            "fr": "je",
-            "en": "finirai"
+            "en": "Tomorrow, I will speak French.",
+            "fr": "Demain, je parlerai français."
           },
           {
-            "fr": "tu",
-            "en": "finiras"
+            "en": "We will finish the project tonight.",
+            "fr": "Nous finirons le projet ce soir."
           },
           {
-            "fr": "il / elle",
-            "en": "finira"
+            "en": "You (formal) will take the train.",
+            "fr": "Vous prendrez le train."
           },
           {
-            "fr": "nous",
-            "en": "finirons"
+            "en": "She will work in Montreal.",
+            "fr": "Elle travaillera à Montréal."
           },
           {
-            "fr": "vous",
-            "en": "finirez"
+            "en": "They will choose a good restaurant.",
+            "fr": "Ils choisiront un bon restaurant."
           },
           {
-            "fr": "ils / elles",
-            "en": "finiront"
+            "en": "I will not forget your message.",
+            "fr": "Je n'oublierai pas votre message."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "total": 3,
+        "focus": "Top 6 Irregular Stems (ser-, aur-, ir-, fer-, pourr-, voudr-)",
+        "teachingStyle": "SOUND-ANCHOR MEMORY — Teach the 6 high-frequency irregular stems as quick sound hooks, then immediately use each in a real Canadian life sentence.",
+        "teachSteps": [
+          "Explain in plain English: The endings NEVER change (-ai, -as, -a, -ons, -ez, -ont). Only the stem changes for the 6 superstars: être -> ser-, avoir -> aur-, aller -> ir-, faire -> fer-, pouvoir -> pourr-, vouloir -> voudr-.",
+          "Model 2 sentences slowly and have me repeat each: 'Je serai prêt demain.' (I will be ready tomorrow.) and 'Nous irons au bureau lundi.' (We will go to the office on Monday.)"
+        ],
+        "trapAlert": "Warn me in English: Do NOT say 'j'allerai' or 'je fairerai' — aller becomes j'irai, and faire becomes je ferai.",
+        "phrases": [
+          {
+            "en": "I will be ready tomorrow.",
+            "fr": "Je serai prêt demain."
+          },
+          {
+            "en": "We will have more time next week.",
+            "fr": "Nous aurons plus de temps la semaine prochaine."
+          },
+          {
+            "en": "I will go to Montreal this weekend.",
+            "fr": "J'irai à Montréal ce week-end."
+          },
+          {
+            "en": "You (formal) will do a great job.",
+            "fr": "Vous ferez un excellent travail."
+          },
+          {
+            "en": "We will be able to help you.",
+            "fr": "Nous pourrons vous aider."
+          },
+          {
+            "en": "She will not be at home.",
+            "fr": "Elle ne sera pas à la maison."
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "total": 3,
+        "focus": "Real-Life Future Plans + Quand / Si Clauses",
+        "teachingStyle": "EXAM SCENARIO COACH — Teach how to combine quand + Futur Simple and si + Présent -> Futur Simple for TEF/TCF Canada answers.",
+        "teachSteps": [
+          "Explain in plain English: Two exam power-patterns! First: after 'quand' (when) about the future, French uses Futur Simple in BOTH halves (unlike English!). Second: 'si + present -> future' (If I have time, I will call you).",
+          "Model 2 sentences slowly and have me repeat each: 'Quand j'arriverai, je vous appellerai.' and 'S'il fait beau, nous irons au parc.'"
+        ],
+        "trapAlert": "Warn me in English: Never put Futur Simple right after 'si'! Say 'Si j'ai le temps' (present), NEVER 'Si j'aurai'.",
+        "phrases": [
+          {
+            "en": "When I arrive, I will call you (formal).",
+            "fr": "Quand j'arriverai, je vous appellerai."
+          },
+          {
+            "en": "If the weather is nice, we will go to the park.",
+            "fr": "S'il fait beau, nous irons au parc."
+          },
+          {
+            "en": "If I pass the exam, I will celebrate with my friends.",
+            "fr": "Si je réussis l'examen, je fêterai avec mes amis."
+          },
+          {
+            "en": "Next year, we will live in a bigger apartment.",
+            "fr": "L'année prochaine, nous habiterons dans un appartement plus grand."
+          },
+          {
+            "en": "You (formal) will see the results soon.",
+            "fr": "Vous verrez les résultats bientôt."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Futur Simple\" without stopping."
+        "challenge": "Ask me in English to tell you in 45 seconds what I will do next weekend using at least 4 Futur Simple verbs (including 2 irregulars like irai, ferai, serai, or aurai)."
       }
     ]
   },
@@ -52,199 +131,112 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 5,
-        "focus": "\udcda Learning Objectives",
+        "total": 3,
+        "focus": "Masculine -> Feminine Sound Shifts (-e, -eux/-euse, -if/-ive, -er/-ère)",
+        "teachingStyle": "EAR-FIRST SOUND CONTRAST — Train me to HEAR the final consonant wake up in the feminine form (petit -> petite, sérieux -> sérieuse, actif -> active).",
+        "teachSteps": [
+          "Explain in plain English: In French, adjectives match the gender of the noun. The coolest trick is SOUND: in masculine, the last consonant is often silent (grand, petit); adding -e in feminine WAKES UP that consonant (grande, petite).",
+          "Three super-common swaps: -eux -> -euse (sérieux/sérieuse), -if -> -ive (actif/active), -er -> -ère (cher/chère).",
+          "Model 2 pairs slowly and have me repeat: 'Un homme sérieux / Une femme sérieuse' and 'Un billet cher / Une voiture chère.'"
+        ],
+        "trapAlert": "Warn me in English: Make sure I actually PRONOUNCE the final T/D/S/Z sound in the feminine form (petite, grande, sérieuse)!",
         "phrases": [
           {
-            "fr": "grand",
-            "en": "Basic + -e"
+            "en": "A small apartment / A small house.",
+            "fr": "Un petit appartement / Une petite maison."
           },
           {
-            "fr": "calme",
-            "en": "Already -e"
+            "en": "A serious student (m) / A serious student (f).",
+            "fr": "Un étudiant sérieux / Une étudiante sérieuse."
           },
           {
-            "fr": "actif",
-            "en": "-f → -ve"
+            "en": "An active boy / An active woman.",
+            "fr": "Un garçon actif / Une femme active."
           },
           {
-            "fr": "heureux",
-            "en": "-x → -se"
+            "en": "An expensive phone / An expensive car.",
+            "fr": "Un téléphone cher / Une voiture chère."
           },
           {
-            "fr": "ancien",
-            "en": "-ien → -ienne"
+            "en": "She is very happy today.",
+            "fr": "Elle est très heureuse aujourd'hui."
           },
           {
-            "fr": "bon",
-            "en": "-on → -onne"
-          },
-          {
-            "fr": "beau",
-            "en": "Irregular"
-          },
-          {
-            "fr": "sportif",
-            "en": "-if → -ive"
+            "en": "This city is very quiet.",
+            "fr": "Cette ville est très calme."
           }
         ]
       },
       {
         "index": 2,
-        "total": 5,
-        "focus": "Grammar: Adjective Agreement",
+        "total": 3,
+        "focus": "BAGS Placement (Before vs After the Noun)",
+        "teachingStyle": "POSITION RULE DRILL — Teach that 90% of adjectives go AFTER the noun, EXCEPT short BAGS adjectives (Beauty, Age, Goodness, Size) which go BEFORE.",
+        "teachSteps": [
+          "Explain in plain English: Default rule = adjective goes AFTER the noun (un film intéressant, une voiture rouge). Only short BAGS adjectives go BEFORE: Beauty (beau/joli), Age (jeune/vieux/nouveau), Goodness (bon/mauvais), Size (grand/petit).",
+          "Model 2 sentences slowly and have me repeat: 'C'est un bon restaurant italien.' and 'Nous habitons dans un grand appartement moderne.'"
+        ],
+        "trapAlert": "Warn me in English: Colors and nationalities ALWAYS go AFTER the noun! Say 'une voiture bleue', NEVER 'une bleue voiture'.",
         "phrases": [
           {
-            "fr": "national",
-            "en": "-al → -aux (plural, masc.)"
+            "en": "It is a good Italian restaurant.",
+            "fr": "C'est un bon restaurant italien."
           },
           {
-            "fr": "une grand amie",
-            "en": "Feminine noun needs feminine adjective. Add -e to grand → grande"
+            "en": "We live in a big modern apartment.",
+            "fr": "Nous habitons dans un grand appartement moderne."
           },
           {
-            "fr": "un active garçon",
-            "en": "\"Garçon\" is masculine, so use \"actif\" (not \"active\"). Feminine doesn't match"
+            "en": "She has a pretty blue dress.",
+            "fr": "Elle a une jolie robe bleue."
           },
           {
-            "fr": "une femme heureux",
-            "en": "Feminine noun needs -se ending. \"Heureux\" → \"heureuse\" for feminine"
+            "en": "It is an interesting French movie.",
+            "fr": "C'est un film français intéressant."
           },
           {
-            "fr": "les hommes bon",
-            "en": "Plural needs -s. Plural masculine = \"bons\" (not \"bon\")"
+            "en": "He is a young Canadian doctor.",
+            "fr": "C'est un jeune médecin canadien."
           },
           {
-            "fr": "un bleu voiture",
-            "en": "Colors ALWAYS come after the noun"
-          },
-          {
-            "fr": "un ancien homme",
-            "en": "When position changes meaning, use context correctly"
-          },
-          {
-            "fr": "une française belle femme",
-            "en": "Beauty adjectives come before; nationality after"
+            "en": "I bought a small black bag.",
+            "fr": "J'ai acheté un petit sac noir."
           }
         ]
       },
       {
         "index": 3,
-        "total": 5,
-        "focus": "Grammar: Adjective Placement · Special: Adjectives Before Vowels",
+        "total": 3,
+        "focus": "The 3 Special Vowel Forms (beau/bel, nouveau/nouvel, vieux/vieil)",
+        "teachingStyle": "SMOOTH-SOUND CONNECTOR — Teach why French swaps beau->bel, nouveau->nouvel, vieux->vieil before a masculine vowel (for smooth sound!), then test in real descriptions.",
+        "teachSteps": [
+          "Explain in plain English: Before a masculine noun starting with a vowel or silent H, French avoids two vowels clashing: beau -> bel (un bel appartement), nouveau -> nouvel (un nouvel ami), vieux -> vieil (un vieil homme). Feminine forms are belle, nouvelle, vieille.",
+          "Model 2 sentences slowly and have me repeat: 'C'est un bel appartement.' and 'J'ai un nouvel ordinateur.'"
+        ],
+        "trapAlert": "Warn me in English: Never say 'un beau appartement' or 'un nouveau ordinateur' — always use bel / nouvel before a vowel!",
         "phrases": [
           {
-            "fr": "le interessant film",
-            "en": "Most descriptive adjectives come after"
+            "en": "It is a beautiful apartment.",
+            "fr": "C'est un bel appartement."
           },
           {
-            "fr": "un beau homme",
-            "en": "Use bel before vowels in masculine form"
+            "en": "I have a new computer.",
+            "fr": "J'ai un nouvel ordinateur."
           },
           {
-            "fr": "un nouveau album",
-            "en": "Use nouvel before vowels in masculine form"
+            "en": "He is an old friend.",
+            "fr": "C'est un vieil ami."
           },
           {
-            "fr": "un vieux arbre",
-            "en": "Use vieil before vowels in masculine form"
+            "en": "It is a new city for me.",
+            "fr": "C'est une nouvelle ville pour moi."
           },
           {
-            "fr": "un bel voiture",
-            "en": "Use special forms only with masculine singular; voiture is feminine"
-          },
-          {
-            "fr": "Un aimable homme parle",
-            "en": "\"Aimable\" can only be used as attribut with être; use as epithet with more common adjectives"
-          },
-          {
-            "fr": "Le garçon est petit et rusé chat",
-            "en": "Don't mix epithète and attribut; keep them consistent"
-          },
-          {
-            "fr": "une femme est blonde",
-            "en": "Use epithète for description with indefinite article; attribut with definite article after être"
-          }
-        ]
-      },
-      {
-        "index": 4,
-        "total": 5,
-        "focus": "Grammar: Epithète vs Attribut",
-        "phrases": [
-          {
-            "fr": "le chat noir le garçon",
-            "en": "Epithète modifies ONE noun only; don't use adjective alone"
-          },
-          {
-            "fr": "Elle est une grande professeure",
-            "en": "Example 1:"
-          },
-          {
-            "fr": "Les enfants heureux jouent ensemble",
-            "en": "Example 2:"
-          },
-          {
-            "fr": "C'est un beau jour calme",
-            "en": "Example 3:"
-          },
-          {
-            "fr": "C'est une petite maison bleue",
-            "en": "Example 1: (It's a small blue house — size before noun, color after)"
-          },
-          {
-            "fr": "J'ai rencontré une jeune femme française",
-            "en": "Example 2: (I met a young French woman — age before, nationality after)"
-          },
-          {
-            "fr": "C'est un ancien président",
-            "en": "Example 3: (He's a former president — position = meaning!)"
-          },
-          {
-            "fr": "Un grand homme est arrivé",
-            "en": "Example 4: (A great man arrived — \"grand\" before = importance)"
-          }
-        ]
-      },
-      {
-        "index": 5,
-        "total": 5,
-        "focus": "➕ Position Changes Meaning, and Adjectives as Nouns · Overall Mastery",
-        "phrases": [
-          {
-            "fr": "Elle a acheté une robe magnifique",
-            "en": "Example 5: (She bought a magnificent dress)"
-          },
-          {
-            "fr": "C'est un bel homme intéressant",
-            "en": "Example 1: (He's a beautiful interesting man — bel before homme)"
-          },
-          {
-            "fr": "J'ai un nouvel iPad",
-            "en": "Example 2: (I have a new iPad — nouvel before iPad)"
-          },
-          {
-            "fr": "Mon vieil ami habite en France",
-            "en": "Example 3: (My old friend lives in France — vieil before ami)"
-          },
-          {
-            "fr": "un bel oiseau bleu",
-            "en": "Example 4: (a beautiful blue bird — bel before oiseau)"
-          },
-          {
-            "fr": "J'ai vu un beau film hier",
-            "en": "Example 1 (Épithète): (I saw a beautiful film yesterday — adjective directly with noun)"
-          },
-          {
-            "fr": "Le film est beau",
-            "en": "Example 2 (Attribut): (The film is beautiful — adjective after être)"
-          },
-          {
-            "fr": "une femme intelligente et forte",
-            "en": "Example 3 (Épithète): (an intelligent and strong woman — both adjectives with noun)"
+            "en": "She has a beautiful house.",
+            "fr": "Elle a une belle maison."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Adjectives\" without stopping."
+        "challenge": "Ask me in English to describe my room or city in 45 seconds using at least 4 adjectives (2 before the noun like grand/petit/bon/nouveau, and 2 after the noun)."
       }
     ]
   },
@@ -2146,53 +2138,77 @@ window.A2_GEMINI_LIVE = {
       {
         "index": 1,
         "total": 2,
-        "focus": "1️⃣ Y — Replaces À + Place or Thing · 2️⃣ EN — Replaces DE + Thing, or a Quantity",
+        "focus": "Pronom Y (Places + 'à + thing')",
+        "teachingStyle": "TRIGGER-WORD SORTING — Teach Y as the 'there / about it' magnet that grabs any place (à, en, dans, chez) or 'à + thing' (penser à, participer à).",
+        "teachSteps": [
+          "Explain in plain English: 'Y' replaces TWO things: (1) any PLACE (à Montréal, au bureau, dans le parc -> 'there') and (2) 'à + a THING' (penser à l'examen -> j'y pense). Put 'y' right BEFORE the verb!",
+          "Model 2 sentences slowly and have me repeat: 'Vous allez à Montréal ? Oui, j'y vais.' and 'Je pense à mon projet -> J'y pense.'"
+        ],
+        "trapAlert": "Warn me in English: Never use 'y' for a person! For 'I think of him', use tonic 'Je pense à lui', NOT 'J'y pense'.",
         "phrases": [
           {
-            "fr": "penser à, aller à, réfléchir à, s'intéresser à",
-            "en": "Fixed À-verbs"
+            "en": "Yes, I am going there tomorrow.",
+            "fr": "Oui, j'y vais demain."
           },
           {
-            "fr": "parler de, se souvenir de, avoir besoin de, revenir de",
-            "en": "Fixed DE-verbs"
+            "en": "We live there since last year.",
+            "fr": "Nous y habitons depuis l'année dernière."
           },
           {
-            "fr": "des enveloppes, un café",
-            "en": "Quantity word (du/de la/des/un/une)"
+            "en": "I think about it often.",
+            "fr": "J'y pense souvent."
           },
           {
-            "fr": "à la cafétéria, dans la boîte",
-            "en": "Specific place after à/dans/sur/chez"
+            "en": "You (formal) work there every day.",
+            "fr": "Vous y travaillez tous les jours."
           },
           {
-            "fr": "Je vais y.",
-            "en": "Y/EN go BEFORE the verb, not after — same rule as le/la/les"
+            "en": "No, I am not going there tonight.",
+            "fr": "Non, je n'y vais pas ce soir."
+          },
+          {
+            "en": "We are going to participate in it.",
+            "fr": "Nous allons y participer."
           }
         ]
       },
       {
         "index": 2,
         "total": 2,
-        "focus": "4️⃣ Word Order (Including the Negative) · 5️⃣ Y/EN With a Second Verb, Questions, and the Negative Again",
+        "focus": "Pronom EN (Quantities + 'de + thing') + Y vs EN",
+        "teachingStyle": "QUANTITY & 'DE' MAGNET — Teach EN for 'du/de la/des + noun', numbers/quantities (j'en ai deux), and 'de + thing' (parler de, avoir besoin de), then contrast Y vs EN.",
+        "teachSteps": [
+          "Explain in plain English: 'EN' replaces 'de + thing' OR quantities (du café, des amis, beaucoup de travail). Bonus rule: if there is a number (deux, trois, beaucoup), KEEP the number at the end! Example: 'J'ai deux frères -> J'en ai deux.'",
+          "Model 2 sentences slowly and have me repeat: 'Vous voulez du café ? Oui, j'en veux.' and 'J'ai besoin de ce livre -> J'en ai besoin.'"
+        ],
+        "trapAlert": "Warn me in English: With numbers, don't forget 'en'! In English we say 'I have two', but in French you MUST say 'J'en ai deux' (never just 'J'ai deux').",
         "phrases": [
           {
-            "fr": "Je ne vais pas y.",
-            "en": "\"Ne...pas\" wraps around the pronoun+verb group, not just the verb"
+            "en": "Yes, I want some (coffee).",
+            "fr": "Oui, j'en veux."
           },
           {
-            "fr": "As-tu pris un café ? — Oui, j'en ai pris.",
-            "en": "When counting exactly ONE item, \"un\"/\"une\" stays at the end of the sentence"
+            "en": "I have two of them.",
+            "fr": "J'en ai deux."
           },
           {
-            "fr": "Avez-vous besoin de lait ? — Non, nous n'y avons pas besoin.",
-            "en": "\"Avoir besoin DE\" is a DE-verb, so it takes EN, not Y"
+            "en": "We need it (avoir besoin de).",
+            "fr": "Nous en avons besoin."
           },
           {
-            "fr": "ne...pas",
-            "en": "Both Y and EN go directly before the conjugated verb in simple tenses, and directly before the auxiliary in passé com..."
+            "en": "We talk about it often (parler de).",
+            "fr": "Nous en parlons souvent."
+          },
+          {
+            "en": "I do not have any.",
+            "fr": "Je n'en ai pas."
+          },
+          {
+            "en": "I am coming back from there (venir de).",
+            "fr": "J'en viens."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Pronoms Y et EN\" without stopping."
+        "challenge": "Give me 4 rapid-fire questions mixing places (answer with Y) and food/quantities (answer with EN) so I have to pick Y or EN on the spot!"
       }
     ]
   },
@@ -3393,100 +3409,111 @@ window.A2_GEMINI_LIVE = {
       {
         "index": 1,
         "total": 3,
-        "focus": "1️⃣ What Is the Conditionnel? · 2️⃣ Formation: Future Stem + Imparfait Endings",
+        "focus": "Polite Requests & Wishes (je voudrais, pourriez-vous, j'aimerais)",
+        "teachingStyle": "POLITE CANADIAN CONVERSATION — Teach Conditionnel as the magic politeness upgrade (future stem + imparfait ending: -ais, -ais, -ait, -ions, -iez, -aient) for real service & TEF phone calls.",
+        "teachSteps": [
+          "Explain in plain English: Conditionnel means 'would / could / should'. Easy recipe: take the EXACT same stem as Futur Simple (voudr-, pourr-, aimer-) and add Imparfait endings (-ais, -ais, -ait, -ions, -iez, -aient).",
+          "In Canada and on TEF/TCF, saying 'Je voudrais' (I would like) and 'Pourriez-vous...' (Could you...) scores way higher than blunt present tense.",
+          "Model 2 sentences slowly and have me repeat: 'Bonjour, je voudrais des renseignements, s'il vous plaît.' and 'Pourriez-vous répéter la question ?'"
+        ],
+        "trapAlert": "Warn me in English: Watch the ending sound! je voudrais ends in an open 'eh' sound (like 'ay' in play), NOT 'ai'.",
         "phrases": [
           {
-            "fr": "je",
-            "en": "prendrais"
+            "en": "Hello, I would like some information, please.",
+            "fr": "Bonjour, je voudrais des renseignements, s'il vous plaît."
           },
           {
-            "fr": "tu",
-            "en": "prendrais"
+            "en": "Could you (formal) repeat the question?",
+            "fr": "Pourriez-vous répéter la question ?"
           },
           {
-            "fr": "il / elle",
-            "en": "prendrait"
+            "en": "I would like to book a table for two.",
+            "fr": "J'aimerais réserver une table pour deux."
           },
           {
-            "fr": "nous",
-            "en": "prendrions"
+            "en": "Could we meet tomorrow afternoon?",
+            "fr": "Pourrions-nous nous rencontrer demain après-midi ?"
           },
           {
-            "fr": "vous",
-            "en": "prendriez"
+            "en": "Would you (formal) have a brochure?",
+            "fr": "Auriez-vous une brochure ?"
           },
           {
-            "fr": "ils / elles",
-            "en": "prendraient"
-          },
-          {
-            "fr": "Si j'aurais le temps…",
-            "en": "Never put the conditional right after \"si\" — use the imparfait"
+            "en": "It would be very kind of you.",
+            "fr": "Ce serait très gentil de votre part."
           }
         ]
       },
       {
         "index": 2,
         "total": 3,
-        "focus": "5️⃣ Use C: Advice · 6️⃣ Use D: Hypothesis — Si + Imparfait → Conditionnel",
+        "focus": "Giving Advice with Devoir & Pouvoir (vous devriez, tu pourrais)",
+        "teachingStyle": "FRIENDLY ADVISOR — Practice giving warm, natural advice using devr- (should) and pourr- (could), essential for TEF Section B.",
+        "teachSteps": [
+          "Explain in plain English: To say 'should', use devoir -> stem devr- + conditional ending (je devrais, tu devrais, vous devriez). To say 'could', use pourr- (vous pourriez).",
+          "Model 2 sentences slowly and have me repeat: 'Vous devriez essayer ce cours.' (You should try this class.) and 'À votre place, je prendrais le train.' (In your place, I would take the train.)"
+        ],
+        "trapAlert": "Warn me in English: 'À votre place' (In your place) + Conditionnel is a golden TEF/TCF phrase — always follow it with a -rais verb!",
         "phrases": [
           {
-            "fr": "Je voudrai un café.",
-            "en": "-ai is the future ending; the conditional ends in -ais"
+            "en": "You (formal) should try this course.",
+            "fr": "Vous devriez essayer ce cours."
           },
           {
-            "fr": "Si j'avais le temps, je t'aiderai.",
-            "en": "An imparfait if-clause needs a conditional result, not a future"
+            "en": "In your place, I would take the train.",
+            "fr": "À votre place, je prendrais le train."
           },
           {
-            "fr": "Je voudrais… / Pourriez-vous… ? / Serait-il possible de… ?",
-            "en": "Polite request"
+            "en": "We should practice French every day.",
+            "fr": "Nous devrions pratiquer le français tous les jours."
           },
           {
-            "fr": "Je vous serais reconnaissant de…",
-            "en": "Very formal thanks"
+            "en": "You (formal) could call the office tomorrow.",
+            "fr": "Vous pourriez appeler le bureau demain."
           },
           {
-            "fr": "Tu devrais… / À ta place, je… / Il vaudrait mieux…",
-            "en": "Advice"
+            "en": "I would not buy that car.",
+            "fr": "Je n'achèterais pas cette voiture."
           },
           {
-            "fr": "J'aurais dû…",
-            "en": "Regret"
-          },
-          {
-            "fr": "Je pourrais vous donner… / On pourrait se retrouver…",
-            "en": "Offer / suggestion"
+            "en": "That would be a better idea.",
+            "fr": "Ce serait une meilleure idée."
           }
         ]
       },
       {
         "index": 3,
         "total": 3,
-        "focus": "9️⃣ Conditionnel or Futur Simple? · \udd1f Useful Expressions for TCF / TEF",
+        "focus": "Hypothetical 'Si + Imparfait -> Conditionnel'",
+        "teachingStyle": "DREAM & IMAGINE CONTRAST — Build 'If I had..., I would...' sentences step-by-step so the tense pair becomes automatic.",
+        "teachSteps": [
+          "Explain in plain English: For imaginary 'if' situations, ALWAYS pair: Si + Imparfait (the 'if' half) -> Conditionnel (the 'would' half). Example: If I had money, I would travel.",
+          "Model 2 sentences slowly and have me repeat: 'Si j'avais plus de temps, je voyagerais.' and 'Si nous habitions près du travail, nous irions à pied.'"
+        ],
+        "trapAlert": "Warn me in English: NEVER put Conditionnel right after 'si'! Say 'Si j'avais' (Imparfait), NEVER 'Si j'aurais'.",
         "phrases": [
           {
-            "fr": "Si j'avais de l'argent, j'achèterais une voiture.",
-            "en": "If I had money, I would buy a car."
+            "en": "If I had more time, I would travel.",
+            "fr": "Si j'avais plus de temps, je voyagerais."
           },
           {
-            "fr": "Tu devrais dormir plus tôt.",
-            "en": "You should go to bed earlier."
+            "en": "If I were rich, I would buy a house.",
+            "fr": "Si j'étais riche, j'achèterais une maison."
           },
           {
-            "fr": "Si j'avais le temps, je t'aiderais.",
-            "en": "If I had time, I would help you."
+            "en": "If we lived near work, we would walk.",
+            "fr": "Si nous habitions près du travail, nous irions à pied."
           },
           {
-            "fr": "Le train aurait du retard.",
-            "en": "The train is said to be late."
+            "en": "If you (formal) came with us, it would be fun.",
+            "fr": "Si vous veniez avec nous, ce serait amusant."
           },
           {
-            "fr": "Si j'avais étudié, j'aurais réussi.",
-            "en": "If I had studied, I would have passed."
+            "en": "If I could, I would learn three languages.",
+            "fr": "Si je pouvais, j'apprendrais trois langues."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Le Conditionnel\" without stopping."
+        "challenge": "Ask me in English: 'Imagine you won a free week off work. Tell me in 45 seconds what you would do, starting with Si j'avais une semaine libre...'"
       }
     ]
   },
@@ -3585,164 +3612,111 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 5,
-        "focus": "1️⃣ The Pronoun Map",
+        "total": 3,
+        "focus": "Direct Objects (le, la, les) — Stop Repeating Nouns!",
+        "teachingStyle": "SWAP-THE-NOUN GAME — Say a full sentence with a noun, then coach me to replace the noun with le / la / les BEFORE the verb.",
+        "teachSteps": [
+          "Explain in plain English: Direct object pronouns (le = him/it masc, la = her/it fem, l' before vowel, les = them) replace a noun with NO preposition (no à/de). In French, they jump BEFORE the verb!",
+          "Model 2 swaps slowly and have me repeat: 'Je vois le film -> Je le vois.' and 'Nous regardons la télé -> Nous la regardons.'"
+        ],
+        "trapAlert": "Warn me in English: Don't put le/la/les after the verb like English! Say 'Je le connais' (I him know), NEVER 'Je connais le'.",
         "phrases": [
           {
-            "fr": "Qui… ? / Qui est-ce qui…",
-            "en": "who (subject)"
+            "en": "I see him every day.",
+            "fr": "Je le vois tous les jours."
           },
           {
-            "fr": "Qui est-ce que… ?",
-            "en": "whom (object)"
+            "en": "I know her well.",
+            "fr": "Je la connais bien."
           },
           {
-            "fr": "Qu'est-ce qui… ?",
-            "en": "what (subject)"
+            "en": "We love them.",
+            "fr": "Nous les aimons."
           },
           {
-            "fr": "Qu'est-ce que… ?",
-            "en": "what (object)"
+            "en": "I understand it (the lesson — feminine).",
+            "fr": "Je la comprends."
           },
           {
-            "fr": "Lequel… ?",
-            "en": "which one"
+            "en": "You (formal) do not buy it (the book — masculine).",
+            "fr": "Vous ne l'achetez pas."
           },
           {
-            "fr": "c'est"
-          },
-          {
-            "fr": "que"
-          },
-          {
-            "fr": "avec je"
+            "en": "I am going to read them tonight.",
+            "fr": "Je vais les lire ce soir."
           }
         ]
       },
       {
         "index": 2,
-        "total": 5,
-        "focus": "2️⃣ Tonic (Stressed) Pronouns · 3️⃣ Possessive Pronouns",
+        "total": 3,
+        "focus": "Indirect Objects (lui, leur) — Talking TO People",
+        "teachingStyle": "THE 'À + PERSON' DETECTOR — Train my ear to spot verbs that take 'à + person' (parler à, téléphoner à, donner à) and swap them with lui (to him/her) or leur (to them).",
+        "teachSteps": [
+          "Explain in plain English: When a verb uses 'à + a PERSON' (talk to, call to, write to, give to), use 'lui' for ONE person (both him AND her!) and 'leur' for plural (to them). Again, put it BEFORE the verb.",
+          "Model 2 sentences slowly and have me repeat: 'Je parle à Marie -> Je lui parle.' and 'Nous écrivons à nos parents -> Nous leur écrivons.'"
+        ],
+        "trapAlert": "Warn me in English: 'lui' means BOTH 'to him' AND 'to her'! Never say 'Je la parle' — always 'Je lui parle'.",
         "phrases": [
           {
-            "fr": "pour il"
+            "en": "I speak to her every week.",
+            "fr": "Je lui parle chaque semaine."
           },
           {
-            "fr": "Elle vient avec moi."
+            "en": "We call him tonight.",
+            "fr": "Nous lui téléphonons ce soir."
           },
           {
-            "fr": "Moi, je préfère le thé."
+            "en": "I write to them often.",
+            "fr": "Je leur écris souvent."
           },
           {
-            "fr": "le mien, la tienne, les leurs…"
+            "en": "You (formal) give him the document.",
+            "fr": "Vous lui donnez le document."
           },
           {
-            "fr": "de"
+            "en": "She answers them politely.",
+            "fr": "Elle leur répond poliment."
           },
           {
-            "fr": "qui/que"
-          },
-          {
-            "fr": "ceci, cela, ça"
-          },
-          {
-            "fr": "ça"
+            "en": "I do not tell him everything.",
+            "fr": "Je ne lui dis pas tout."
           }
         ]
       },
       {
         "index": 3,
-        "total": 5,
-        "focus": "4️⃣ Demonstrative Pronouns · 5️⃣ Lequel + Ce qui / Ce que / Ce dont",
+        "total": 3,
+        "focus": "Tonic Pronouns (moi, toi, lui, elle, eux) + Mixed Choice",
+        "teachingStyle": "QUICK-DECISION COACH — Teach tonic pronouns after prepositions (avec moi, chez lui, pour eux) and mix le/la/lui/leur so I choose fast in real speech.",
+        "teachSteps": [
+          "Explain in plain English: After prepositions like avec, pour, chez, sans, use Tonic Pronouns: moi, toi, lui, elle, nous, vous, eux (masc plural), elles (fem plural).",
+          "Model 2 sentences slowly and have me repeat: 'Venez avec moi.' and 'Nous allons chez eux ce soir.'"
+        ],
+        "trapAlert": "Warn me in English: For 'with them' (masculine/mixed), say 'avec eux', NOT 'avec ils' or 'avec leur'.",
         "phrases": [
           {
-            "fr": "cela"
+            "en": "Come (formal) with me.",
+            "fr": "Venez avec moi."
           },
           {
-            "fr": "Je préfère celui-ci."
+            "en": "We are going to their place tonight.",
+            "fr": "Nous allons chez eux ce soir."
           },
           {
-            "fr": "Ceux qui travaillent réussiront."
+            "en": "This gift is for her.",
+            "fr": "Ce cadeau est pour elle."
           },
           {
-            "fr": "sur laquelle, avec lequel"
+            "en": "I see him and I speak to him.",
+            "fr": "Je le vois et je lui parle."
           },
           {
-            "fr": "ce qui"
-          },
-          {
-            "fr": "ce que"
-          },
-          {
-            "fr": "ce dont"
-          },
-          {
-            "fr": "La chaise sur laquelle je suis assis…"
-          }
-        ]
-      },
-      {
-        "index": 4,
-        "total": 5,
-        "focus": "6️⃣ Indefinite Pronouns · 7️⃣ Interrogative Pronouns",
-        "phrases": [
-          {
-            "fr": "Je comprends ce que tu dis."
-          },
-          {
-            "fr": "quelqu'un"
-          },
-          {
-            "fr": "quelque chose"
-          },
-          {
-            "fr": "personne"
-          },
-          {
-            "fr": "rien"
-          },
-          {
-            "fr": "chacun(e)"
-          },
-          {
-            "fr": "plusieurs"
-          },
-          {
-            "fr": "certains"
-          }
-        ]
-      },
-      {
-        "index": 5,
-        "total": 5,
-        "focus": "8️⃣ Order of Two Pronouns · Overall Mastery",
-        "phrases": [
-          {
-            "fr": "tout/tous"
-          },
-          {
-            "fr": "Quelqu'un frappe à la porte."
-          },
-          {
-            "fr": "Chacun doit faire son travail."
-          },
-          {
-            "fr": "Tous sont prêts."
-          },
-          {
-            "fr": "Qu'est-ce qui se passe ?"
-          },
-          {
-            "fr": "Lequel préfères-tu ?"
-          },
-          {
-            "fr": "le / la / les"
-          },
-          {
-            "fr": "moi / lui…"
+            "en": "I know them and I write to them.",
+            "fr": "Je les connais et je leur écris."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Les Pronoms — Vue d'Ensemble\" without stopping."
+        "challenge": "Ask me 4 quick English questions in a row where I must answer with a pronoun (le, la, lui, leur, or eux) without repeating the noun!"
       }
     ]
   },

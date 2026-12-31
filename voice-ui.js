@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v12';
+  const APP_VERSION = 'v13';
   const XP_KEY = 'fn_voice_xp_v1';
   const PARTS_KEY = 'fn_gem_parts_v1';
   const THEME_KEY = 'fn_voice_theme_v1';
@@ -194,6 +194,9 @@
           index: p.index || (i + 1),
           total: p.total || numParts,
           focus: p.focus || chap.title,
+          teachingStyle: p.teachingStyle || '',
+          teachSteps: Array.isArray(p.teachSteps) ? p.teachSteps : [],
+          trapAlert: p.trapAlert || '',
           phrases: p.phrases || [],
           challenge: p.challenge || ''
         };
