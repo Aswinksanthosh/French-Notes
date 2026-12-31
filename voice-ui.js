@@ -7,6 +7,7 @@
 (function () {
   'use strict';
 
+  const APP_VERSION = 'v12';
   const XP_KEY = 'fn_voice_xp_v1';
   const PARTS_KEY = 'fn_gem_parts_v1';
   const THEME_KEY = 'fn_voice_theme_v1';
@@ -521,8 +522,13 @@
     hamBtn.type = 'button';
     hamBtn.setAttribute('aria-label', 'Open menu');
     const brand = el('div', 'v-brand');
-    brand.append(
+    const brandRow = el('div', 'v-brand-row');
+    brandRow.append(
       el('span', 'v-brand-title', 'French Voice'),
+      el('span', 'v-ver-pill', APP_VERSION)
+    );
+    brand.append(
+      brandRow,
       el('span', 'v-brand-sub', 'Gemini Live · 5-Min Sprints')
     );
     left.append(hamBtn, brand);
