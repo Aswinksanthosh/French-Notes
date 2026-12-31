@@ -170,11 +170,49 @@
     return { items: items.slice(0, 48), headings, sections };
   }
 
-  // Split a chapter into focused 5-minute Gemini Live sessions (1 to 5 parts)
+  // Split a chapter into focused 5-minute Gemini Live sessions (uses pre-authored A2 data when available,
+  // and always builds prompts via the single shared gemini-rules.js file!)
   function splitInto5MinParts(chap, data) {
+    const sections = data.sections || [];
+    const buildPrompt = (partObj) => {
+      if (typeof window.buildGeminiLivePrompt === 'function') {
+        return window.buildGeminiLivePrompt(chap, partObj);
+      }
+      return 'Practice ' + chap.title + ' (Part ' + partObj.index + ' of ' + partObj.total + ')';
+    };
+
+    // 1. Use pre-authored 5-minute A2 sessions from a2-gemini-data.js when available
+    const pre = window.A2_GEMINI_LIVE && window.A2_GEMINI_LIVE[chap.num];
+    if (pre && Array.isArray(pre.parts) && pre.parts.length) {
+      const numParts = pre.parts.length;
+      return pre.parts.map((p, i) => {
+        const secStart = Math.floor((i * sections.length) / numParts);
+        const secEnd = Math.floor(((i + 1) * sections.length) / numParts);
+        const partSections = sections.slice(secStart, secEnd);
+        const partObj = {
+          index: p.index || (i + 1),
+          total: p.total || numParts,
+          focus: p.focus || chap.title,
+          phrases: p.phrases || [],
+          challenge: p.challenge || ''
+        };
+        return {
+          index: partObj.index,
+          total: partObj.total,
+          key: 'c' + chap.num + '_p' + partObj.index,
+          title: 'Part ' + partObj.index + ' of ' + partObj.total,
+          subtitle: partObj.focus,
+          phraseCount: partObj.phrases.length,
+          items: partObj.phrases,
+          sections: partSections,
+          prompt: buildPrompt(partObj)
+        };
+      });
+    }
+
+    // 2. Dynamic 5-min split for A1 / B1 / Reference chapters (also uses gemini-rules.js!)
     const items = data.items;
     const headings = data.headings;
-    const sections = data.sections || [];
 
     let numParts = Math.ceil(items.length / ITEMS_PER_5MIN);
     if (numParts < 1) numParts = 1;
@@ -201,38 +239,24 @@
         ? chosenTopics.join(' · ')
         : (slice.length ? slice.slice(0, 2).map(x => x.fr).join(' · ') : 'Spoken practice & review');
 
-      const phraseLines = slice.length
-        ? slice.map(it => '- ' + it.fr + (it.en ? ' (' + it.en + ')' : '')).join('\n')
-        : '- Cover core spoken examples for ' + chap.title;
-
-      const isLast = i === numParts - 1;
-      const prompt = [
-        'Act as my friendly TEF/TCF Canada French Voice Tutor (Gemini Live — STRICT 5-MINUTE SESSION).',
-        'Chapter: ' + chap.level + ' — ' + chap.title + ' (Part ' + (i + 1) + ' of ' + numParts + ')',
-        chosenTopics.length ? 'Focus: ' + chosenTopics.join(', ') : '',
-        '',
-        '5-Minute Voice Rules:',
-        '1. Keep this entire sprint strictly around 5 minutes (fast, fun, zero long lectures).',
-        '2. Teach each point in 1 short sentence, then make me say it out loud in French — wait for my voice after every single item.',
-        '3. Correct pronunciation/grammar gently in 1 line and have me repeat the fixed version once.',
-        isLast
-          ? '4. Finish the final 60 seconds with a mini speed-round mixing everything from this chapter!'
-          : '4. Finish with 2 rapid-fire recall questions, then tell me I am ready for Part ' + (i + 2) + '!',
-        '',
-        'Items to drill in this 5-min part:',
-        phraseLines
-      ].filter(Boolean).join('\n');
-
-      parts.push({
+      const partObj = {
         index: i + 1,
         total: numParts,
-        key: 'c' + chap.num + '_p' + (i + 1),
-        title: 'Part ' + (i + 1) + ' of ' + numParts,
+        focus: subtitle,
+        phrases: slice,
+        challenge: i === numParts - 1 ? ('Have me speak for 45–60 seconds in French using patterns from "' + chap.title + '".') : ''
+      };
+
+      parts.push({
+        index: partObj.index,
+        total: partObj.total,
+        key: 'c' + chap.num + '_p' + partObj.index,
+        title: 'Part ' + partObj.index + ' of ' + partObj.total,
         subtitle,
         phraseCount: slice.length,
         items: slice,
         sections: partSections,
-        prompt
+        prompt: buildPrompt(partObj)
       });
     }
     return parts;
