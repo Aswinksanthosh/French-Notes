@@ -632,6 +632,7 @@
     themeItem.append(el('span', '', '🌗'), el('span', '', 'Appearance'), themeSub);
     themeItem.addEventListener('click', () => {
       const dark = document.body.classList.toggle('v-dark');
+      document.documentElement.classList.toggle('v-dark', dark);
       localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
       themeSub.textContent = dark ? 'Dark' : 'Light';
     });
@@ -781,7 +782,5 @@
     syncChapter(Number.isFinite(initialNum) ? initialNum : 1);
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(buildUI, 0);
-  });
+  window.addEventListener('DOMContentLoaded', buildUI);
 })();

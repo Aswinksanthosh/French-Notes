@@ -26,6 +26,7 @@
   --v-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
 }
 
+html.v-dark,
 body.v-dark {
   --v-bg: #131f24;
   --v-surface: #1b2a31;
@@ -40,9 +41,13 @@ body.v-dark {
   --v-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
-body.v-ready {
+html,
+body {
   background: var(--v-bg) !important;
   color: var(--v-ink) !important;
+}
+
+body {
   font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
   max-width: 780px !important;
   margin: 0 auto !important;
@@ -50,12 +55,13 @@ body.v-ready {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Hide old cluttered header/intro/side-panel chrome; keep DOM nodes alive for cloud-sync & search */
-body.v-ready #panelToggle,
-body.v-ready #sidePanel,
-body.v-ready > .intro,
-body.v-ready > #globalProgress,
-body.v-ready > .chap-bar {
+/* Hide old UI chrome IMMEDIATELY on first paint (zero flash on refresh!) */
+#panelToggle,
+#sidePanel,
+body > .intro,
+body > #globalProgress,
+body > .chap-bar,
+body:not(.v-notes-open) .lesson-card {
   display: none !important;
 }
 

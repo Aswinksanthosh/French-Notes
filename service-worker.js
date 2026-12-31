@@ -15,7 +15,7 @@
 // Add a page to PRECACHE only if it must work offline straight after the very first visit; every page that was
 // opened once while online is saved anyway.
 
-const VERSION = 'v7';
+const VERSION = 'v8';
 const PREFIX = 'french-notes-';
 const CACHE = PREFIX + VERSION;
 const NETWORK_WAIT_MS = 4000; // a slow network gives up after this long when a saved copy exists
