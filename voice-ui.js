@@ -1,16 +1,17 @@
 /* ==========================================================================
-   French-Notes · Voice-First Gamified UI Controller
-   Default screen = Voice Studio (Audio Player, Audio Flashcards, Gemini Live).
-   Full chapter notes live inside a collapsible dropdown right below.
-   Search, Google Sign-In/Sync, Cheat Sheets & extra pages live in ☰ Drawer.
+   French-Notes · Gemini Live 5-Min Voice-First UI Controller
+   Default screen = Gemini Live ONLY, auto-split into 5-minute parts per chapter.
+   Full Notes stay closed behind a drag-handle dropdown button underneath.
+   Search, Google Sign-In/Sync, Cheat Sheets & extra pages live in ☰ Menu.
    ========================================================================== */
 (function () {
   'use strict';
 
   const XP_KEY = 'fn_voice_xp_v1';
+  const PARTS_KEY = 'fn_gem_parts_v1';
   const THEME_KEY = 'fn_voice_theme_v1';
   const DAILY_GOAL = 50;
-  const SPEEDS = [0.75, 0.9, 1.0, 1.15];
+  const ITEMS_PER_5MIN = 8;
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -44,23 +45,26 @@
     try { localStorage.setItem(XP_KEY, JSON.stringify(s)); } catch (e) {}
   }
 
+  function loadDoneParts() {
+    try { return JSON.parse(localStorage.getItem(PARTS_KEY) || '{}'); } catch (e) { return {}; }
+  }
+
+  function saveDoneParts(map) {
+    try { localStorage.setItem(PARTS_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
   let stats = loadStats();
-  let speedIdx = 1; // 0.9x default
-  let repeatPauseOn = true;
-  let activeMode = 'listen'; // listen | cards | gemini
+  let doneParts = loadDoneParts();
   let currentClassNum = null;
-  let chapterItems = []; // [{ fr, en, type }]
-  let playerIdx = 0;
-  let isPlaying = false;
-  let repeatTimer = null;
-  let fcDeck = [];
-  let fcIdx = 0;
-  let fcDone = 0;
-  let fcFlipped = false;
   let toastTimer = null;
   let sheetFilter = 'all';
 
-  // Build chapter catalog from existing #toc links (preserves exact order)
+  const ui = {};
+
+  function cleanText(s) {
+    return (s || '').replace(/\s+/g, ' ').replace(/[🔊🎧📋]/g, '').trim();
+  }
+
   function collectChapters() {
     const list = [];
     const groups = [
@@ -75,48 +79,54 @@
         const m = (a.getAttribute('onclick') || '').match(/goToClass\((\d+)\)/);
         if (!m) return;
         const num = parseInt(m[1], 10);
+        const timeEl = a.querySelector('.study-time');
+        const minsMatch = timeEl ? (timeEl.textContent || '').match(/(\d+)\s*min/i) : null;
+        const estMinutes = minsMatch ? parseInt(minsMatch[1], 10) : 15;
         const clone = a.cloneNode(true);
         clone.querySelectorAll('.study-time').forEach(s => s.remove());
         const title = clone.textContent.replace(/^📌\s*|^📘\s*/, '').trim();
-        list.push({ num, title, level: g.level, cls: g.cls });
+        list.push({ num, title, level: g.level, cls: g.cls, estMinutes });
       });
     });
     return list;
   }
 
-  function cleanText(s) {
-    return (s || '').replace(/\s+/g, ' ').replace(/[🔊🎧📋]/g, '').trim();
-  }
-
-  function extractChapterItems(classNum) {
+  function extractChapterData(classNum) {
     const items = [];
+    const headings = [];
     const seen = new Set();
-    const pushItem = (fr, en, type) => {
+
+    const pushItem = (fr, en) => {
       const f = cleanText(fr);
       const e = cleanText(en);
       if (!f || f.length < 2) return;
       const key = f.toLowerCase();
       if (seen.has(key)) return;
       seen.add(key);
-      items.push({ fr: f, en: e, type: type || 'phrase' });
+      items.push({ fr: f, en: e });
     };
 
-    // 1. Pull scripted speaking chapter drills if speaking-data.js has a match
+    // 1. Pull scripted speaking drills if speaking-data.js covers this chapter
     if (Array.isArray(window.SPEAKING_CHAPTERS)) {
       const sp = window.SPEAKING_CHAPTERS.find(c => c.ready && Array.isArray(c.covers) && c.covers.includes(classNum));
       if (sp && Array.isArray(sp.drills)) {
         sp.drills.forEach(d => {
+          if (d.title) headings.push(cleanText(d.title));
           (d.items || []).forEach(it => {
-            if (it.fr) pushItem(it.fr, it.en || it.cue || '', 'drill');
+            if (it.fr) pushItem(it.fr, it.en || it.cue || '');
           });
         });
       }
     }
 
-    // 2. Extract directly from the active chapter's DOM card
+    // 2. Pull subheadings & French/English phrases from the chapter DOM
     const card = document.getElementById('class' + classNum);
     if (card) {
-      // Table rows with French in a cell and English/meaning in the next cell
+      card.querySelectorAll('h3').forEach(h => {
+        const t = cleanText(h.textContent);
+        if (t && !headings.includes(t)) headings.push(t);
+      });
+
       card.querySelectorAll('tr').forEach(tr => {
         const cells = tr.querySelectorAll('td');
         if (cells.length < 2) return;
@@ -126,11 +136,10 @@
         const frText = hasFr ? frEl.textContent : cells[1].querySelector('.fr').textContent;
         const enText = hasFr ? cells[cells.length - 1].textContent : cells[0].textContent;
         if (cleanText(frText) !== cleanText(enText)) {
-          pushItem(frText, enText, 'table');
+          pushItem(frText, enText);
         }
       });
 
-      // Inline .fr spans inside paragraphs / list items
       card.querySelectorAll('li, p').forEach(block => {
         if (block.closest('.checklist') || block.closest('table')) return;
         const frSpans = block.querySelectorAll('.fr');
@@ -138,76 +147,78 @@
           const frTxt = cleanText(frSpans[0].textContent);
           const full = cleanText(block.textContent);
           let enTxt = full.replace(frTxt, '').replace(/^[\s\-–—:→=·]+/, '').trim();
-          if (enTxt.length > 140) enTxt = enTxt.slice(0, 137) + '...';
-          pushItem(frTxt, enTxt, 'inline');
+          if (enTxt.length > 130) enTxt = enTxt.slice(0, 127) + '...';
+          pushItem(frTxt, enTxt);
         }
       });
 
-      // Fallback: if very few items, collect standalone .fr spans
       if (items.length < 4) {
-        card.querySelectorAll('.fr').forEach(sp => {
-          pushItem(sp.textContent, '', 'word');
-        });
+        card.querySelectorAll('.fr').forEach(sp => pushItem(sp.textContent, ''));
       }
     }
 
-    if (!items.length) {
-      items.push({ fr: 'Bonjour ! Prêt à pratiquer ?', en: 'Open the full notes dropdown below for this reference chapter.', type: 'info' });
+    return { items: items.slice(0, 48), headings };
+  }
+
+  // Split a chapter into focused 5-minute Gemini Live sessions (1 to 5 parts)
+  function splitInto5MinParts(chap, data) {
+    const items = data.items;
+    const headings = data.headings;
+
+    let numParts = Math.ceil(items.length / ITEMS_PER_5MIN);
+    if (numParts < 1) numParts = 1;
+    // Also respect chapter length: medium/long chapters get at least 2–3 focused 5-min sprints
+    if (items.length >= 10 && numParts < 2) numParts = 2;
+    if (chap.estMinutes >= 40 && items.length >= 15 && numParts < 3) numParts = 3;
+    if (numParts > 5) numParts = 5;
+
+    const parts = [];
+    const perPart = Math.ceil(items.length / numParts) || 0;
+
+    for (let i = 0; i < numParts; i++) {
+      const slice = items.slice(i * perPart, (i + 1) * perPart);
+      const hStart = Math.floor((i * headings.length) / numParts);
+      const hEnd = Math.max(hStart + 1, Math.floor(((i + 1) * headings.length) / numParts));
+      const subTopics = headings.slice(hStart, hEnd).slice(0, 2);
+
+      const subtitle = subTopics.length
+        ? subTopics.join(' · ')
+        : (slice.length ? slice.slice(0, 2).map(x => x.fr).join(' · ') : 'Spoken practice & review');
+
+      const phraseLines = slice.length
+        ? slice.map(it => '- ' + it.fr + (it.en ? ' (' + it.en + ')' : '')).join('\n')
+        : '- Cover core spoken examples for ' + chap.title;
+
+      const isLast = i === numParts - 1;
+      const prompt = [
+        'Act as my friendly TEF/TCF Canada French Voice Tutor (Gemini Live — STRICT 5-MINUTE SESSION).',
+        'Chapter: ' + chap.level + ' — ' + chap.title + ' (Part ' + (i + 1) + ' of ' + numParts + ')',
+        subTopics.length ? 'Focus: ' + subTopics.join(', ') : '',
+        '',
+        '5-Minute Voice Rules:',
+        '1. Keep this entire sprint strictly around 5 minutes (fast, fun, zero long lectures).',
+        '2. Teach each point in 1 short sentence, then make me say it out loud in French — wait for my voice after every single item.',
+        '3. Correct pronunciation/grammar gently in 1 line and have me repeat the fixed version once.',
+        isLast
+          ? '4. Finish the final 60 seconds with a mini speed-round mixing everything from this chapter!'
+          : '4. Finish with 2 rapid-fire recall questions, then tell me I am ready for Part ' + (i + 2) + '!',
+        '',
+        'Items to drill in this 5-min part:',
+        phraseLines
+      ].filter(Boolean).join('\n');
+
+      parts.push({
+        index: i + 1,
+        total: numParts,
+        key: 'c' + chap.num + '_p' + (i + 1),
+        title: 'Part ' + (i + 1) + ' of ' + numParts,
+        subtitle,
+        phraseCount: slice.length,
+        prompt
+      });
     }
-    return items.slice(0, 45);
+    return parts;
   }
-
-  function buildGeminiPrompt(chap, items) {
-    const sample = items.slice(0, 12).map(it => '- ' + it.fr + (it.en ? ' (' + it.en + ')' : '')).join('\n');
-    return [
-      'Act as my friendly TEF/TCF Canada French voice tutor (A1/A2 spoken focus).',
-      'Chapter: ' + chap.level + ' — ' + chap.title,
-      '',
-      'Rules for our voice session:',
-      '1. Speak clearly in natural Canadian/standard French, then give a quick 1-line English hint if I hesitate.',
-      '2. Drill me one sentence at a time — wait for my spoken answer before moving on.',
-      '3. Correct pronunciation or grammar gently and have me repeat the fixed sentence once.',
-      '4. Finish with a 45-second free-speaking mini-challenge using this chapter.',
-      '',
-      'Key phrases from this chapter to drill:',
-      sample
-    ].join('\n');
-  }
-
-  function stopSpeech() {
-    isPlaying = false;
-    clearTimeout(repeatTimer);
-    repeatTimer = null;
-    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-    updatePlayerUI();
-  }
-
-  function speakText(text, lang, rate, onDone) {
-    if (!window.speechSynthesis) {
-      if (onDone) setTimeout(onDone, 600);
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang || 'fr-FR';
-      u.rate = rate || SPEEDS[speedIdx];
-      let finished = false;
-      const done = () => {
-        if (finished) return;
-        finished = true;
-        if (onDone) onDone();
-      };
-      u.onend = done;
-      u.onerror = done;
-      window.speechSynthesis.speak(u);
-    } catch (e) {
-      if (onDone) onDone();
-    }
-  }
-
-  // UI element references
-  const ui = {};
 
   function showToast(msg) {
     if (!ui.toast) return;
@@ -220,7 +231,6 @@
   function awardXp(amount, label) {
     const today = todayKey();
     if (stats.lastDay !== today) {
-      // Check if yesterday to increment streak, else start at 1
       const y = new Date();
       y.setDate(y.getDate() - 1);
       const yKey = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
@@ -244,107 +254,6 @@
     ui.goalVal.textContent = stats.todayXp + ' / ' + DAILY_GOAL + ' XP';
   }
 
-  function updatePlayerUI() {
-    if (!ui.stage) return;
-    const item = chapterItems[playerIdx] || { fr: '—', en: '' };
-    ui.frLine.textContent = item.fr;
-    ui.enLine.textContent = item.en || 'Tap Play to listen & repeat';
-    ui.playerCount.textContent = (playerIdx + 1) + ' / ' + Math.max(1, chapterItems.length);
-    const pct = chapterItems.length ? Math.round(((playerIdx + 1) / chapterItems.length) * 100) : 0;
-    ui.playerFill.style.width = pct + '%';
-
-    ui.stage.classList.toggle('playing', isPlaying);
-    ui.playBtn.classList.toggle('playing', isPlaying);
-    ui.playBtn.textContent = isPlaying ? '⏸ Pause' : '▶ Play Voice';
-    if (!isPlaying) {
-      ui.stage.classList.remove('repeating');
-      ui.cueBadge.textContent = 'Listen & Repeat';
-    }
-  }
-
-  function playCurrentLine() {
-    if (!isPlaying) return;
-    const item = chapterItems[playerIdx];
-    if (!item) {
-      stopSpeech();
-      return;
-    }
-    ui.stage.classList.remove('repeating');
-    ui.cueBadge.textContent = '🔊 Listening (French)...';
-    updatePlayerUI();
-
-    speakText(item.fr, 'fr-FR', SPEEDS[speedIdx], () => {
-      if (!isPlaying) return;
-      const afterFrench = () => {
-        if (!isPlaying) return;
-        const advance = () => {
-          if (!isPlaying) return;
-          if (playerIdx < chapterItems.length - 1) {
-            playerIdx++;
-            playCurrentLine();
-          } else {
-            stopSpeech();
-            awardXp(15, 'Voice lesson complete!');
-          }
-        };
-
-        if (repeatPauseOn) {
-          ui.stage.classList.add('repeating');
-          ui.cueBadge.textContent = '🎙️ Your turn — say it out loud!';
-          repeatTimer = setTimeout(advance, 2400);
-        } else {
-          repeatTimer = setTimeout(advance, 550);
-        }
-      };
-
-      if (item.en && item.en.length < 110) {
-        ui.cueBadge.textContent = '💬 Meaning (English)...';
-        speakText(item.en, 'en-US', Math.min(1.05, SPEEDS[speedIdx] + 0.05), afterFrench);
-      } else {
-        afterFrench();
-      }
-    });
-  }
-
-  // Flashcards helpers
-  function resetFlashcards() {
-    fcDeck = chapterItems.filter(it => it.fr && it.en).slice(0, 20);
-    if (!fcDeck.length) fcDeck = chapterItems.slice(0, 15);
-    fcIdx = 0;
-    fcDone = 0;
-    fcFlipped = false;
-    renderFlashcard(false);
-  }
-
-  function renderFlashcard(autoSpeak) {
-    if (!ui.fcCard) return;
-    if (!fcDeck.length) {
-      ui.fcSide.textContent = '🎉 Deck Complete!';
-      ui.fcMain.textContent = 'Awesome work! Tap Reset to replay.';
-      ui.fcHint.textContent = 'You earned XP for every card.';
-      ui.fcCard.classList.remove('flipped');
-      ui.fcProgFill.style.width = '100%';
-      ui.fcProgCount.textContent = fcDone + ' mastered';
-      return;
-    }
-    const card = fcDeck[0];
-    ui.fcCard.classList.toggle('flipped', fcFlipped);
-    if (!fcFlipped) {
-      ui.fcSide.textContent = '🔊 French · Tap card to reveal meaning';
-      ui.fcMain.textContent = card.fr;
-      ui.fcHint.textContent = 'Tap to flip';
-      if (autoSpeak) speakText(card.fr, 'fr-FR', SPEEDS[speedIdx]);
-    } else {
-      ui.fcSide.textContent = '💡 Meaning';
-      ui.fcMain.textContent = card.en || card.fr;
-      ui.fcHint.textContent = card.fr;
-      if (autoSpeak && card.en) speakText(card.en, 'en-US', 1.0);
-    }
-    const total = fcDone + fcDeck.length;
-    ui.fcProgFill.style.width = (total ? Math.round((fcDone / total) * 100) : 0) + '%';
-    ui.fcProgCount.textContent = fcDone + ' / ' + total;
-  }
-
   function syncAccountStatus() {
     const realAcct = document.getElementById('acctBtn');
     if (!realAcct || !ui.drawerAcctSub) return;
@@ -356,11 +265,72 @@
     }
   }
 
+  function renderParts(chap, parts) {
+    ui.partsList.textContent = '';
+    let completedCount = 0;
+    parts.forEach(p => { if (doneParts[p.key]) completedCount++; });
+
+    const totalMins = parts.length * 5;
+    ui.studioMeta.textContent = parts.length + (parts.length === 1 ? ' session · 5 min' : ' sessions · ' + totalMins + ' min');
+    ui.partsCount.textContent = completedCount + ' / ' + parts.length + ' done';
+    ui.partsFill.style.width = (parts.length ? Math.round((completedCount / parts.length) * 100) : 0) + '%';
+
+    parts.forEach(part => {
+      const isDone = !!doneParts[part.key];
+      const card = el('div', 'v-part-card' + (isDone ? ' done' : ''));
+
+      const top = el('div', 'v-part-top');
+      const label = el('div', 'v-part-label', (isDone ? '✅ ' : '🎙️ ') + part.title);
+      const badge = el('span', 'v-part-time', isDone ? 'Done' : '5 min');
+      top.append(label, badge);
+
+      const topics = el('p', 'v-part-topics', part.subtitle + (part.phraseCount ? ' (' + part.phraseCount + ' phrases)' : ''));
+
+      const actions = el('div', 'v-part-actions');
+      const copyBtn = el('button', 'v-btn-gem', isDone ? '📋 Copy Part ' + part.index + ' Again' : '🎙️ Copy Part ' + part.index + ' for Gemini Live');
+      copyBtn.type = 'button';
+
+      const peekBtn = el('button', 'v-btn-peek', 'View ▾');
+      peekBtn.type = 'button';
+
+      const preview = el('div', 'v-part-preview', part.prompt);
+
+      copyBtn.addEventListener('click', () => {
+        const markDone = () => {
+          const firstTime = !doneParts[part.key];
+          doneParts[part.key] = true;
+          saveDoneParts(doneParts);
+          if (firstTime) {
+            awardXp(10, 'Part ' + part.index + ' copied! Paste in Gemini Live');
+          } else {
+            showToast('Copied Part ' + part.index + ' — paste in Gemini Live!');
+          }
+          renderParts(chap, parts);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(part.prompt).then(markDone).catch(() => {
+            showToast('Copy failed — tap View to copy manually');
+          });
+        } else {
+          showToast('Tap View to select & copy prompt');
+        }
+      });
+
+      peekBtn.addEventListener('click', () => {
+        const open = card.classList.toggle('peeking');
+        peekBtn.textContent = open ? 'Hide ▴' : 'View ▾';
+      });
+
+      actions.append(copyBtn, peekBtn);
+      card.append(top, topics, actions, preview);
+      ui.partsList.appendChild(card);
+    });
+  }
+
   function syncChapter(classNum) {
-    stopSpeech();
     currentClassNum = classNum;
     const chapters = ui.chapters || [];
-    const chap = chapters.find(c => c.num === classNum) || { num: classNum, title: 'Chapter ' + classNum, level: 'A1', cls: 'a1' };
+    const chap = chapters.find(c => c.num === classNum) || { num: classNum, title: 'Chapter ' + classNum, level: 'A1', cls: 'a1', estMinutes: 15 };
     const idx = chapters.findIndex(c => c.num === classNum);
 
     ui.lvlBadge.textContent = chap.level;
@@ -370,21 +340,16 @@
     ui.prevBtn.disabled = idx <= 0;
     ui.nextBtn.disabled = idx < 0 || idx >= chapters.length - 1;
 
-    // Extract voice items for this chapter
-    chapterItems = extractChapterItems(classNum);
-    playerIdx = 0;
-    updatePlayerUI();
-    resetFlashcards();
+    // Split chapter into 5-minute Gemini Live sessions
+    const data = extractChapterData(classNum);
+    const parts = splitInto5MinParts(chap, data);
+    renderParts(chap, parts);
 
-    // Update Gemini Live prompt
-    ui.geminiPromptText = buildGeminiPrompt(chap, chapterItems);
-    ui.geminiPreview.textContent = ui.geminiPromptText;
-
-    // Collapse notes dropdown by default when changing chapters so Voice stays first
+    // Default: Notes collapsed behind the drag-handle button
     document.body.classList.remove('v-notes-open');
-    ui.notesToggleText.textContent = '📖 Show Full Chapter Notes (' + chap.title + ')';
+    ui.notesTitle.textContent = '📖 Notes · ' + chap.title;
+    ui.notesSub.textContent = 'Tap to expand';
 
-    // Keep chapter picker highlight fresh
     renderChapterSheet();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -423,7 +388,6 @@
   function buildUI() {
     ui.chapters = collectChapters();
 
-    // Apply saved theme
     if (localStorage.getItem(THEME_KEY) === 'dark') {
       document.body.classList.add('v-dark');
     }
@@ -431,7 +395,7 @@
     const shell = el('div', 'v-shell');
     shell.id = 'voiceAppShell';
 
-    // 1. Sticky Top Bar (Hamburger + Brand + Streak + XP)
+    // 1. Sticky Top Bar (☰ Hamburger + Brand + Streak + XP)
     const topbar = el('header', 'v-topbar');
     const left = el('div', 'v-topbar-left');
     const hamBtn = el('button', 'v-hamburger', '☰');
@@ -440,7 +404,7 @@
     const brand = el('div', 'v-brand');
     brand.append(
       el('span', 'v-brand-title', 'French Voice'),
-      el('span', 'v-brand-sub', 'TEF · TCF Canada')
+      el('span', 'v-brand-sub', 'Gemini Live · 5-Min Sprints')
     );
     left.append(hamBtn, brand);
 
@@ -479,130 +443,49 @@
     pickerBtn.append(pickerLeft, ui.chapPos, el('span', '', '▾'));
     chapStrip.append(ui.prevBtn, pickerBtn, ui.nextBtn);
 
-    // 4. Main Voice Studio Card
+    // 4. Gemini Live 5-Minute Sessions Studio (Default Home Screen)
     const studio = el('section', 'v-studio');
-    const tabs = el('div', 'v-mode-tabs');
-    const modeDefs = [
-      { id: 'listen', ico: '🎧', label: 'Listen' },
-      { id: 'cards', ico: '🃏', label: 'Flashcards' },
-      { id: 'gemini', ico: '🎙️', label: 'Gemini Live' }
-    ];
-    const tabBtns = {};
-    modeDefs.forEach(m => {
-      const b = el('button', 'v-mode-tab' + (m.id === 'listen' ? ' active' : ''));
-      b.type = 'button';
-      b.append(el('span', 'v-ico', m.ico), el('span', '', m.label));
-      b.addEventListener('click', () => {
-        stopSpeech();
-        activeMode = m.id;
-        Object.keys(tabBtns).forEach(k => tabBtns[k].classList.toggle('active', k === m.id));
-        Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === m.id));
-        if (m.id === 'cards') renderFlashcard(false);
-      });
-      tabBtns[m.id] = b;
-      tabs.appendChild(b);
-    });
-
-    const panels = {};
-
-    // Panel 1: Hands-free Listen & Repeat
-    const pListen = el('div', 'v-panel active');
-    ui.stage = el('div', 'v-stage');
-    const wave = el('div', 'v-wave');
-    for (let i = 0; i < 5; i++) wave.appendChild(el('span'));
-    ui.cueBadge = el('div', 'v-cue-badge', 'Listen & Repeat');
-    ui.frLine = el('p', 'v-fr-line', '—');
-    ui.enLine = el('p', 'v-en-line', '');
-    ui.stage.append(wave, ui.cueBadge, ui.frLine, ui.enLine);
-
-    const progRow = el('div', 'v-player-prog');
-    const pTrack = el('div', 'v-player-track');
-    ui.playerFill = el('div', 'v-player-fill');
-    pTrack.appendChild(ui.playerFill);
-    ui.playerCount = el('span', 'v-player-count', '1 / 1');
-    progRow.append(pTrack, ui.playerCount);
-
-    const ctrlRow = el('div', 'v-controls');
-    const prevLineBtn = el('button', 'v-btn v-btn-skip', '⏮');
-    prevLineBtn.type = 'button';
-    prevLineBtn.setAttribute('aria-label', 'Previous line');
-    ui.playBtn = el('button', 'v-btn v-btn-play', '▶ Play Voice');
-    ui.playBtn.type = 'button';
-    const nextLineBtn = el('button', 'v-btn v-btn-skip', '⏭');
-    nextLineBtn.type = 'button';
-    nextLineBtn.setAttribute('aria-label', 'Next line');
-    ctrlRow.append(prevLineBtn, ui.playBtn, nextLineBtn);
-
-    const optRow = el('div', 'v-options-row');
-    const speedBtn = el('button', 'v-chip', '⚡ Speed: ' + SPEEDS[speedIdx] + '×');
-    speedBtn.type = 'button';
-    const pauseBtn = el('button', 'v-chip on', '🎙️ Repeat Pause: ON');
-    pauseBtn.type = 'button';
-    optRow.append(speedBtn, pauseBtn);
-    pListen.append(ui.stage, progRow, ctrlRow, optRow);
-    panels.listen = pListen;
-
-    // Panel 2: Audio Flashcards
-    const pCards = el('div', 'v-panel');
-    const fcProgRow = el('div', 'v-player-prog');
-    const fcTrack = el('div', 'v-player-track');
-    ui.fcProgFill = el('div', 'v-player-fill');
-    fcTrack.appendChild(ui.fcProgFill);
-    ui.fcProgCount = el('span', 'v-player-count', '0 / 0');
-    fcProgRow.append(fcTrack, ui.fcProgCount);
-
-    ui.fcCard = el('div', 'v-fc-card');
-    ui.fcSide = el('div', 'v-fc-side', '🔊 French');
-    ui.fcMain = el('p', 'v-fc-main', '—');
-    ui.fcHint = el('div', 'v-fc-hint', 'Tap to flip');
-    ui.fcCard.append(ui.fcSide, ui.fcMain, ui.fcHint);
-
-    const fcAudioRow = el('div', 'v-fc-audio-row');
-    const fcHearBtn = el('button', 'v-chip', '🔊 Hear French');
-    fcHearBtn.type = 'button';
-    const fcSlowBtn = el('button', 'v-chip', '🐢 Slow 0.7×');
-    fcSlowBtn.type = 'button';
-    const fcResetBtn = el('button', 'v-chip', '↺ Reset');
-    fcResetBtn.type = 'button';
-    fcAudioRow.append(fcHearBtn, fcSlowBtn, fcResetBtn);
-
-    const fcActRow = el('div', 'v-fc-actions');
-    const againBtn = el('button', 'v-btn v-btn-again', '🔄 Again');
-    againBtn.type = 'button';
-    const gotItBtn = el('button', 'v-btn v-btn-gotit', '✅ Got It (+5 XP)');
-    gotItBtn.type = 'button';
-    fcActRow.append(againBtn, gotItBtn);
-    pCards.append(fcProgRow, ui.fcCard, fcAudioRow, fcActRow);
-    panels.cards = pCards;
-
-    // Panel 3: Gemini Live Prompt
-    const pGemini = el('div', 'v-panel');
-    const gBox = el('div', 'v-gemini-box');
-    gBox.append(
-      el('h3', '', '🎙️ 1-Tap Gemini Live Voice Tutor'),
-      el('p', '', 'Copy this tailored prompt, paste into Gemini Live, and practice speaking this exact chapter out loud.')
+    const sHead = el('div', 'v-studio-head');
+    sHead.append(
+      el('div', 'v-studio-title', '🎙️ Gemini Live Sessions'),
+      ui.studioMeta = el('span', 'v-studio-meta', '5 min')
     );
-    ui.geminiPreview = el('div', 'v-gemini-preview', '');
-    gBox.appendChild(ui.geminiPreview);
-    const copyGemBtn = el('button', 'v-btn v-btn-purple', '📋 Copy Gemini Live Prompt (+10 XP)');
-    copyGemBtn.type = 'button';
-    pGemini.append(gBox, copyGemBtn);
-    panels.gemini = pGemini;
+    const sSub = el('p', 'v-studio-sub', 'Each chapter is split into focused 5-minute voice sprints. Tap a button, paste into Gemini Live, and speak!');
 
-    studio.append(tabs, pListen, pCards, pGemini);
+    const pProg = el('div', 'v-parts-prog');
+    const pTrack = el('div', 'v-parts-track');
+    ui.partsFill = el('div', 'v-parts-fill');
+    pTrack.appendChild(ui.partsFill);
+    ui.partsCount = el('span', 'v-parts-count', '0 / 1 done');
+    pProg.append(pTrack, ui.partsCount);
 
-    // 5. Collapsible Full Notes Dropdown Button
-    const notesBtn = el('button', 'v-notes-toggle');
-    notesBtn.type = 'button';
-    ui.notesToggleText = el('span', '', '📖 Show Full Chapter Notes');
+    ui.partsList = el('div', 'v-parts-list');
+    studio.append(sHead, sSub, pProg, ui.partsList);
+
+    // 5. Notes Drag-Handle Dropdown Button (Closed by default)
+    const notesHandle = el('button', 'v-notes-handle');
+    notesHandle.type = 'button';
+    notesHandle.setAttribute('aria-expanded', 'false');
+    const dragBar = el('span', 'v-drag-bar');
+    const handleRow = el('div', 'v-notes-handle-row');
+    ui.notesTitle = el('span', '', '📖 Notes');
+    const handleRight = el('span', '', '');
+    handleRight.style.display = 'inline-flex';
+    handleRight.style.alignItems = 'center';
+    handleRight.style.gap = '8px';
+    ui.notesSub = el('span', 'v-notes-handle-sub', 'Tap to expand');
     const notesChev = el('span', 'v-chev', '▼');
-    notesBtn.append(ui.notesToggleText, notesChev);
-    notesBtn.addEventListener('click', () => {
+    handleRight.append(ui.notesSub, notesChev);
+    handleRow.append(ui.notesTitle, handleRight);
+    notesHandle.append(dragBar, handleRow);
+
+    notesHandle.addEventListener('click', () => {
       const open = document.body.classList.toggle('v-notes-open');
-      notesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      notesHandle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ui.notesSub.textContent = open ? 'Tap to hide' : 'Tap to expand';
     });
 
-    shell.append(topbar, goalStrip, chapStrip, studio, notesBtn);
+    shell.append(topbar, goalStrip, chapStrip, studio, notesHandle);
     document.body.insertBefore(shell, document.body.firstChild);
 
     // 6. Backdrop + Hamburger Drawer (Clear labeled Search, Login/Sync, Links, Theme)
@@ -623,7 +506,6 @@
     const searchResults = el('div', 'v-drawer-results');
 
     const menuList = el('div', 'v-menu-list');
-    // Google Sign-In / Cloud Sync
     const acctItem = el('button', 'v-menu-item');
     acctItem.type = 'button';
     ui.drawerAcctSub = el('span', 'v-mi-sub', 'Sign in');
@@ -634,7 +516,6 @@
       if (realAcct) realAcct.click();
     });
 
-    // Dark / Light mode toggle
     const themeItem = el('button', 'v-menu-item');
     themeItem.type = 'button';
     const themeSub = el('span', 'v-mi-sub', document.body.classList.contains('v-dark') ? 'Dark' : 'Light');
@@ -647,21 +528,18 @@
 
     menuList.append(acctItem, themeItem);
 
-    // Quick Study Tools & Pages
     const toolsList = el('div', 'v-menu-list');
-    const pageLinks = [
+    [
       { ico: '🎙️', label: 'Speaking Practice (Full)', href: 'speaking.html' },
       { ico: '🗣️', label: 'Study Session', href: 'session.html' },
       { ico: '📅', label: 'Study Plan', href: 'plan.html' }
-    ];
-    pageLinks.forEach(p => {
+    ].forEach(p => {
       const a = el('a', 'v-menu-item');
       a.href = p.href;
       a.append(el('span', '', p.ico), el('span', '', p.label));
       toolsList.appendChild(a);
     });
 
-    // Cheat Sheets quick jump
     const csList = el('div', 'v-menu-list');
     [
       { ico: '🟣', label: 'A1 Cheat Sheet', num: 64 },
@@ -676,6 +554,7 @@
         if (typeof window.showClass === 'function') {
           window.showClass(cs.num);
           document.body.classList.add('v-notes-open');
+          ui.notesSub.textContent = 'Tap to hide';
         }
       });
       csList.appendChild(b);
@@ -696,11 +575,11 @@
 
     // 7. Chapter Picker Bottom Sheet
     ui.sheet = el('div', 'v-sheet');
-    const sHead = el('div', 'v-drawer-head');
-    sHead.append(el('span', 'v-drawer-title', '📚 Choose Chapter'));
-    const sClose = el('button', 'v-close-btn', '✕');
-    sClose.type = 'button';
-    sHead.appendChild(sClose);
+    const shHead = el('div', 'v-drawer-head');
+    shHead.append(el('span', 'v-drawer-title', '📚 Choose Chapter'));
+    const shClose = el('button', 'v-close-btn', '✕');
+    shClose.type = 'button';
+    shHead.appendChild(shClose);
 
     const sTabs = el('div', 'v-sheet-tabs');
     [
@@ -721,11 +600,10 @@
       sTabs.appendChild(tb);
     });
     ui.sheetList = el('div', 'v-sheet-list');
-    ui.sheet.append(sHead, sTabs, ui.sheetList);
+    ui.sheet.append(shHead, sTabs, ui.sheetList);
 
     // 8. Toast
     ui.toast = el('div', 'v-toast');
-
     document.body.append(ui.backdrop, ui.drawer, ui.sheet, ui.toast);
 
     // Event bindings
@@ -741,7 +619,7 @@
     });
     ui.backdrop.addEventListener('click', closeOverlays);
     dClose.addEventListener('click', closeOverlays);
-    sClose.addEventListener('click', closeOverlays);
+    shClose.addEventListener('click', closeOverlays);
 
     ui.prevBtn.addEventListener('click', () => {
       if (typeof window.previousChapter === 'function') window.previousChapter();
@@ -750,7 +628,6 @@
       if (typeof window.nextChapter === 'function') window.nextChapter();
     });
 
-    // Drawer live search
     searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
       searchResults.textContent = '';
@@ -778,82 +655,6 @@
       }
     });
 
-    // Audio player controls
-    ui.playBtn.addEventListener('click', () => {
-      if (isPlaying) {
-        stopSpeech();
-      } else {
-        isPlaying = true;
-        playCurrentLine();
-      }
-    });
-    prevLineBtn.addEventListener('click', () => {
-      const wasPlaying = isPlaying;
-      stopSpeech();
-      playerIdx = Math.max(0, playerIdx - 1);
-      updatePlayerUI();
-      if (wasPlaying) { isPlaying = true; playCurrentLine(); }
-    });
-    nextLineBtn.addEventListener('click', () => {
-      const wasPlaying = isPlaying;
-      stopSpeech();
-      playerIdx = Math.min(chapterItems.length - 1, playerIdx + 1);
-      updatePlayerUI();
-      if (wasPlaying) { isPlaying = true; playCurrentLine(); }
-    });
-    speedBtn.addEventListener('click', () => {
-      speedIdx = (speedIdx + 1) % SPEEDS.length;
-      speedBtn.textContent = '⚡ Speed: ' + SPEEDS[speedIdx] + '×';
-    });
-    pauseBtn.addEventListener('click', () => {
-      repeatPauseOn = !repeatPauseOn;
-      pauseBtn.classList.toggle('on', repeatPauseOn);
-      pauseBtn.textContent = '🎙️ Repeat Pause: ' + (repeatPauseOn ? 'ON' : 'OFF');
-    });
-
-    // Flashcard controls
-    ui.fcCard.addEventListener('click', () => {
-      if (!fcDeck.length) return;
-      fcFlipped = !fcFlipped;
-      renderFlashcard(true);
-    });
-    fcHearBtn.addEventListener('click', () => {
-      if (fcDeck.length) speakText(fcDeck[0].fr, 'fr-FR', SPEEDS[speedIdx]);
-    });
-    fcSlowBtn.addEventListener('click', () => {
-      if (fcDeck.length) speakText(fcDeck[0].fr, 'fr-FR', 0.7);
-    });
-    fcResetBtn.addEventListener('click', resetFlashcards);
-    againBtn.addEventListener('click', () => {
-      if (!fcDeck.length) return;
-      const card = fcDeck.shift();
-      fcDeck.push(card);
-      fcFlipped = false;
-      renderFlashcard(true);
-    });
-    gotItBtn.addEventListener('click', () => {
-      if (!fcDeck.length) return;
-      fcDeck.shift();
-      fcDone++;
-      fcFlipped = false;
-      awardXp(5, 'Card mastered');
-      renderFlashcard(fcDeck.length > 0);
-    });
-
-    // Gemini Live Copy button
-    copyGemBtn.addEventListener('click', () => {
-      const txt = ui.geminiPromptText || '';
-      if (!txt) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => {
-          awardXp(10, 'Prompt copied! Paste in Gemini Live');
-        }).catch(() => showToast('Copy failed — select text above'));
-      } else {
-        showToast('Copy not supported in this browser');
-      }
-    });
-
-    // Wrap global showClass so every navigation (Prev/Next/Search/Swipe/Link) updates Voice Studio
     if (typeof window.showClass === 'function') {
       const origShowClass = window.showClass;
       window.showClass = function (classNum, direction) {
@@ -865,14 +666,12 @@
     renderStats();
     document.body.classList.add('v-ready');
 
-    // Sync with whichever chapter restoreLastViewedChapter() activated
     const activeCard = document.querySelector('.lesson-card.active');
     const initialNum = activeCard ? parseInt((activeCard.id || '').replace('class', ''), 10) : 1;
     syncChapter(Number.isFinite(initialNum) ? initialNum : 1);
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    // Run right after index.html's own DOMContentLoaded restoreLastViewedChapter()
     setTimeout(buildUI, 0);
   });
 })();
