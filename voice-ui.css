@@ -562,6 +562,140 @@ body.v-dark .v-studio-meta {
   display: block;
 }
 
+/* Per-part Notes drag-handle dropdown inside each 5-min part card */
+.v-part-notes-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 7px 12px 9px;
+  border-radius: 13px;
+  border: 2px solid var(--v-border);
+  border-bottom: 3px solid var(--v-border);
+  background: var(--v-surface);
+  color: var(--v-ink);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.2s ease, transform 0.08s ease;
+}
+
+.v-part-notes-btn:active {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+.v-part-notes-btn .v-drag-bar {
+  width: 34px;
+  height: 4px;
+}
+
+.v-part-notes-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.v-part-notes-row .v-chev {
+  font-size: 12px;
+  color: var(--v-muted);
+  transition: transform 0.2s ease;
+}
+
+.v-part-card.notes-open .v-part-notes-btn {
+  border-color: var(--v-blue);
+  border-bottom-color: var(--v-blue-dark);
+}
+
+.v-part-card.notes-open .v-part-notes-btn .v-drag-bar {
+  background: var(--v-blue);
+}
+
+.v-part-card.notes-open .v-part-notes-row .v-chev {
+  transform: rotate(180deg);
+}
+
+.v-part-notes-body {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--v-surface);
+  border: 1px solid var(--v-border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v-ink);
+  overflow-x: auto;
+}
+
+.v-part-card.notes-open .v-part-notes-body {
+  display: block;
+}
+
+.v-part-notes-body h3 {
+  margin: 10px 0 6px !important;
+  font-size: 15px !important;
+  color: var(--v-blue-dark) !important;
+}
+
+body.v-dark .v-part-notes-body h3 {
+  color: #7dd3fc !important;
+}
+
+.v-part-notes-body h3:first-child {
+  margin-top: 0 !important;
+}
+
+.v-part-notes-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13.5px;
+}
+
+.v-part-notes-body th,
+.v-part-notes-body td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--v-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.v-part-notes-body th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--v-muted);
+}
+
+.v-part-notes-body .fr {
+  color: var(--v-blue-dark);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.v-dark .v-part-notes-body .fr {
+  color: #7dd3fc;
+}
+
+.v-full-notes-link {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--v-border);
+  background: transparent;
+  color: var(--v-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
 /* ==========================================================================
    Notes Drag-Handle Dropdown Button (Closed by default)
    ========================================================================== */

@@ -119,13 +119,23 @@
       }
     }
 
-    // 2. Pull subheadings & French/English phrases from the chapter DOM
+    // 2. Pull subheadings, note sections, & French/English phrases from the chapter DOM
     const card = document.getElementById('class' + classNum);
+    const sections = []; // [{ heading, nodes }]
     if (card) {
-      card.querySelectorAll('h3').forEach(h => {
-        const t = cleanText(h.textContent);
-        if (t && !headings.includes(t)) headings.push(t);
+      let currentSec = { heading: '', nodes: [] };
+      Array.from(card.children).forEach(child => {
+        if (child.matches('h2, .copy-btn, .copy-hint, .progress-label, .progress-bar-wrap, .checklist, .section-summary-btn')) return;
+        if (child.tagName === 'H3') {
+          if (currentSec.heading || currentSec.nodes.length) sections.push(currentSec);
+          const t = cleanText(child.textContent);
+          if (t && !headings.includes(t)) headings.push(t);
+          currentSec = { heading: t, nodes: [child] };
+        } else {
+          currentSec.nodes.push(child);
+        }
       });
+      if (currentSec.heading || currentSec.nodes.length) sections.push(currentSec);
 
       card.querySelectorAll('tr').forEach(tr => {
         const cells = tr.querySelectorAll('td');
@@ -157,17 +167,17 @@
       }
     }
 
-    return { items: items.slice(0, 48), headings };
+    return { items: items.slice(0, 48), headings, sections };
   }
 
   // Split a chapter into focused 5-minute Gemini Live sessions (1 to 5 parts)
   function splitInto5MinParts(chap, data) {
     const items = data.items;
     const headings = data.headings;
+    const sections = data.sections || [];
 
     let numParts = Math.ceil(items.length / ITEMS_PER_5MIN);
     if (numParts < 1) numParts = 1;
-    // Also respect chapter length: medium/long chapters get at least 2–3 focused 5-min sprints
     if (items.length >= 10 && numParts < 2) numParts = 2;
     if (chap.estMinutes >= 40 && items.length >= 15 && numParts < 3) numParts = 3;
     if (numParts > 5) numParts = 5;
@@ -177,12 +187,18 @@
 
     for (let i = 0; i < numParts; i++) {
       const slice = items.slice(i * perPart, (i + 1) * perPart);
+      const secStart = Math.floor((i * sections.length) / numParts);
+      const secEnd = Math.floor(((i + 1) * sections.length) / numParts);
+      const partSections = sections.slice(secStart, secEnd);
+
       const hStart = Math.floor((i * headings.length) / numParts);
       const hEnd = Math.max(hStart + 1, Math.floor(((i + 1) * headings.length) / numParts));
-      const subTopics = headings.slice(hStart, hEnd).slice(0, 2);
+      const subTopics = partSections.map(s => s.heading).filter(Boolean).slice(0, 2);
+      const fallbackTopics = headings.slice(hStart, hEnd).slice(0, 2);
+      const chosenTopics = subTopics.length ? subTopics : fallbackTopics;
 
-      const subtitle = subTopics.length
-        ? subTopics.join(' · ')
+      const subtitle = chosenTopics.length
+        ? chosenTopics.join(' · ')
         : (slice.length ? slice.slice(0, 2).map(x => x.fr).join(' · ') : 'Spoken practice & review');
 
       const phraseLines = slice.length
@@ -193,7 +209,7 @@
       const prompt = [
         'Act as my friendly TEF/TCF Canada French Voice Tutor (Gemini Live — STRICT 5-MINUTE SESSION).',
         'Chapter: ' + chap.level + ' — ' + chap.title + ' (Part ' + (i + 1) + ' of ' + numParts + ')',
-        subTopics.length ? 'Focus: ' + subTopics.join(', ') : '',
+        chosenTopics.length ? 'Focus: ' + chosenTopics.join(', ') : '',
         '',
         '5-Minute Voice Rules:',
         '1. Keep this entire sprint strictly around 5 minutes (fast, fun, zero long lectures).',
@@ -214,10 +230,66 @@
         title: 'Part ' + (i + 1) + ' of ' + numParts,
         subtitle,
         phraseCount: slice.length,
+        items: slice,
+        sections: partSections,
         prompt
       });
     }
     return parts;
+  }
+
+  function buildPartNotesContent(part) {
+    const frag = document.createDocumentFragment();
+
+    // Show this part's real note sections from the chapter if available
+    if (part.sections && part.sections.length) {
+      part.sections.forEach(sec => {
+        sec.nodes.forEach(node => {
+          const clone = node.cloneNode(true);
+          // Remove duplicate IDs so page IDs stay unique
+          clone.removeAttribute('id');
+          clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+          // Wire blue .fr spans to speakFrench if available
+          clone.querySelectorAll('.fr').forEach(sp => {
+            sp.addEventListener('click', () => {
+              if (typeof window.speakFrench === 'function') {
+                window.speakFrench(sp.textContent.trim(), sp);
+              }
+            });
+          });
+          frag.appendChild(clone);
+        });
+      });
+      return frag;
+    }
+
+    // Fallback: crisp French ↔ English table for this part's phrases
+    if (part.items && part.items.length) {
+      const tbl = el('table');
+      const thead = el('thead');
+      const htr = el('tr');
+      htr.append(el('th', '', 'French (tap to hear)'), el('th', '', 'Meaning'));
+      thead.appendChild(htr);
+      tbl.appendChild(thead);
+      const tbody = el('tbody');
+      part.items.forEach(it => {
+        const tr = el('tr');
+        const tdFr = el('td');
+        const sp = el('span', 'fr', it.fr);
+        sp.addEventListener('click', () => {
+          if (typeof window.speakFrench === 'function') window.speakFrench(it.fr, sp);
+        });
+        tdFr.appendChild(sp);
+        tr.append(tdFr, el('td', '', it.en || '—'));
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      frag.appendChild(tbl);
+      return frag;
+    }
+
+    frag.appendChild(el('p', '', 'No extra notes for this part.'));
+    return frag;
   }
 
   function showToast(msg) {
@@ -290,10 +362,33 @@
       const copyBtn = el('button', 'v-btn-gem', isDone ? '📋 Copy Part ' + part.index + ' Again' : '🎙️ Copy Part ' + part.index + ' for Gemini Live');
       copyBtn.type = 'button';
 
-      const peekBtn = el('button', 'v-btn-peek', 'View ▾');
+      const peekBtn = el('button', 'v-btn-peek', 'Prompt ▾');
       peekBtn.type = 'button';
 
       const preview = el('div', 'v-part-preview', part.prompt);
+
+      // Per-part Notes drag-handle dropdown button (hidden by default!)
+      const notesBtn = el('button', 'v-part-notes-btn');
+      notesBtn.type = 'button';
+      notesBtn.setAttribute('aria-expanded', 'false');
+      const dragBar = el('span', 'v-drag-bar');
+      const nRow = el('div', 'v-part-notes-row');
+      const nLabel = el('span', '', '📖 Notes · Part ' + part.index);
+      const nChev = el('span', 'v-chev', '▼');
+      nRow.append(nLabel, nChev);
+      notesBtn.append(dragBar, nRow);
+
+      const notesBody = el('div', 'v-part-notes-body');
+      let notesBuilt = false;
+
+      notesBtn.addEventListener('click', () => {
+        if (!notesBuilt) {
+          notesBody.appendChild(buildPartNotesContent(part));
+          notesBuilt = true;
+        }
+        const open = card.classList.toggle('notes-open');
+        notesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
 
       copyBtn.addEventListener('click', () => {
         const markDone = () => {
@@ -309,20 +404,20 @@
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(part.prompt).then(markDone).catch(() => {
-            showToast('Copy failed — tap View to copy manually');
+            showToast('Copy failed — tap Prompt to copy manually');
           });
         } else {
-          showToast('Tap View to select & copy prompt');
+          showToast('Tap Prompt to select & copy');
         }
       });
 
       peekBtn.addEventListener('click', () => {
         const open = card.classList.toggle('peeking');
-        peekBtn.textContent = open ? 'Hide ▴' : 'View ▾';
+        peekBtn.textContent = open ? 'Hide ▴' : 'Prompt ▾';
       });
 
       actions.append(copyBtn, peekBtn);
-      card.append(top, topics, actions, preview);
+      card.append(top, topics, actions, preview, notesBtn, notesBody);
       ui.partsList.appendChild(card);
     });
   }
@@ -345,10 +440,10 @@
     const parts = splitInto5MinParts(chap, data);
     renderParts(chap, parts);
 
-    // Default: Notes collapsed behind the drag-handle button
+    // Default: full raw chapter collapsed (each Part card has its own Notes dropdown)
     document.body.classList.remove('v-notes-open');
-    ui.notesTitle.textContent = '📖 Notes · ' + chap.title;
-    ui.notesSub.textContent = 'Tap to expand';
+    ui.notesTitle.textContent = 'Full chapter checklist & raw notes (' + chap.title + ')';
+    ui.notesSub.textContent = ' ▾';
 
     renderChapterSheet();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -462,30 +557,21 @@
     ui.partsList = el('div', 'v-parts-list');
     studio.append(sHead, sSub, pProg, ui.partsList);
 
-    // 5. Notes Drag-Handle Dropdown Button (Closed by default)
-    const notesHandle = el('button', 'v-notes-handle');
-    notesHandle.type = 'button';
-    notesHandle.setAttribute('aria-expanded', 'false');
-    const dragBar = el('span', 'v-drag-bar');
-    const handleRow = el('div', 'v-notes-handle-row');
-    ui.notesTitle = el('span', '', '📖 Notes');
-    const handleRight = el('span', '', '');
-    handleRight.style.display = 'inline-flex';
-    handleRight.style.alignItems = 'center';
-    handleRight.style.gap = '8px';
-    ui.notesSub = el('span', 'v-notes-handle-sub', 'Tap to expand');
-    const notesChev = el('span', 'v-chev', '▼');
-    handleRight.append(ui.notesSub, notesChev);
-    handleRow.append(ui.notesTitle, handleRight);
-    notesHandle.append(dragBar, handleRow);
+    // 5. Optional subtle toggle for the raw full chapter & original checklist
+    const fullLink = el('button', 'v-full-notes-link');
+    fullLink.type = 'button';
+    fullLink.setAttribute('aria-expanded', 'false');
+    ui.notesTitle = el('span', '', 'Full chapter checklist & raw notes');
+    ui.notesSub = el('span', '', ' ▾');
+    fullLink.append(ui.notesTitle, ui.notesSub);
 
-    notesHandle.addEventListener('click', () => {
+    fullLink.addEventListener('click', () => {
       const open = document.body.classList.toggle('v-notes-open');
-      notesHandle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      ui.notesSub.textContent = open ? 'Tap to hide' : 'Tap to expand';
+      fullLink.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ui.notesSub.textContent = open ? ' ▴' : ' ▾';
     });
 
-    shell.append(topbar, goalStrip, chapStrip, studio, notesHandle);
+    shell.append(topbar, goalStrip, chapStrip, studio, fullLink);
     document.body.insertBefore(shell, document.body.firstChild);
 
     // 6. Backdrop + Hamburger Drawer (Clear labeled Search, Login/Sync, Links, Theme)
