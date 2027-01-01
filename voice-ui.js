@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v14';
+  const APP_VERSION = 'v15';
   const XP_KEY = 'fn_voice_xp_v1';
   const PARTS_KEY = 'fn_gem_parts_v1';
   const THEME_KEY = 'fn_voice_theme_v1';
@@ -200,12 +200,14 @@
           phrases: p.phrases || [],
           challenge: p.challenge || ''
         };
+        const styleTag = partObj.teachingStyle ? partObj.teachingStyle.split('—')[0].trim() : '';
         return {
           index: partObj.index,
           total: partObj.total,
           key: 'c' + chap.num + '_p' + partObj.index,
           title: 'Part ' + partObj.index + ' of ' + partObj.total,
           subtitle: partObj.focus,
+          styleTag,
           phraseCount: partObj.phrases.length,
           items: partObj.phrases,
           sections: partSections,
@@ -384,10 +386,11 @@
       const badge = el('span', 'v-part-time', isDone ? 'Done' : '5 min');
       top.append(label, badge);
 
-      const topics = el('p', 'v-part-topics', part.subtitle + (part.phraseCount ? ' (' + part.phraseCount + ' phrases)' : ''));
+      const styleEl = part.styleTag ? el('div', 'v-style-tag', '✨ ' + part.styleTag) : null;
+      const topics = el('p', 'v-part-topics', part.subtitle + (part.phraseCount ? ' (' + part.phraseCount + ' drills)' : ''));
 
       const actions = el('div', 'v-part-actions');
-      const copyBtn = el('button', 'v-btn-gem', isDone ? '📋 Copy Part ' + part.index + ' Again' : '🎙️ Copy Part ' + part.index + ' for Gemini Live');
+      const copyBtn = el('button', 'v-btn-gem', isDone ? '📋 Replay Part ' + part.index : '🎙️ Start Part ' + part.index + ' · Gemini Live');
       copyBtn.type = 'button';
 
       const peekBtn = el('button', 'v-btn-peek', 'Prompt ▾');
@@ -445,7 +448,9 @@
       });
 
       actions.append(copyBtn, peekBtn);
-      card.append(top, topics, actions, preview, notesBtn, notesBody);
+      card.append(top);
+      if (styleEl) card.append(styleEl);
+      card.append(topics, actions, preview, notesBtn, notesBody);
       ui.partsList.appendChild(card);
     });
   }
@@ -551,21 +556,21 @@
     const shell = el('div', 'v-shell');
     shell.id = 'voiceAppShell';
 
-    // 1. Sticky Top Bar (☰ Hamburger + Brand + Streak + XP)
+    // 1. Sticky Top Bar (☰ Hamburger + Brand/v15 + Resume + Streak + XP)
     const topbar = el('header', 'v-topbar');
     const left = el('div', 'v-topbar-left');
     const hamBtn = el('button', 'v-hamburger', '☰');
     hamBtn.type = 'button';
     hamBtn.setAttribute('aria-label', 'Open menu');
     const brand = el('div', 'v-brand');
-    const brandRow = el('div', 'v-brand-row');
-    brandRow.append(
-      el('span', 'v-brand-title', 'French Voice'),
-      el('span', 'v-ver-pill', APP_VERSION)
+    const subRow = el('div', 'v-brand-sub-row');
+    subRow.append(
+      el('span', 'v-ver-pill', APP_VERSION),
+      el('span', 'v-brand-sub', '5-Min Voice')
     );
     brand.append(
-      brandRow,
-      el('span', 'v-brand-sub', 'Gemini Live · 5-Min Sprints')
+      el('span', 'v-brand-title', 'French Voice'),
+      subRow
     );
     left.append(hamBtn, brand);
 

@@ -45,6 +45,7 @@ html,
 body {
   background: var(--v-bg) !important;
   color: var(--v-ink) !important;
+  overflow-x: clip;
 }
 
 body {
@@ -73,31 +74,33 @@ body:not(.v-notes-open) .lesson-card {
   top: 0;
   z-index: 60;
   margin: 0 -14px 14px;
-  padding: 10px 14px;
+  padding: 9px 12px;
   background: var(--v-surface);
   border-bottom: 2px solid var(--v-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .v-topbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 .v-hamburger {
-  width: 50px;
-  height: 50px;
-  border-radius: 15px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
   border: 2px solid var(--v-blue);
   border-bottom: 4px solid var(--v-blue-dark);
   background: var(--v-blue);
   color: #ffffff;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 900;
   line-height: 1;
   display: inline-flex;
@@ -116,61 +119,71 @@ body:not(.v-notes-open) .lesson-card {
 .v-brand {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  gap: 2px;
+  line-height: 1.1;
   min-width: 0;
-}
-
-.v-brand-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  overflow: hidden;
 }
 
 .v-brand-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--v-ink);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v-brand-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
 }
 
 .v-ver-pill {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 900;
-  padding: 2px 6px;
+  padding: 1px 6px;
   border-radius: 999px;
-  background: var(--v-surface-2);
-  border: 1px solid var(--v-border);
-  color: var(--v-muted);
+  background: var(--v-purple-soft);
+  color: var(--v-purple-dark);
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+body.v-dark .v-ver-pill {
+  color: #d8b4fe;
 }
 
 .v-brand-sub {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--v-purple);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--v-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .v-stats {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .v-resume-btn {
-  height: 40px;
-  padding: 0 13px;
-  border-radius: 13px;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 12px;
   border: 2px solid var(--v-green);
   border-bottom: 4px solid var(--v-green-dark);
   background: var(--v-green);
   color: #ffffff;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -187,13 +200,23 @@ body:not(.v-notes-open) .lesson-card {
 .v-stat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 10px;
+  gap: 4px;
+  padding: 5px 8px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .v-topbar { padding: 8px 10px; gap: 6px; }
+  .v-hamburger { width: 42px; height: 42px; font-size: 22px; }
+  .v-brand-title { font-size: 14px; }
+  .v-brand-sub { display: none; }
+  .v-resume-btn { height: 36px; padding: 0 9px; font-size: 12px; }
+  .v-stat-pill { padding: 4px 7px; font-size: 11.5px; }
 }
 
 .v-stat-pill.streak {
@@ -346,7 +369,9 @@ body.v-dark .v-goal-val {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 .v-lvl-badge {
@@ -726,7 +751,67 @@ body.v-dark .v-part-notes-body h3 {
   cursor: pointer;
 }
 
-body.v-dark .v-part-notes-body .fr {
+body.v-dark .v-part-notes-body .fr,
+body.v-dark .lesson-card.active .fr {
+  color: #7dd3fc !important;
+}
+
+body.v-dark .v-part-notes-body .example,
+body.v-dark .v-part-notes-body .tip,
+body.v-dark .v-part-notes-body .note,
+body.v-dark .v-part-notes-body .warning,
+body.v-dark .v-part-notes-body .grammar-box,
+body.v-dark .v-part-notes-body .expandable-content,
+body.v-dark .v-part-notes-body .table-wrap,
+body.v-dark .lesson-card.active .example,
+body.v-dark .lesson-card.active .tip,
+body.v-dark .lesson-card.active .note,
+body.v-dark .lesson-card.active .warning,
+body.v-dark .lesson-card.active .grammar-box,
+body.v-dark .lesson-card.active .expandable-content,
+body.v-dark .lesson-card.active .table-wrap {
+  background: var(--v-surface-2) !important;
+  color: var(--v-ink) !important;
+  border-color: var(--v-border) !important;
+}
+
+body.v-dark .v-part-notes-body table,
+body.v-dark .v-part-notes-body tr,
+body.v-dark .v-part-notes-body th,
+body.v-dark .v-part-notes-body td,
+body.v-dark .lesson-card.active table,
+body.v-dark .lesson-card.active tr,
+body.v-dark .lesson-card.active th,
+body.v-dark .lesson-card.active td {
+  background: transparent !important;
+  color: var(--v-ink) !important;
+  border-color: var(--v-border) !important;
+}
+
+body.v-dark .v-part-notes-body th,
+body.v-dark .lesson-card.active th {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #cbd5e1 !important;
+}
+
+body.v-dark .lesson-card.active .checklist li {
+  background: var(--v-surface-2) !important;
+  color: var(--v-ink) !important;
+  border-color: var(--v-border) !important;
+}
+
+.v-style-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--v-blue-dark);
+  background: var(--v-blue-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+body.v-dark .v-style-tag {
   color: #7dd3fc;
 }
 

@@ -1,9 +1,9 @@
 /* ==========================================================================
    a2-gemini-data.js — Pre-authored 5-minute Gemini Live sessions for ALL 40 A2 chapters.
    Common tutor rules live ONLY in gemini-rules.js (edit that one file to update all prompts!).
-   Hand-crafted structured teaching chapters: 20 (Futur Simple), 60 (Conditionnel),
-   62 (Pronoms Vue d'Ensemble), 44 (Y et EN), 22 (Adjectives).
-   Total 5-minute sessions: 119 across 40 A2 chapters.
+   Personalized structured chapters (14): ALL first 10 A2 chapters (22, 23, 25, 26, 27, 28, 29, 30, 31, 32)
+   + Dec 31 – Jan 3 sprint chapters (20, 60, 62, 44).
+   Total 5-minute sessions: 112 across 40 A2 chapters.
    ========================================================================== */
 window.A2_GEMINI_LIVE = {
   "20": {
@@ -135,27 +135,27 @@ window.A2_GEMINI_LIVE = {
         "focus": "Masculine -> Feminine Sound Shifts (-e, -eux/-euse, -if/-ive, -er/-ère)",
         "teachingStyle": "EAR-FIRST SOUND CONTRAST — Train me to HEAR the final consonant wake up in the feminine form (petit -> petite, sérieux -> sérieuse, actif -> active).",
         "teachSteps": [
-          "Explain in plain English: In French, adjectives match the gender of the noun. The coolest trick is SOUND: in masculine, the last consonant is often silent (grand, petit); adding -e in feminine WAKES UP that consonant (grande, petite).",
+          "Explain in plain English: French adjectives match the gender of the noun. The magic sound trick: in masculine, the last consonant is often silent (grand, petit); adding -e in feminine WAKES UP that consonant (grande, petite).",
           "Three super-common swaps: -eux -> -euse (sérieux/sérieuse), -if -> -ive (actif/active), -er -> -ère (cher/chère).",
-          "Model 2 pairs slowly and have me repeat: 'Un homme sérieux / Une femme sérieuse' and 'Un billet cher / Une voiture chère.'"
+          "Model 2 pairs slowly in French and have me repeat: \"Un étudiant sérieux / Une étudiante sérieuse\" and \"Un billet cher / Une voiture chère.\""
         ],
-        "trapAlert": "Warn me in English: Make sure I actually PRONOUNCE the final T/D/S/Z sound in the feminine form (petite, grande, sérieuse)!",
+        "trapAlert": "Warn me in English: Make sure I actually PRONOUNCE the final T/D/Z/V sound in the feminine form (petite, grande, sérieuse, active)!",
         "phrases": [
           {
-            "en": "A small apartment / A small house.",
-            "fr": "Un petit appartement / Une petite maison."
+            "en": "A small apartment and a small house.",
+            "fr": "Un petit appartement et une petite maison."
           },
           {
-            "en": "A serious student (m) / A serious student (f).",
-            "fr": "Un étudiant sérieux / Une étudiante sérieuse."
+            "en": "A serious student (m) and a serious student (f).",
+            "fr": "Un étudiant sérieux et une étudiante sérieuse."
           },
           {
-            "en": "An active boy / An active woman.",
-            "fr": "Un garçon actif / Une femme active."
+            "en": "An active boy and an active woman.",
+            "fr": "Un garçon actif et une femme active."
           },
           {
-            "en": "An expensive phone / An expensive car.",
-            "fr": "Un téléphone cher / Une voiture chère."
+            "en": "An expensive phone and an expensive car.",
+            "fr": "Un téléphone cher et une voiture chère."
           },
           {
             "en": "She is very happy today.",
@@ -171,12 +171,12 @@ window.A2_GEMINI_LIVE = {
         "index": 2,
         "total": 3,
         "focus": "BAGS Placement (Before vs After the Noun)",
-        "teachingStyle": "POSITION RULE DRILL — Teach that 90% of adjectives go AFTER the noun, EXCEPT short BAGS adjectives (Beauty, Age, Goodness, Size) which go BEFORE.",
+        "teachingStyle": "BAGS POSITION DRILL — Teach that 90% of adjectives go AFTER the noun, EXCEPT short BAGS adjectives (Beauty, Age, Goodness, Size) which go BEFORE.",
         "teachSteps": [
           "Explain in plain English: Default rule = adjective goes AFTER the noun (un film intéressant, une voiture rouge). Only short BAGS adjectives go BEFORE: Beauty (beau/joli), Age (jeune/vieux/nouveau), Goodness (bon/mauvais), Size (grand/petit).",
-          "Model 2 sentences slowly and have me repeat: 'C'est un bon restaurant italien.' and 'Nous habitons dans un grand appartement moderne.'"
+          "Model 2 sentences slowly and have me repeat: \"C'est un bon restaurant italien.\" and \"Nous habitons dans un grand appartement moderne.\""
         ],
-        "trapAlert": "Warn me in English: Colors and nationalities ALWAYS go AFTER the noun! Say 'une voiture bleue', NEVER 'une bleue voiture'.",
+        "trapAlert": "Warn me in English: Colors and nationalities ALWAYS go AFTER the noun! Say \"une voiture bleue\", NEVER \"une bleue voiture\".",
         "phrases": [
           {
             "en": "It is a good Italian restaurant.",
@@ -207,13 +207,14 @@ window.A2_GEMINI_LIVE = {
       {
         "index": 3,
         "total": 3,
-        "focus": "The 3 Special Vowel Forms (beau/bel, nouveau/nouvel, vieux/vieil)",
-        "teachingStyle": "SMOOTH-SOUND CONNECTOR — Teach why French swaps beau->bel, nouveau->nouvel, vieux->vieil before a masculine vowel (for smooth sound!), then test in real descriptions.",
+        "focus": "Special Vowel Forms (bel, nouvel, vieil) + Position Changes Meaning",
+        "teachingStyle": "SMOOTH-SOUND & NUANCE COACH — Teach why French swaps beau->bel, nouveau->nouvel, vieux->vieil before a masculine vowel, plus grand homme vs homme grand.",
         "teachSteps": [
-          "Explain in plain English: Before a masculine noun starting with a vowel or silent H, French avoids two vowels clashing: beau -> bel (un bel appartement), nouveau -> nouvel (un nouvel ami), vieux -> vieil (un vieil homme). Feminine forms are belle, nouvelle, vieille.",
-          "Model 2 sentences slowly and have me repeat: 'C'est un bel appartement.' and 'J'ai un nouvel ordinateur.'"
+          "Explain in plain English: Before a masculine noun starting with a vowel or silent H, French avoids clashing vowels: beau -> bel (un bel appartement), nouveau -> nouvel (un nouvel ordinateur), vieux -> vieil (un vieil ami). Feminine: belle, nouvelle, vieille.",
+          "Quick nuance: un grand homme = a great man; un homme grand = a tall man.",
+          "Model 2 sentences slowly and have me repeat: \"C'est un bel appartement.\" and \"J'ai un nouvel ordinateur.\""
         ],
-        "trapAlert": "Warn me in English: Never say 'un beau appartement' or 'un nouveau ordinateur' — always use bel / nouvel before a vowel!",
+        "trapAlert": "Warn me in English: Never say \"un beau appartement\" or \"un nouveau ordinateur\" — always use bel / nouvel before a vowel!",
         "phrases": [
           {
             "en": "It is a beautiful apartment.",
@@ -232,11 +233,11 @@ window.A2_GEMINI_LIVE = {
             "fr": "C'est une nouvelle ville pour moi."
           },
           {
-            "en": "She has a beautiful house.",
-            "fr": "Elle a une belle maison."
+            "en": "She is a great teacher (before noun).",
+            "fr": "C'est une grande professeure."
           }
         ],
-        "challenge": "Ask me in English to describe my room or city in 45 seconds using at least 4 adjectives (2 before the noun like grand/petit/bon/nouveau, and 2 after the noun)."
+        "challenge": "Ask me in English to describe my room or city in 45 seconds using at least 4 adjectives (2 BAGS before the noun and 2 after the noun)."
       }
     ]
   },
@@ -248,199 +249,114 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 5,
-        "focus": "\udcda Learning Objectives · Grammar: What is an Adverb? (Complete Definition)",
+        "total": 3,
+        "focus": "Adjective -> Adverb Factory (Feminine + -ment, -amment, -emment)",
+        "teachingStyle": "WORD TRANSFORMER — Start from an adjective I already know, flip it to feminine, and snap on -ment (like English -ly) inside real spoken sentences.",
+        "teachSteps": [
+          "Explain in plain English: Adverbs describe HOW you do an action (slowly, easily, really) and they NEVER change for gender or plural!",
+          "Simple recipe: take the feminine adjective + add -ment (lent -> lente -> lentement; doux -> douce -> doucement). If masculine ends in a vowel, just add -ment (vrai -> vraiment, facile -> facilement). Bonus: -ant -> -amment (couramment), -ent -> -emment (récemment).",
+          "Model 2 sentences slowly and have me repeat: \"Je parle français lentement.\" and \"Il parle anglais couramment.\""
+        ],
+        "trapAlert": "Warn me in English: Both -amment and -emment are pronounced \"-ah-mahn\" (like a-ment), NOT \"eh-ment\"!",
         "phrases": [
           {
-            "fr": "une femme rapide",
-            "en": "Use adjectives for nouns, adverbs for verbs/adjectives"
+            "en": "Please speak slowly (formal).",
+            "fr": "Parlez lentement, s'il vous plaît."
           },
           {
-            "fr": "un home lentement",
-            "en": "Adverbs don't modify nouns; they modify verbs, adjectives, or other adverbs"
+            "en": "He speaks French fluently.",
+            "fr": "Il parle français couramment."
           },
           {
-            "fr": "Elle est très heureux",
-            "en": "The adjective after être must agree in gender/number, not the adverb"
+            "en": "We really like this city.",
+            "fr": "Nous aimons vraiment cette ville."
           },
           {
-            "fr": "Il marche lentement bien",
-            "en": "Adverb of manner (bien, lentement) comes directly after the verb"
+            "en": "She works seriously every day.",
+            "fr": "Elle travaille sérieusement tous les jours."
           },
           {
-            "fr": "Un homme heureux",
-            "en": "Example 1"
+            "en": "I understand easily now.",
+            "fr": "Je comprends facilement maintenant."
           },
           {
-            "fr": "Un homme heureusement",
-            "en": "Can't say \"a happily man\" — use adjective for nouns"
-          },
-          {
-            "fr": "Elle parle rapide",
-            "en": "Adverb (rapidement) modifies verbs, not adjective form"
-          },
-          {
-            "fr": "Un enfant lentement joue",
-            "en": "Use adjective (lent) for noun; adverb (lentement) for verb"
+            "en": "Fortunately, the bus arrived on time.",
+            "fr": "Heureusement, le bus est arrivé à l'heure."
           }
         ]
       },
       {
         "index": 2,
-        "total": 5,
-        "focus": "\udfaf CRITICAL DISTINCTION: Adjective vs Adverb · Grammar: Complete Types of Adverbs (7 Categories)",
+        "total": 3,
+        "focus": "Adverb Placement GPS (Present vs Passé Composé)",
+        "teachingStyle": "PLACEMENT GPS — Train the #1 spoken rule: Present = right AFTER the verb; Passé Composé = short common adverbs (bien, déjà, toujours, beaucoup, trop) slide BETWEEN avoir and the participle.",
+        "teachSteps": [
+          "Explain in plain English: In the present tense, French puts the adverb RIGHT AFTER the verb (Je parle bien français — NEVER \"Je bien parle\").",
+          "In the Passé Composé, short common adverbs (bien, mal, déjà, toujours, souvent, beaucoup, trop) jump IN THE MIDDLE between avoir and the participle: J'ai bien mangé, J'ai déjà fini!",
+          "Model 2 sentences slowly and have me repeat: \"J'ai bien compris la leçon.\" and \"Nous avons déjà visité Montréal.\""
+        ],
+        "trapAlert": "Warn me in English: Never copy English word order like \"Je toujours mange\"! In French, the adverb NEVER goes before the verb in simple tenses — always \"Je mange toujours\".",
         "phrases": [
           {
-            "fr": "Il est très heureusement",
-            "en": "After être, the adjective agrees; adverbs don't modify adjectives after être"
+            "en": "I always study in the evening.",
+            "fr": "J'étudie toujours le soir."
           },
           {
-            "fr": "lent",
-            "en": "Il parle lentement"
+            "en": "I understood the lesson well.",
+            "fr": "J'ai bien compris la leçon."
           },
           {
-            "fr": "rapide",
-            "en": "Elle court rapidement"
+            "en": "We have already finished work.",
+            "fr": "Nous avons déjà fini le travail."
           },
           {
-            "fr": "heureux",
-            "en": "Heureusement, personne n'a été blessé (Fortunately, nobody was hurt)"
+            "en": "You (formal) worked a lot yesterday.",
+            "fr": "Vous avez beaucoup travaillé hier."
           },
           {
-            "fr": "sérieux",
-            "en": "Elle a travaillé sérieusement"
+            "en": "She rarely goes to the restaurant.",
+            "fr": "Elle va rarement au restaurant."
           },
           {
-            "fr": "facile",
-            "en": "On peut le faire facilement"
-          },
-          {
-            "fr": "général",
-            "en": "Généralement, je vais au marché"
-          },
-          {
-            "fr": "actif",
-            "en": "Il participe activement"
+            "en": "I slept badly last night.",
+            "fr": "J'ai mal dormi hier soir."
           }
         ]
       },
       {
         "index": 3,
-        "total": 5,
-        "focus": "\udcd6 Grammar: Formation of Adverbs of Manner (THE RULE) · \udfaf CRITICAL: Placement of Adverbs (THE MOST IMPORTANT SECTION)",
+        "total": 3,
+        "focus": "Confusing Pairs Clash (bon vs bien, très vs beaucoup, vite)",
+        "teachingStyle": "TRAP-BUSTER DUEL — Pit the 3 biggest English-speaker traps head-to-head so I pick the right word automatically under exam pressure.",
+        "teachSteps": [
+          "Explain in plain English: Trap 1: bon = good (describes a NOUN: un bon film); bien = well (describes a VERB: je travaille bien). Trap 2: très + adjective/adverb (très fatigué, très vite); beaucoup + verb or noun (j'aime beaucoup — NEVER \"très aime\"!).",
+          "Trap 3: \"fast\" is simply \"vite\" (never \"vitement\"!).",
+          "Model 2 sentences slowly and have me repeat: \"Ce café est très bon, je l'aime beaucoup.\" and \"Vous parlez très vite.\""
+        ],
+        "trapAlert": "Warn me in English: NEVER say \"j'aime très\" or \"très beaucoup\"! Say \"j'aime beaucoup\" or \"j'aime vraiment\".",
         "phrases": [
           {
-            "fr": "normal",
-            "en": "Normalement, je dors 8 heures"
+            "en": "It is a good movie and I like it a lot.",
+            "fr": "C'est un bon film et je l'aime beaucoup."
           },
           {
-            "fr": "habituel",
-            "en": "Habituellement, elle arrive à 9h"
+            "en": "She cooks very well.",
+            "fr": "Elle cuisine très bien."
           },
           {
-            "fr": "Elle parle rapidement rapide",
-            "en": "The adverb is the only form needed; don't use both adjective and adverb"
+            "en": "You (formal) speak too fast for me.",
+            "fr": "Vous parlez trop vite pour moi."
           },
           {
-            "fr": "Il est lent",
-            "en": "For the adverb, use the feminine + -ment, not the masculine form"
+            "en": "I am very tired today.",
+            "fr": "Je suis très fatigué aujourd'hui."
           },
           {
-            "fr": "heurusement",
-            "en": "Watch spelling: heureux (masc) → heureuse (fem) → heureusement (adverb)"
-          },
-          {
-            "fr": "généralment",
-            "en": "Double the -l- before -ment: général → générale → généralement"
-          },
-          {
-            "fr": "où",
-            "en": "Où habites-tu ? (Where do you live?) → Answer: J'habite ici (I live here)"
-          },
-          {
-            "fr": "quand",
-            "en": "Quand arrives-tu ? (When are you arriving?) → Answer: Je arrive demain (I arrive tomorrow)"
-          }
-        ]
-      },
-      {
-        "index": 4,
-        "total": 5,
-        "focus": "⚠️ NUANCED DISTINCTIONS & CONFUSING PAIRS · \udca1 MEMORY TECHNIQUE FOR MASTERING ADVERBS (From Teacher's Method)",
-        "phrases": [
-          {
-            "fr": "comment",
-            "en": "Comment ça va ? (How are you?) → Answer: Ça va bien (I'm doing well)"
-          },
-          {
-            "fr": "pourquoi",
-            "en": "Pourquoi tu pleures ? (Why are you crying?) → Answer: Je suis triste (I'm sad)"
-          },
-          {
-            "fr": "combien",
-            "en": "Combien ça coûte ? (How much does it cost?) → Answer: Ça coûte 10 euros (It costs 10 euros)"
-          },
-          {
-            "fr": "pourtant",
-            "en": "Il courait. Pourtant, il est tombé. (He was running. Yet, he fell. — contrasts expectation)"
-          },
-          {
-            "fr": "cependant",
-            "en": "Les téléphones sont bien pour les enfants. Cependant, il faut que les parents observent. (Phones are good for childre..."
-          },
-          {
-            "fr": "ainsi",
-            "en": "Ainsi, on continue... (Thus, we continue... — summarizes previous point)"
-          },
-          {
-            "fr": "ensuite",
-            "en": "D'abord, on se dépêchait. Ensuite, on a raté le train. (First, we rushed. Then, we missed the train. — shows what hap..."
-          },
-          {
-            "fr": "enfin",
-            "en": "On a essayé trois fois. Enfin, ça a marché ! (We tried three times. Finally, it worked! — shows resolution)"
-          }
-        ]
-      },
-      {
-        "index": 5,
-        "total": 5,
-        "focus": "PRACTICE TIPS (From Classroom Teaching) · \udcda Professor's Live Class Notes (Extended)",
-        "phrases": [
-          {
-            "fr": "également",
-            "en": "Marie est venue. Son frère également. (Marie came. Her brother also. — adds equal information)"
-          },
-          {
-            "fr": "malheureusement",
-            "en": "Nous avons raté le train. Malheureusement, on a attendu 2h. (We missed the train. Unfortunately, we waited 2 hours. —..."
-          },
-          {
-            "fr": "heureusement",
-            "en": "Il y a eu un accident. Heureusement, personne n'a été blessé. (There was an accident. Fortunately, nobody was hurt. —..."
-          },
-          {
-            "fr": "Il parle bien rapidement",
-            "en": "Use short adverbs (bien, mal) between aux & participle in passé composé, not in simple tenses"
-          },
-          {
-            "fr": "Il est beau très",
-            "en": "INTENSITY adverbs (très, trop, assez) ALWAYS come BEFORE adjectives"
-          },
-          {
-            "fr": "Il a rapidement mangé",
-            "en": "Long manner adverbs go AFTER past participle, not before"
-          },
-          {
-            "fr": "Il a bien rapidement mangé",
-            "en": "Short adverb between aux & participle; long adverb after participle (if needed)"
-          },
-          {
-            "fr": "aussi",
-            "en": "Marie est venue. Son frère aussi. (Marie came. Her brother too.) J'aime les films. Moi aussi. (I like films. Me too.)"
+            "en": "We do not work enough on speaking.",
+            "fr": "Nous ne travaillons pas assez l'oral."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Adverbs\" without stopping."
+        "challenge": "Ask me in English to describe my daily routine in 45 seconds using at least 4 adverbs (toujours, souvent, bien, beaucoup, lentement, or déjà) in the right spot!"
       }
     ]
   },
@@ -452,199 +368,117 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 5,
-        "focus": "\udcda Learning Objectives · \udfaf DEFINING PREPOSITIONS",
+        "total": 3,
+        "focus": "Cities & Countries Compass (à, au, en, aux)",
+        "teachingStyle": "GEOGRAPHY COMPASS — Rapid-fire map game drilling à + city, au + masculine country, en + feminine/vowel country, aux + plural country.",
+        "teachSteps": [
+          "Explain in plain English: To say \"in / to\" a place: CITIES always take à (à Montréal, à Paris). COUNTRIES: feminine or vowel-start takes en (en France, en Inde, en Ontario); masculine takes au (au Canada, au Québec, au Japon); plural takes aux (aux États-Unis).",
+          "Quick cheat: if a country ends in -e, it is almost always feminine -> en (except le Mexique -> au Mexique!).",
+          "Model 2 sentences slowly and have me repeat: \"J'habite au Canada, en Ontario.\" and \"Nous allons en France cet été.\""
+        ],
+        "trapAlert": "Warn me in English: Never say \"dans Canada\" or \"à France\"! Always \"au Canada\" and \"en France\".",
         "phrases": [
           {
-            "fr": "Je suis en l'école",
-            "en": "Schools use \"à\", not \"en\""
+            "en": "I live in Canada, in Ontario.",
+            "fr": "J'habite au Canada, en Ontario."
           },
           {
-            "fr": "Je vais au France",
-            "en": "Feminine countries use \"en\", not \"au\""
+            "en": "She works in Montreal.",
+            "fr": "Elle travaille à Montréal."
           },
           {
-            "fr": "Je travaille pendant trois ans",
-            "en": "\"depuis\" for ongoing action; \"pendant\" for completed duration"
+            "en": "We are going to France next year.",
+            "fr": "Nous allons en France l'année prochaine."
           },
           {
-            "fr": "Devant = before",
-            "en": "Devant is position; avant is time"
+            "en": "My parents live in India.",
+            "fr": "Mes parents habitent en Inde."
           },
           {
-            "fr": "dans",
-            "en": "The keys are in the bag"
+            "en": "They are traveling to the United States.",
+            "fr": "Ils voyagent aux États-Unis."
           },
           {
-            "fr": "sur",
-            "en": "The phone is on the table"
-          },
-          {
-            "fr": "sous",
-            "en": "The cat sleeps under the bed"
-          },
-          {
-            "fr": "devant",
-            "en": "He waits in front of the house"
+            "en": "I come from Canada (de + masculine = du).",
+            "fr": "Je viens du Canada."
           }
         ]
       },
       {
         "index": 2,
-        "total": 5,
-        "focus": "2️⃣ PRÉPOSITIONS DE TEMPS (Prepositions of Time) · 3️⃣ SPECIAL RULE: À, EN, AU, AUX FOR CITIES & COUNTRIES",
+        "total": 3,
+        "focus": "Time Clock (depuis, pendant, dans, il y a)",
+        "teachingStyle": "TIMELINE CLOCK — Teach the 4 time prepositions by asking ONE question: Is it still happening (depuis), finished (pendant), in the future (dans), or in the past (il y a)?",
+        "teachSteps": [
+          "Explain in plain English: depuis = since/for AND STILL HAPPENING NOW (uses PRESENT tense: J'habite ici depuis deux ans). pendant = during/for a finished block (J'ai étudié pendant une heure). dans = in X time from now (Je pars dans dix minutes). il y a = ago (Je suis arrivé il y a trois ans).",
+          "Model 2 sentences slowly and have me repeat: \"J'apprends le français depuis six mois.\" and \"Le cours commence dans cinq minutes.\""
+        ],
+        "trapAlert": "Warn me in English: With \"depuis\" for something still true today, ALWAYS use PRESENT tense (J'habite ici depuis 2023), NOT Passé Composé!",
         "phrases": [
           {
-            "fr": "derrière",
-            "en": "The garden is behind the house"
+            "en": "I have been learning French for six months.",
+            "fr": "J'apprends le français depuis six mois."
           },
           {
-            "fr": "chez",
-            "en": "I am at my place"
+            "en": "We studied for two hours yesterday.",
+            "fr": "Nous avons étudié pendant deux heures hier."
           },
           {
-            "fr": "entre",
-            "en": "The bank is between the pharmacy and restaurant"
+            "en": "The class starts in ten minutes.",
+            "fr": "Le cours commence dans dix minutes."
           },
           {
-            "fr": "près de",
-            "en": "I live near the university"
+            "en": "I arrived in Canada three years ago.",
+            "fr": "Je suis arrivé au Canada il y a trois ans."
           },
           {
-            "fr": "loin de",
-            "en": "He lives far from the center"
+            "en": "She has been working here since January.",
+            "fr": "Elle travaille ici depuis janvier."
           },
           {
-            "fr": "en",
-            "en": "I travel in July"
-          },
-          {
-            "fr": "depuis",
-            "en": "I have been working here for three years"
-          },
-          {
-            "fr": "pendant",
-            "en": "I studied for two hours"
+            "en": "I will finish before Friday.",
+            "fr": "Je finirai avant vendredi."
           }
         ]
       },
       {
         "index": 3,
-        "total": 5,
-        "focus": "6️⃣ DIRECTION & ORIGIN · 7️⃣ PREPOSITIONS AFTER SPECIFIC VERBS",
+        "total": 3,
+        "focus": "Transport (en vs à), Chez + Person, & Contractions (au / du)",
+        "teachingStyle": "EVERYDAY COMMUTE SIMULATOR — Practice talking about how you commute, whose place you visit (chez), and smooth contractions (au, aux, du, des).",
+        "teachSteps": [
+          "Explain in plain English: Transport you sit INSIDE takes en (en bus, en voiture, en train, en avion). Transport you sit ON or walk takes à (à pied, à vélo). For someone's home or office, use chez (chez moi, chez le médecin).",
+          "Remember contractions: à + le = au (au bureau), de + le = du (du travail).",
+          "Model 2 sentences slowly and have me repeat: \"Je vais au travail en bus.\" and \"Ce soir, nous allons chez des amis.\""
+        ],
+        "trapAlert": "Warn me in English: Never say \"à le bureau\" or \"dans le bus\" for general commute — say \"au bureau\" and \"en bus\"!",
         "phrases": [
           {
-            "fr": "pour",
-            "en": "I am leaving for one week"
+            "en": "I go to work by bus.",
+            "fr": "Je vais au travail en bus."
           },
           {
-            "fr": "avant",
-            "en": "Wash before eating"
+            "en": "We walk to the park (on foot).",
+            "fr": "Nous allons au parc à pied."
           },
           {
-            "fr": "après",
-            "en": "After work, I go home"
+            "en": "Tonight I am staying at my place.",
+            "fr": "Ce soir, je reste chez moi."
           },
           {
-            "fr": "à cause de",
-            "en": "The match is cancelled because of the rain"
+            "en": "She is going to the doctor's office.",
+            "fr": "Elle va chez le médecin."
           },
           {
-            "fr": "grâce à",
-            "en": "Thanks to his help, I succeeded"
+            "en": "I am coming back from the office.",
+            "fr": "Je reviens du bureau."
           },
           {
-            "fr": "en raison de",
-            "en": "The flight is delayed due to bad weather"
-          },
-          {
-            "fr": "penser à",
-            "en": "I'm thinking about my future"
-          },
-          {
-            "fr": "parler de",
-            "en": "We're talking about our project"
-          }
-        ]
-      },
-      {
-        "index": 4,
-        "total": 5,
-        "focus": "9️⃣ COMPOUND PREPOSITIONS · \udd1f CONTRACTED FORMS (Prepositions + Articles)",
-        "phrases": [
-          {
-            "fr": "rêver de",
-            "en": "She dreams of traveling"
-          },
-          {
-            "fr": "s'intéresser à",
-            "en": "He is interested in politics"
-          },
-          {
-            "fr": "avoir besoin de",
-            "en": "I need your help"
-          },
-          {
-            "fr": "dépendre de",
-            "en": "Everything depends on the situation"
-          },
-          {
-            "fr": "réussir à",
-            "en": "She managed to solve the problem"
-          },
-          {
-            "fr": "essayer de",
-            "en": "I'm trying to understand"
-          },
-          {
-            "fr": "commencer à",
-            "en": "He is starting to work"
-          },
-          {
-            "fr": "arrêter de",
-            "en": "She stopped smoking"
-          }
-        ]
-      },
-      {
-        "index": 5,
-        "total": 5,
-        "focus": "\udde3️ Prepositions + Stressed Pronouns · ⚖️ Quantity + DE vs. the Partitive",
-        "phrases": [
-          {
-            "fr": "être fier de",
-            "en": "I am proud of my work"
-          },
-          {
-            "fr": "être capable de",
-            "en": "She is capable of doing it"
-          },
-          {
-            "fr": "être prêt à",
-            "en": "We are ready to leave"
-          },
-          {
-            "fr": "être intéressé par",
-            "en": "He is interested in this position"
-          },
-          {
-            "fr": "être responsable de",
-            "en": "She is responsible for the project"
-          },
-          {
-            "fr": "être satisfait de",
-            "en": "I am satisfied with the result"
-          },
-          {
-            "fr": "à côté de",
-            "en": "La pharmacie est à côté de la banque"
-          },
-          {
-            "fr": "en face de",
-            "en": "L'hôtel est en face de la gare"
+            "en": "The supermarket is next to the station.",
+            "fr": "Le supermarché est à côté de la gare."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Prepositions\" without stopping."
+        "challenge": "Ask me in English to tell you in 45 seconds where I live, how long I have lived there (depuis), and how I commute to work or class!"
       }
     ]
   },
@@ -656,160 +490,74 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 4,
-        "focus": "\udcda Learning Objectives",
+        "total": 2,
+        "focus": "Futur Proche + Time & Place Prepositions (dans, ce soir, au/en)",
+        "teachingStyle": "WEEKEND PLANNER — Combine easy Futur Proche (je vais + verb) with exact time & place prepositions for natural, fast-spoken plans.",
+        "teachSteps": [
+          "Explain in plain English: Futur Proche = aller (present) + base verb (Je vais partir, Nous allons manger). Pair it with \"dans\" (in X time), \"à\" (clock time or city), and \"en/au\" (countries & transport).",
+          "Model 2 sentences slowly and have me repeat: \"Je vais partir au travail dans vingt minutes.\" and \"Ce week-end, nous allons aller à Montréal en train.\""
+        ],
+        "trapAlert": "Warn me in English: Don't confuse \"en\" (how long it takes: en deux heures) with \"dans\" (how soon it starts: dans deux heures)!",
         "phrases": [
           {
-            "fr": "vais",
-            "en": "Je"
+            "en": "I am going to leave in ten minutes.",
+            "fr": "Je vais partir dans dix minutes."
           },
           {
-            "fr": "vas",
-            "en": "Tu"
+            "en": "Tonight we are going to eat at a friend's place.",
+            "fr": "Ce soir, nous allons manger chez un ami."
           },
           {
-            "fr": "va",
-            "en": "Il/Elle"
+            "en": "Tomorrow I am going to go to Montreal by train.",
+            "fr": "Demain, je vais aller à Montréal en train."
           },
           {
-            "fr": "allons",
-            "en": "Nous"
+            "en": "We are going to study for one hour.",
+            "fr": "Nous allons étudier pendant une heure."
           },
           {
-            "fr": "allez",
-            "en": "Vous"
+            "en": "I am not going to work on Sunday.",
+            "fr": "Je ne vais pas travailler dimanche."
           },
           {
-            "fr": "vont",
-            "en": "Ils/Elles"
-          },
-          {
-            "fr": "mangerai",
-            "en": "Je"
-          },
-          {
-            "fr": "mangeras",
-            "en": "Tu"
+            "en": "You (formal) are going to arrive before noon.",
+            "fr": "Vous allez arriver avant midi."
           }
         ]
       },
       {
         "index": 2,
-        "total": 4,
-        "focus": "1️⃣ FUTUR PROCHE (Near Future) · 2️⃣ FUTUR SIMPLE (Simple Future)",
+        "total": 2,
+        "focus": "Futur Simple + Long-Term Plans (en France, au Canada, d'ici...)",
+        "teachingStyle": "5-YEAR GOAL INTERVIEW — Practice TEF/TCF future-goal questions mixing Futur Simple verbs (j'irai, je travaillerai, j'habiterai) with prepositions of place and duration.",
+        "teachSteps": [
+          "Explain in plain English: For bigger or longer-term future plans, switch to Futur Simple (j'irai, je travaillerai, nous habiterons) + prepositions like pendant (for a duration), jusqu'à (until), and d'ici (by/within).",
+          "Model 2 sentences slowly and have me repeat: \"L'année prochaine, je travaillerai à Montréal.\" and \"Nous resterons au Canada pendant plusieurs années.\""
+        ],
+        "trapAlert": "Warn me in English: For days of the week (lundi, samedi), French uses NO preposition! Say \"Je partirai lundi\", NEVER \"sur lundi\" or \"à lundi\" (à lundi means 'see you Monday').",
         "phrases": [
           {
-            "fr": "mangera",
-            "en": "Il/Elle"
+            "en": "Next year I will work in Montreal.",
+            "fr": "L'année prochaine, je travaillerai à Montréal."
           },
           {
-            "fr": "mangerons",
-            "en": "Nous"
+            "en": "We will stay in Canada for five years.",
+            "fr": "Nous resterons au Canada pendant cinq ans."
           },
           {
-            "fr": "mangerez",
-            "en": "Vous"
+            "en": "I will finish this course by June.",
+            "fr": "Je finirai ce cours d'ici juin."
           },
           {
-            "fr": "mangeront",
-            "en": "Ils/Elles"
+            "en": "They will travel to France in July.",
+            "fr": "Ils voyageront en France en juillet."
           },
           {
-            "fr": "en",
-            "en": "I will travel in August"
-          },
-          {
-            "fr": "dans",
-            "en": "He will arrive in three days"
-          },
-          {
-            "fr": "pendant",
-            "en": "We will play for two hours"
-          },
-          {
-            "fr": "pour",
-            "en": "I'm leaving for one week"
-          }
-        ]
-      },
-      {
-        "index": 3,
-        "total": 4,
-        "focus": "3️⃣ TIME PREPOSITIONS IN FUTURE TENSE · 4️⃣ COMPLETE SENTENCES: Future + Prepositions",
-        "phrases": [
-          {
-            "fr": "jusqu'à",
-            "en": "I will work until 6pm"
-          },
-          {
-            "fr": "avant",
-            "en": "Finish before 5pm"
-          },
-          {
-            "fr": "après",
-            "en": "We will eat after work"
-          },
-          {
-            "fr": "Je vais à Paris en 3 jours",
-            "en": "\"Dans\" for future duration from now, not \"en\""
-          },
-          {
-            "fr": "Je partirai pour une semaine longue",
-            "en": "\"Pour\" already implies the duration; don't add adjectives"
-          },
-          {
-            "fr": "Il arrivera jusqu'à 18h",
-            "en": "Use \"à\" for arrival time, not \"jusqu'à\""
-          },
-          {
-            "fr": "Nous mangerons pendant 18h demain",
-            "en": "Use \"à\" for specific times, not \"pendant\""
-          },
-          {
-            "fr": "Je travaille depuis demain",
-            "en": "\"Depuis\" is for past/ongoing; use \"à partir de\" for future start point"
-          }
-        ]
-      },
-      {
-        "index": 4,
-        "total": 4,
-        "focus": "❌ COMMON MISTAKES · Overall Mastery",
-        "phrases": [
-          {
-            "fr": "Je vais à Paris dans une semaine",
-            "en": "Location + time: (I will go to Paris in one week) | Futur proche + dans"
-          },
-          {
-            "fr": "Elle arrivera à 18 heures",
-            "en": "Specific time: (She will arrive at 6pm) | Futur simple + à"
-          },
-          {
-            "fr": "Nous travaillerons pendant trois heures",
-            "en": "Duration: (We will work for three hours) | Futur simple + pendant"
-          },
-          {
-            "fr": "Il va partir pour deux semaines",
-            "en": "Travel time: (He will leave for two weeks) | Futur proche + pour"
-          },
-          {
-            "fr": "Je vais au travail en bus chaque jour",
-            "en": "Transportation: (I will go to work by bus every day) | Futur proche + en (means)"
-          },
-          {
-            "fr": "Nous voyagerons en juillet prochain",
-            "en": "Season: (We will travel next July) | Futur simple + en"
-          },
-          {
-            "fr": "Vous devez terminer jusqu'à vendredi",
-            "en": "Until deadline: (You must finish by Friday) | Future context + jusqu'à"
-          },
-          {
-            "fr": "Préparez tout avant demain matin",
-            "en": "Before event: (Prepare everything before tomorrow morning) | Future reference + avant"
+            "en": "I will wait until five o'clock.",
+            "fr": "J'attendrai jusqu'à cinq heures."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Prepositions + Future\" without stopping."
+        "challenge": "Ask me in English: \"Tell me 3 plans you have — one for tonight (Futur Proche + dans/à) and two for next year (Futur Simple + au/en/pendant).\""
       }
     ]
   },
@@ -822,100 +570,114 @@ window.A2_GEMINI_LIVE = {
       {
         "index": 1,
         "total": 3,
-        "focus": "1️⃣ MOYEN — Means (par, avec, en) · 2️⃣ CAUSE — Telling the Five Apart",
+        "focus": "Cause Connectors: Positive vs Negative (grâce à, à cause de, parce que)",
+        "teachingStyle": "GOOD-NEWS / BAD-NEWS SORT — Teach the emotional difference: grâce à = good reason (thanks to), à cause de = bad reason (because of), parce que = neutral + full sentence.",
+        "teachSteps": [
+          "Explain in plain English: Choosing the right \"because\" makes you sound B1/B2 on TEF/TCF! Use \"grâce à + noun\" for GOOD outcomes (thanks to my effort). Use \"à cause de + noun\" for BAD outcomes (because of the rain). Use \"parce que + subject + verb\" for a full reason sentence.",
+          "Model 2 sentences slowly and have me repeat: \"J'ai réussi grâce à ma pratique.\" and \"Je suis en retard à cause de la neige.\""
+        ],
+        "trapAlert": "Warn me in English: Never follow \"grâce à\" or \"à cause de\" with a conjugated verb — they take a NOUN! If you want a verb, use \"parce que\".",
         "phrases": [
           {
-            "fr": "Je pense de mon avenir",
-            "en": "penser takes à, not de"
+            "en": "I succeeded thanks to my daily practice.",
+            "fr": "J'ai réussi grâce à ma pratique quotidienne."
           },
           {
-            "fr": "J'ai besoin à ton aide",
-            "en": "avoir besoin takes de, not à"
+            "en": "I am late because of the snow.",
+            "fr": "Je suis en retard à cause de la neige."
           },
           {
-            "fr": "Il commence de travailler",
-            "en": "commencer takes à, not de"
+            "en": "We stayed home because it was raining.",
+            "fr": "Nous sommes restés à la maison parce qu'il pleuvait."
           },
           {
-            "fr": "Elle est intéressée à ce poste",
-            "en": "intéressé takes par, not à"
+            "en": "The flight is cancelled due to the weather (formal).",
+            "fr": "Le vol est annulé en raison de la météo."
           },
           {
-            "fr": "Je suis depuis 2 ans ici",
-            "en": "depuis + duration goes after the location, not before"
+            "en": "She improved thanks to her teacher.",
+            "fr": "Elle a progressé grâce à son professeur."
           },
           {
-            "fr": "Tu lui as parlé par téléphone ?",
-            "en": "Did you talk to them by phone?)"
-          },
-          {
-            "fr": "J'écris avec un stylo",
-            "en": "I write with a pen)"
+            "en": "I couldn't come for lack of time.",
+            "fr": "Je n'ai pas pu venir faute de temps."
           }
         ]
       },
       {
         "index": 2,
         "total": 3,
-        "focus": "3️⃣ BUT — Purpose · 4️⃣ Verbs That Always Take a Specific Preposition",
+        "focus": "Purpose (pour, afin de) & Means (par, avec, en)",
+        "teachingStyle": "GOAL & TOOL BUILDER — Practice explaining WHY you do something (pour / afin de + infinitive) and HOW you do it (avec / par / en).",
+        "teachSteps": [
+          "Explain in plain English: To say \"in order to\", use \"pour + base verb\" (everyday) or \"afin de + base verb\" (formal TEF/TCF booster!). For means: \"avec\" + tool/object, \"par\" + method/channel (par téléphone, par e-mail).",
+          "Model 2 sentences slowly and have me repeat: \"J'étudie le français pour réussir l'examen.\" and \"Vous pouvez nous contacter par téléphone.\""
+        ],
+        "trapAlert": "Warn me in English: For \"by email / by phone\", French says \"par e-mail / par téléphone\", NOT \"avec téléphone\"!",
         "phrases": [
           {
-            "fr": "Je suis en retard à cause de l'embouteillage",
-            "en": "I'm late because of the traffic — blaming the traffic)"
+            "en": "I study French to pass the exam.",
+            "fr": "J'étudie le français pour réussir l'examen."
           },
           {
-            "fr": "Je suis en retard parce que je me suis réveillé tard",
-            "en": "I'm late because I woke up late — just the reason)"
+            "en": "We practice every day in order to improve (formal).",
+            "fr": "Nous pratiquons tous les jours afin de progresser."
           },
           {
-            "fr": "Mon cours est annulé à cause du réseau",
-            "en": "my class is cancelled because of the network)"
+            "en": "You (formal) can contact us by email.",
+            "fr": "Vous pouvez nous contacter par e-mail."
           },
           {
-            "fr": "Nous avons abandonné le projet faute d'argent",
-            "en": "we gave up the project for lack of money)"
+            "en": "I write my notes with a pen.",
+            "fr": "J'écris mes notes avec un stylo."
           },
           {
-            "fr": "Je voyage pour aller au Canada",
-            "en": "I travel to go to Canada)"
+            "en": "She listens to podcasts to understand better.",
+            "fr": "Elle écoute des podcasts pour mieux comprendre."
           },
           {
-            "fr": "Je prends un couteau pour couper la viande",
-            "en": "I take a knife to cut the meat)"
-          },
-          {
-            "fr": "Je marche pour être en bonne santé",
-            "en": "I walk to be healthy)"
+            "en": "They sent the letter by mail.",
+            "fr": "Ils ont envoyé la lettre par la poste."
           }
         ]
       },
       {
         "index": 3,
         "total": 3,
-        "focus": "5️⃣ Adjectives That Always Take a Specific Preposition · Overall Mastery",
+        "focus": "Fixed Verb & Adjective Preposition Pairs (penser à, besoin de, prêt à)",
+        "teachingStyle": "GLUE-WORD MATCHING — Lock in the 6 most tested verb/adjective + preposition pairs so I never guess à vs de.",
+        "teachSteps": [
+          "Explain in plain English: Some French verbs & adjectives are permanently glued to à or de: penser à (think about), s'intéresser à (be interested in), prêt à (ready to), parler de (talk about), avoir besoin de (need), content de (happy about).",
+          "Model 2 sentences slowly and have me repeat: \"J'ai besoin de pratiquer l'oral.\" and \"Je suis prêt à commencer.\""
+        ],
+        "trapAlert": "Warn me in English: English says \"think ABOUT\" and \"need (no preposition)\", but French strictly requires \"penser À\" and \"avoir besoin DE\"!",
         "phrases": [
           {
-            "fr": "avoir",
-            "en": "besoin de came up a lot in class — it's conjugated with avoir , so the person changes but the expression stays the sa..."
+            "en": "I need to practice speaking.",
+            "fr": "J'ai besoin de pratiquer l'oral."
           },
           {
-            "fr": "Il a besoin d'une voiture",
-            "en": "he needs a car)"
+            "en": "I am ready to start the test.",
+            "fr": "Je suis prêt à commencer le test."
           },
           {
-            "fr": "Nous avons besoin d'une maison",
-            "en": "we need a house)"
+            "en": "We are talking about our project.",
+            "fr": "Nous parlons de notre projet."
           },
           {
-            "fr": "J'ai besoin d'apprendre le français",
-            "en": "I need to learn French)"
+            "en": "I am very happy to see you (formal).",
+            "fr": "Je suis très content de vous voir."
           },
           {
-            "fr": "Appelez-moi si vous avez besoin de moi",
-            "en": "call me if you need me)"
+            "en": "She is interested in French culture.",
+            "fr": "Elle s'intéresse à la culture française."
+          },
+          {
+            "en": "I often think about my family.",
+            "fr": "Je pense souvent à ma famille."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Expressions\" without stopping."
+        "challenge": "Ask me in English to give 1 reason why I study French (pour/afin de), 1 good thing that helped me (grâce à), and 1 challenge I face (à cause de)."
       }
     ]
   },
@@ -927,69 +689,113 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 2,
-        "focus": "1️⃣ LE PASSÉ RÉCENT — Something That Just Happened · 2️⃣ LE PASSÉ COMPOSÉ — What It Is",
+        "total": 3,
+        "focus": "Passé Récent (venir de + infinitive = 'just did')",
+        "teachingStyle": "JUST-HAPPENED SNAPSHOT — Drill the easiest past tense in French (je viens de + base verb) for things that happened 2 minutes ago.",
+        "teachSteps": [
+          "Explain in plain English: Passé Récent means you JUST did something moments ago. Formula: venir (present: je viens, nous venons, vous venez, ils viennent) + de (or d' before a vowel) + base verb.",
+          "Model 2 sentences slowly and have me repeat: \"Je viens de finir mon travail.\" (I just finished my work.) and \"Nous venons d'arriver à la maison.\" (We just arrived home.)"
+        ],
+        "trapAlert": "Warn me in English: Never confuse \"Je viens de manger\" (I just ate) with \"J'ai bien mangé\" (I ate well)! And never forget d' before a vowel (je viens d'arriver).",
         "phrases": [
           {
-            "fr": "Mangé",
-            "en": "A past participle is never used without its auxiliary verb"
+            "en": "I just finished my work.",
+            "fr": "Je viens de finir mon travail."
           },
           {
-            "fr": "Vous avez un billet",
-            "en": "\"Avez un billet\" alone is present tense (you have); passé composé needs the past participle too"
+            "en": "We just arrived home.",
+            "fr": "Nous venons d'arriver à la maison."
           },
           {
-            "fr": "Je viens de boire l'eau chaude",
-            "en": "I just drank the hot water)"
+            "en": "She just called her friend.",
+            "fr": "Elle vient d'appeler son amie."
           },
           {
-            "fr": "Il vient d'arriver",
-            "en": "he just arrived)"
+            "en": "I just ate lunch.",
+            "fr": "Je viens de déjeuner."
           },
           {
-            "fr": "Nous venons de voir sa femme",
-            "en": "we just saw his wife)"
+            "en": "You (formal) just received an email.",
+            "fr": "Vous venez de recevoir un e-mail."
           },
           {
-            "fr": "Je viens de me lever",
-            "en": "I just got up)"
-          },
-          {
-            "fr": "Vous venez de finir de manger",
-            "en": "you just finished eating)"
+            "en": "They just left the office.",
+            "fr": "Ils viennent de quitter le bureau."
           }
         ]
       },
       {
         "index": 2,
-        "total": 2,
-        "focus": "4️⃣ Passé Composé with AVOIR · 5️⃣ Passé Composé with ÊTRE",
+        "total": 3,
+        "focus": "Passé Composé with AVOIR (Regular -é/-i/-u + Top Irregulars)",
+        "teachingStyle": "2-BLOCK PAST BUILDER — Build completed past actions with avoir (j'ai, nous avons, vous avez) + past participle (mangé, fini, fait, vu, pris, dit).",
+        "teachSteps": [
+          "Explain in plain English: Passé Composé = completed past action (I ate, I saw, I did). Formula: AVOIR in present + past participle. Regular endings: -er -> -é (mangé), -ir -> -i (fini), -re -> -u (vendu).",
+          "Top 4 irregulars to lock in now: faire -> fait, voir -> vu, prendre -> pris, dire -> dit.",
+          "Model 2 sentences slowly and have me repeat: \"Hier, j'ai regardé un film.\" and \"Nous avons pris le bus ce matin.\""
+        ],
+        "trapAlert": "Warn me in English: Always pronounce the auxiliary (j'ai, nous avons) clearly! Saying \"Je mangé\" without \"ai\" is a classic error.",
         "phrases": [
           {
-            "fr": "J'ai visité Paris",
-            "en": "I visited Paris)"
+            "en": "Yesterday, I watched a movie.",
+            "fr": "Hier, j'ai regardé un film."
           },
           {
-            "fr": "Nous avons donné un cadeau à mon ami",
-            "en": "we gave a gift to my friend)"
+            "en": "We took the bus this morning.",
+            "fr": "Nous avons pris le bus ce matin."
           },
           {
-            "fr": "Elle a eu une idée",
-            "en": "she had an idea)"
+            "en": "I did my homework last night.",
+            "fr": "J'ai fait mes devoirs hier soir."
           },
           {
-            "fr": "Vous avez acheté un billet",
-            "en": "you bought a ticket)"
+            "en": "You (formal) saw my message.",
+            "fr": "Vous avez vu mon message."
           },
           {
-            "fr": "J'ai terminé ma réunion",
-            "en": "I finished my meeting)"
+            "en": "She finished her studies in 2025.",
+            "fr": "Elle a fini ses études en 2025."
           },
           {
-            "fr": "Devenir, Revenir, Monter, Rentrer, Sortir, Venir, Arriver, Naître, Descendre, Entrer, Retourner, Tomber, Rester, Aller, Mourir, Partir"
+            "en": "I had a very good day.",
+            "fr": "J'ai eu une très bonne journée."
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "total": 3,
+        "focus": "Formal Negation (ne...pas) + First Être Verbs",
+        "teachingStyle": "SANDWICH NEGATION — Teach how ne...pas wraps ONLY around avoir/être (Je n'ai pas vu, Je ne suis pas allé), never around the participle!",
+        "teachSteps": [
+          "Explain in plain English: To make Passé Composé negative, put \"ne ... pas\" ONLY around the helper verb (avoir or être): Je n'ai pas mangé, Nous n'avons pas vu, Je ne suis pas allé.",
+          "Preview of Être: movement verbs like aller (allé) and arriver (arrivé) use ÊTRE instead of avoir: Je suis allé, Nous sommes arrivés.",
+          "Model 2 sentences slowly and have me repeat: \"Je n'ai pas encore mangé.\" and \"Nous sommes arrivés à huit heures.\""
+        ],
+        "trapAlert": "Warn me in English: Never put \"pas\" at the very end (NOT \"Je n'ai mangé pas\") — it ALWAYS hugs the helper verb: \"Je n'ai PAS mangé\"!",
+        "phrases": [
+          {
+            "en": "I did not see that movie.",
+            "fr": "Je n'ai pas vu ce film."
+          },
+          {
+            "en": "We did not take the car today.",
+            "fr": "Nous n'avons pas pris la voiture aujourd'hui."
+          },
+          {
+            "en": "I went to the supermarket yesterday.",
+            "fr": "Je suis allé au supermarché hier."
+          },
+          {
+            "en": "We arrived at eight o'clock.",
+            "fr": "Nous sommes arrivés à huit heures."
+          },
+          {
+            "en": "She did not go to work.",
+            "fr": "Elle n'est pas allée au travail."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Passé Récent & Le Passé Composé\" without stopping."
+        "challenge": "Ask me in English to tell you 3 things I did yesterday (1 with avoir, 1 negative with n'ai pas, and 1 with je viens de)."
       }
     ]
   },
@@ -1001,199 +807,118 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 5,
-        "focus": "1️⃣ Core Irregular Verbs",
+        "total": 3,
+        "focus": "The Big 6 Survival Irregulars in Full Sentences (être, avoir, aller, faire, pouvoir, vouloir)",
+        "teachingStyle": "REAL-SENTENCE ENGINE — NEVER quiz bare infinitives! Drill the top 6 irregular verbs inside real je / nous / vous TEF/TCF sentences so conjugation feels automatic.",
+        "teachSteps": [
+          "Explain in plain English: Group 3 verbs don't follow regular rules, so we NEVER memorize them as naked dictionary words — we lock them into full everyday sentences!",
+          "Focus on the 6 survival engines right now: être (je suis / nous sommes), avoir (j'ai / nous avons), aller (je vais / nous allons), faire (je fais / vous faites), pouvoir (je peux / nous pouvons), vouloir (je veux / nous voulons).",
+          "Model 2 sentences slowly and have me repeat: \"Nous faisons beaucoup de progrès.\" and \"Vous pouvez répéter, s'il vous plaît ?\""
+        ],
+        "trapAlert": "Warn me in English: Watch \"vous faites\" (NEVER \"vous faisez\"!) and \"vous dites\" (NEVER \"vous disez\"!) — examiners listen specifically for those two!",
         "phrases": [
           {
-            "fr": "être",
-            "en": "to be"
+            "en": "We are ready for the exam.",
+            "fr": "Nous sommes prêts pour l'examen."
           },
           {
-            "fr": "avoir",
-            "en": "to have"
+            "en": "I go to work every morning.",
+            "fr": "Je vais au travail chaque matin."
           },
           {
-            "fr": "aller",
-            "en": "to go"
+            "en": "What are you (formal) doing this weekend?",
+            "fr": "Qu'est-ce que vous faites ce week-end ?"
           },
           {
-            "fr": "faire",
-            "en": "to do, to make"
+            "en": "We can practice together tonight.",
+            "fr": "Nous pouvons pratiquer ensemble ce soir."
           },
           {
-            "fr": "dire",
-            "en": "to say, to tell"
+            "en": "I want to improve my French.",
+            "fr": "Je veux améliorer mon français."
           },
           {
-            "fr": "pouvoir",
-            "en": "to be able to"
-          },
-          {
-            "fr": "vouloir",
-            "en": "to want"
-          },
-          {
-            "fr": "savoir",
-            "en": "to know"
+            "en": "We have a meeting at three o'clock.",
+            "fr": "Nous avons une réunion à trois heures."
           }
         ]
       },
       {
         "index": 2,
-        "total": 5,
-        "focus": "2️⃣ More Common Irregulars",
+        "total": 3,
+        "focus": "Sound-Twin Families: Prendre-Group & -OIR Power Verbs (savoir, devoir, voir)",
+        "teachingStyle": "RHYTHM-FAMILY CHUNKING — Group verbs that conjugate identically (prendre = comprendre = apprendre; devoir / savoir / voir) so learning 1 unlocks 3!",
+        "teachSteps": [
+          "Explain in plain English: Smart shortcut! \"prendre\" (take), \"comprendre\" (understand), and \"apprendre\" (learn) all share the EXACT same rhythm: je prends / nous prenons / ils prennent.",
+          "And three huge -OIR verbs: savoir (je sais = know a fact/skill), devoir (je dois = must/have to), voir (je vois = see).",
+          "Model 2 sentences slowly and have me repeat: \"J'apprends le français et je comprends mieux.\" and \"Je dois partir maintenant.\""
+        ],
+        "trapAlert": "Warn me in English: Remember \"savoir\" = knowing a fact or how to do something (Je sais conduire), NOT knowing a person (that's connaître)!",
         "phrases": [
           {
-            "fr": "devoir",
-            "en": "to have to, must"
+            "en": "I understand your question clearly.",
+            "fr": "Je comprends bien votre question."
           },
           {
-            "fr": "venir",
-            "en": "to come"
+            "en": "We are learning French in Canada.",
+            "fr": "Nous apprenons le français au Canada."
           },
           {
-            "fr": "voir",
-            "en": "to see"
+            "en": "I know how to speak English and French.",
+            "fr": "Je sais parler anglais et français."
           },
           {
-            "fr": "prendre",
-            "en": "to take"
+            "en": "We have to finish before Friday.",
+            "fr": "Nous devons finir avant vendredi."
           },
           {
-            "fr": "mettre",
-            "en": "to put"
+            "en": "I see my friends every Saturday.",
+            "fr": "Je vois mes amis chaque samedi."
           },
           {
-            "fr": "partir",
-            "en": "to leave"
-          },
-          {
-            "fr": "sortir",
-            "en": "to go out"
-          },
-          {
-            "fr": "dormir",
-            "en": "to sleep"
+            "en": "They take the metro to work.",
+            "fr": "Ils prennent le métro pour aller au travail."
           }
         ]
       },
       {
         "index": 3,
-        "total": 5,
-        "focus": "3️⃣ Verbes en -OIR",
+        "total": 3,
+        "focus": "Daily Action Irregulars (venir, partir, sortir, lire, écrire, dire)",
+        "teachingStyle": "DAILY-STORY BUILDER — Practice the high-frequency movement & communication irregulars (venir, partir, sortir, dire, lire, écrire) in full spoken sentences.",
+        "teachSteps": [
+          "Explain in plain English: Two quick sound groups! Group A (drop the consonant in singular): partir -> je pars / nous partons; sortir -> je sors / nous sortons; dormir -> je dors / nous dormons.",
+          "Group B (communication): dire (je dis / vous dites), lire (je lis / nous lisons), écrire (j'écris / nous écrivons), venir (je viens / nous venons).",
+          "Model 2 sentences slowly and have me repeat: \"Je sors avec mes amis samedi.\" and \"Nous écrivons un message au professeur.\""
+        ],
+        "trapAlert": "Warn me in English: Watch \"vous dites\" (say) — it rhymes with \"vite\", NEVER \"vous disez\"!",
         "phrases": [
           {
-            "fr": "courir",
-            "en": "to run"
+            "en": "I leave home at eight o'clock.",
+            "fr": "Je pars de la maison à huit heures."
           },
           {
-            "fr": "mourir",
-            "en": "to die"
+            "en": "We go out with friends on Saturday.",
+            "fr": "Nous sortons avec des amis samedi."
           },
           {
-            "fr": "tenir",
-            "en": "to hold"
+            "en": "I come from Canada.",
+            "fr": "Je viens du Canada."
           },
           {
-            "fr": "recevoir",
-            "en": "to receive"
+            "en": "She reads a book every evening.",
+            "fr": "Elle lit un livre chaque soir."
           },
           {
-            "fr": "boire",
-            "en": "to drink"
+            "en": "We write an email to the manager.",
+            "fr": "Nous écrivons un e-mail au directeur."
           },
           {
-            "fr": "croire",
-            "en": "to believe"
-          },
-          {
-            "fr": "falloir",
-            "en": "to be necessary — only used as il faut"
-          },
-          {
-            "fr": "pleuvoir",
-            "en": "to rain — only used as il pleut"
-          }
-        ]
-      },
-      {
-        "index": 4,
-        "total": 5,
-        "focus": "4️⃣ Verbes en -RE Irréguliers",
-        "phrases": [
-          {
-            "fr": "valoir",
-            "en": "to be worth"
-          },
-          {
-            "fr": "asseoir",
-            "en": "to sit"
-          },
-          {
-            "fr": "prévoir",
-            "en": "to predict, to plan"
-          },
-          {
-            "fr": "lire",
-            "en": "to read"
-          },
-          {
-            "fr": "écrire",
-            "en": "to write"
-          },
-          {
-            "fr": "conduire",
-            "en": "to drive"
-          },
-          {
-            "fr": "construire",
-            "en": "to build"
-          },
-          {
-            "fr": "traduire",
-            "en": "to translate"
-          }
-        ]
-      },
-      {
-        "index": 5,
-        "total": 5,
-        "focus": "5️⃣ Verbes en -IR Irréguliers · Overall Mastery",
-        "phrases": [
-          {
-            "fr": "produire",
-            "en": "to produce"
-          },
-          {
-            "fr": "détruire",
-            "en": "to destroy"
-          },
-          {
-            "fr": "rire",
-            "en": "to laugh"
-          },
-          {
-            "fr": "sourire",
-            "en": "to smile"
-          },
-          {
-            "fr": "suivre",
-            "en": "to follow"
-          },
-          {
-            "fr": "vivre",
-            "en": "to live"
-          },
-          {
-            "fr": "connaître",
-            "en": "to know (be familiar with)"
-          },
-          {
-            "fr": "paraître",
-            "en": "to appear"
+            "en": "You (formal) always tell the truth.",
+            "fr": "Vous dites toujours la vérité."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Group 3\" without stopping."
+        "challenge": "Ask me 4 quick English-to-French sentence prompts mixing faire (vous), comprendre (nous), devoir (je), and partir (je) — full sentences only!"
       }
     ]
   },
@@ -1205,109 +930,75 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 3,
-        "focus": "1️⃣ The Four Agreement Forms",
+        "total": 2,
+        "focus": "The 4 Agreement Forms (- / -e / -s / -es)",
+        "teachingStyle": "MIRROR-RULE VISUALIZER — Teach that with ÊTRE, the past participle acts like a mirror reflecting the subject's gender & number (+e feminine, +s plural, +es feminine plural).",
+        "teachSteps": [
+          "Explain in plain English: With AVOIR, the past participle stays frozen. With ÊTRE, the past participle acts like an ADJECTIVE and mirrors the subject: masc singular = nothing (allé), fem singular = +e (allée), masc plural = +s (allés), fem plural = +es (allées).",
+          "Good news for speaking: allé / allée / allés / allées SOUND identical! The agreement is critical for writing AND for understanding who is talking.",
+          "Model 2 sentences slowly and have me repeat: \"Il est arrivé à l'heure.\" and \"Elle est arrivée à l'heure (with an extra -e in spelling).\""
+        ],
+        "trapAlert": "Warn me in English: Remind me that even when -e and -s are silent in allé/parti/venu, we MUST use ÊTRE (je suis, elle est, nous sommes) — NEVER \"elle a allé\"!",
         "phrases": [
           {
-            "fr": "je",
-            "en": "je suis allée"
+            "en": "He went to the office.",
+            "fr": "Il est allé au bureau."
           },
           {
-            "fr": "tu",
-            "en": "tu es allée"
+            "en": "She went to the office (tell me the ending letter too!).",
+            "fr": "Elle est allée au bureau."
           },
           {
-            "fr": "il",
-            "en": "—"
+            "en": "They (men) arrived early.",
+            "fr": "Ils sont arrivés tôt."
           },
           {
-            "fr": "elle",
-            "en": "elle est allée"
+            "en": "They (women) left at noon.",
+            "fr": "Elles sont parties à midi."
           },
           {
-            "fr": "nous",
-            "en": "nous sommes allées"
+            "en": "He stayed at home yesterday.",
+            "fr": "Il est resté à la maison hier."
           },
           {
-            "fr": "vous",
-            "en": "vous êtes allée (one woman) / vous êtes allées (several women)"
-          },
-          {
-            "fr": "ils",
-            "en": "—"
+            "en": "She came back last night.",
+            "fr": "Elle est revenue hier soir."
           }
         ]
       },
       {
         "index": 2,
-        "total": 3,
-        "focus": "2️⃣ Person-by-Person: Je / Tu / Il / Nous / Vous / Ils",
+        "total": 2,
+        "focus": "Person-by-Person Switchboard (je, tu, nous, vous, ils, elles)",
+        "teachingStyle": "SPEAKER-IDENTITY DRILL — Give me a speaker scenario (e.g., \"a woman saying I went\", \"talking formally to 1 man with vous\") and make me pick the exact ÊTRE form and agreement!",
+        "teachSteps": [
+          "Explain in plain English: Watch \"je\", \"nous\", and \"vous\"! Agreement depends on WHO the real people are. Formal \"vous\" to ONE man = vous êtes arrivé (no s!). Formal \"vous\" to ONE woman = vous êtes arrivée (+e). \"Vous\" to a group = +s or +es.",
+          "Model 2 sentences slowly and have me repeat: \"Nous sommes partis tôt ce matin.\" and \"Madame, vous êtes bien arrivée ?\""
+        ],
+        "trapAlert": "Warn me in English: Formal \"vous\" to ONE person takes NO -s! Say \"Monsieur, vous êtes allé...\" (singular) vs \"Messieurs, vous êtes allés...\" (plural).",
         "phrases": [
           {
-            "fr": "elles",
-            "en": "elles sont allées"
+            "en": "I (man) went to Montreal yesterday.",
+            "fr": "Je suis allé à Montréal hier."
           },
           {
-            "fr": "aller",
-            "en": "Same rule, organized by subject pronoun instead of by category. Model verb: — swap in any other Dr & Mrs Vandertramp ..."
+            "en": "I (woman) arrived late.",
+            "fr": "Je suis arrivée en retard."
           },
           {
-            "fr": "Je suis allé au marché.",
-            "en": "I went to the market — man speaking)"
+            "en": "We (mixed group) came by train.",
+            "fr": "Nous sommes venus en train."
           },
           {
-            "fr": "Je suis allée au marché.",
-            "en": "I went to the market — woman speaking)"
+            "en": "Sir, when did you (formal) arrive?",
+            "fr": "Monsieur, quand êtes-vous arrivé ?"
           },
           {
-            "fr": "Tu es allé à l'école ?",
-            "en": "Did you go to school? — asked to a man)"
-          },
-          {
-            "fr": "Tu es allée à l'école ?",
-            "en": "Did you go to school? — asked to a woman)"
-          },
-          {
-            "fr": "Il est allé au cinéma.",
-            "en": "He went to the movies)"
-          }
-        ]
-      },
-      {
-        "index": 3,
-        "total": 3,
-        "focus": "Overall Mastery",
-        "phrases": [
-          {
-            "fr": "Elle est allée au cinéma.",
-            "en": "She went to the movies)"
-          },
-          {
-            "fr": "Nous sommes allés à Paris.",
-            "en": "We went to Paris — men or a mixed group)"
-          },
-          {
-            "fr": "Nous sommes allées à Paris.",
-            "en": "We went to Paris — all women)"
-          },
-          {
-            "fr": "Vous êtes allé au parc ?",
-            "en": "Did you go to the park? — formal, to one man)"
-          },
-          {
-            "fr": "Vous êtes allées au parc ?",
-            "en": "Did you go to the park? — to several women)"
-          },
-          {
-            "fr": "Ils sont allés au théâtre.",
-            "en": "They went to the theater — men or a mixed group)"
-          },
-          {
-            "fr": "Elles sont allées au théâtre.",
-            "en": "They went to the theater — all women)"
+            "en": "Madam, did you (formal) go out yesterday?",
+            "fr": "Madame, êtes-vous sortie hier ?"
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"La Règle\" without stopping."
+        "challenge": "Give me 3 rapid scenarios (e.g., 1 woman, 2 women, formal 1 man) and have me say the full Passé Composé sentence AND tell you in English what letter goes at the end!"
       }
     ]
   },
@@ -1319,39 +1010,76 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 1,
-        "focus": "1️⃣ Mixed Groups & Named Subjects · 2️⃣ The Pronunciation Exception: mort / morte",
+        "total": 2,
+        "focus": "Mixed Groups, Named Subjects & The 16 Être Verbs",
+        "teachingStyle": "OPPOSITE-PAIRS MEMORY — Teach the 16 Être verbs in easy visual opposite pairs (aller/venir, arriver/partir, entrer/sortir, monter/descendre, naître/mourir) + mixed-group agreement.",
+        "teachSteps": [
+          "Explain in plain English: Easiest way to remember the Être verbs is in OPPOSITE PAIRS: aller <-> venir, arriver <-> partir, entrer <-> sortir, monter <-> descendre, naître <-> mourir, plus rester & tomber.",
+          "Mixed-group rule: If a group has even ONE masculine member (Marc et Sophie), French uses masculine plural (-s): Marc et Sophie sont partis. Only 100% feminine (Marie et Sophie) uses -es.",
+          "Model 2 sentences slowly and have me repeat: \"Paul et Claire sont partis ensemble.\" and \"Marie et Claire sont sorties ce soir.\""
+        ],
+        "trapAlert": "Warn me in English: Watch the irregular participles in this group: venir -> venu, naître -> né, mourir -> mort!",
         "phrases": [
           {
-            "fr": "Paul et Léa sont descendus du train",
-            "en": "Paul and Léa got off the train — mixed group, masculine plural, +s only)"
+            "en": "Paul and Claire left together.",
+            "fr": "Paul et Claire sont partis ensemble."
           },
           {
-            "fr": "Marc et Sophie sont allés au marché",
-            "en": "Marc and Sophie went to the market — mixed group)"
+            "en": "Marie and Sophie went out last night.",
+            "fr": "Marie et Sophie sont sorties hier soir."
           },
           {
-            "fr": "Léa est arrivée en retard",
-            "en": "one female name → feminine singular)"
+            "en": "My sister was born in 2000.",
+            "fr": "Ma sœur est née en 2000."
           },
           {
-            "fr": "Paul et Marc sont arrivés en retard",
-            "en": "two male names → masculine plural)"
+            "en": "We went up to the third floor.",
+            "fr": "Nous sommes montés au troisième étage."
           },
           {
-            "fr": "Léa et Sophie sont arrivées en retard",
-            "en": "two female names → feminine plural)"
+            "en": "She fell on the ice.",
+            "fr": "Elle est tombée sur la glace."
           },
           {
-            "fr": "Il est mort en 2020",
-            "en": "the \"t\" is silent)"
+            "en": "They (mixed) returned to Canada.",
+            "fr": "Ils sont retournés au Canada."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "total": 2,
+        "focus": "The Pronunciation Exception (mort / morte) + Reflexive Verbs",
+        "teachingStyle": "SOUND-DETECTOR — Highlight the ONE être participle where feminine changes the actual SOUND (mort vs morte, plus ouvert/fait style ear check) and drill reflexive verbs (always ÊTRE!).",
+        "teachSteps": [
+          "Explain in plain English: Unlike allé/allée (same sound), \"mort\" vs \"morte\" SOUNDS DIFFERENT! In \"il est mort\", the T is silent; in \"elle est morte\", you clearly pronounce the T!",
+          "Also, ALL reflexive verbs (se lever, se réveiller, se coucher, se promener) ALWAYS use ÊTRE in Passé Composé: Je me suis levé, Nous nous sommes promenés.",
+          "Model 2 sentences slowly and have me repeat: \"Son grand-père est mort / Sa grand-mère est morte.\" and \"Je me suis levé à sept heures.\""
+        ],
+        "trapAlert": "Warn me in English: NEVER use avoir with a reflexive verb! Say \"Je me suis réveillé\", NEVER \"Je m'ai réveillé\"!",
+        "phrases": [
+          {
+            "en": "I woke up at seven o'clock.",
+            "fr": "Je me suis réveillé à sept heures."
           },
           {
-            "fr": "Elle est morte en 2003",
-            "en": "the \"t\" IS pronounced here)"
+            "en": "She went to bed early.",
+            "fr": "Elle s'est couchée tôt."
+          },
+          {
+            "en": "We took a walk in the park.",
+            "fr": "Nous nous sommes promenés dans le parc."
+          },
+          {
+            "en": "The plant died (feminine: la plante — pronounce the T!).",
+            "fr": "La plante est morte."
+          },
+          {
+            "en": "I did not hurry this morning.",
+            "fr": "Je ne me suis pas dépêché ce matin."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Cas Particuliers\" without stopping."
+        "challenge": "Ask me in English to tell you 3 things about my morning using reflexive verbs in Passé Composé (se réveiller, se lever, se préparer)."
       }
     ]
   },
@@ -1364,65 +1092,73 @@ window.A2_GEMINI_LIVE = {
       {
         "index": 1,
         "total": 2,
-        "focus": "1️⃣ Worked Examples From the Live Class",
+        "focus": "Error-Doctor Clinic (Fixing the 6 Most Common Être Mistakes)",
+        "teachingStyle": "ERROR DOCTOR — Present a realistic broken French sentence (explained in English), ask me to diagnose WHY it is wrong, and have me speak the healthy corrected sentence!",
+        "teachSteps": [
+          "Explain in plain English: Let's play Error Doctor! The 4 biggest A2 Passé Composé bugs are: (1) using avoir with aller/venir/partir (wrong: J'ai allé -> right: Je suis allé), (2) forgetting être with reflexives (wrong: Je m'ai levé -> right: Je me suis levé), (3) using être when sortir/monter/descendre has a DIRECT OBJECT (J'ai sorti les poubelles takes AVOIR!).",
+          "Model 2 quick fixes slowly and have me repeat: \"Je suis allé au bureau\" (not j'ai allé) and \"J'ai descendu les valises\" (direct object = avoir!)."
+        ],
+        "trapAlert": "Warn me in English: The Direct-Object Switch! \"Je suis descendu\" (I went down — no object -> ÊTRE) vs \"J'ai descendu ma valise\" (I carried down my suitcase — has object -> AVOIR)!",
         "phrases": [
           {
-            "fr": "Il est allé",
-            "en": "Il est allée"
+            "en": "Fix this: I went to the doctor (never j'ai allé).",
+            "fr": "Je suis allé chez le médecin."
           },
           {
-            "fr": "Ils sont allés",
-            "en": "Ils sont allé"
+            "en": "Fix this: I stayed home all day (rester takes être!).",
+            "fr": "Je suis resté à la maison toute la journée."
           },
           {
-            "fr": "Paul et Léa sont descendus",
-            "en": "Paul et Léa sont descendues"
+            "en": "Fix this: I woke up late (reflexive takes être!).",
+            "fr": "Je me suis réveillé en retard."
           },
           {
-            "fr": "Elle est morte",
-            "en": "Elle est mort"
+            "en": "Direct object trap: I took out the trash (sortir + object = avoir!).",
+            "fr": "J'ai sorti les poubelles."
           },
           {
-            "fr": "Elle est née en 2005",
-            "en": "she was born in 2005 — feminine singular, +e)"
+            "en": "No object: I went out with friends (sortir alone = être!).",
+            "fr": "Je suis sorti avec des amis."
           },
           {
-            "fr": "Ils sont montés dans le bus",
-            "en": "they got on the bus — masculine plural, +s)"
+            "en": "Direct object trap: We spent a great weekend (passer + time = avoir!).",
+            "fr": "Nous avons passé un bon week-end."
           }
         ]
       },
       {
         "index": 2,
         "total": 2,
-        "focus": "2️⃣ Common Mistakes to Avoid · Overall Mastery",
+        "focus": "Real-Life Story Remix (Mixing AVOIR + ÊTRE Smoothly)",
+        "teachingStyle": "STORY-CHAIN COACH — Guide me step-by-step through a realistic Canadian day from morning to night, switching cleanly between ÊTRE and AVOIR on every sentence.",
+        "teachSteps": [
+          "Explain in plain English: On the TEF/TCF exam, you have to switch effortlessly between ÊTRE (movement/reflexive: je me suis levé, je suis parti, je suis rentré) and AVOIR (actions: j'ai pris, j'ai mangé, j'ai travaillé) in the same story!",
+          "Model a 2-step chain slowly and have me repeat: \"Je suis parti à huit heures et j'ai pris le bus.\""
+        ],
+        "trapAlert": "Warn me in English: Watch \"passer\"! \"Je suis passé chez toi\" (I stopped by your place -> ÊTRE) vs \"J'ai passé l'examen\" (I took the exam -> AVOIR)!",
         "phrases": [
           {
-            "fr": "Nous sommes descendus",
-            "en": "said about Paul et Léa, a mixed group (mixed group → masculine plural)"
+            "en": "I got up at seven and I had breakfast.",
+            "fr": "Je me suis levé à sept heures et j'ai pris le petit-déjeuner."
           },
           {
-            "fr": "Elles sont sorties avec leurs amis",
-            "en": "they went out with their friends — feminine plural, +es)"
+            "en": "I left home and I arrived at work early.",
+            "fr": "Je suis parti de la maison et je suis arrivé au travail tôt."
           },
           {
-            "fr": "Il est mort en 2020",
-            "en": "he died in 2020 — masculine singular, no change)"
+            "en": "We worked all morning and we ate at noon.",
+            "fr": "Nous avons travaillé toute la matinée et nous avons mangé à midi."
           },
           {
-            "fr": "La pomme est tombée de l'arbre",
-            "en": "the apple fell from the tree — \"la pomme\" is grammatically feminine even though it's an object)"
+            "en": "I came back home at six and I watched a movie.",
+            "fr": "Je suis rentré à la maison à six heures et j'ai regardé un film."
           },
           {
-            "fr": "Vous êtes restés à la maison ?",
-            "en": "asked about 2 boys (masculine plural, +s)"
-          },
-          {
-            "fr": "Je suis allé à Toronto",
-            "en": "said by a man (masculine singular, no change)"
+            "en": "We spent a great evening and went to bed late.",
+            "fr": "Nous avons passé une super soirée et nous nous sommes couchés tard."
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Exemples & Erreurs\" without stopping."
+        "challenge": "Ask me in English to tell you my whole yesterday in 45–60 seconds using at least 3 ÊTRE verbs and 3 AVOIR verbs cleanly!"
       }
     ]
   },
