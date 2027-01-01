@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v16';
+  const APP_VERSION = 'v17';
   const XP_KEY = 'fn_voice_xp_v1';
   const PARTS_KEY = 'fn_gem_parts_v1';
   const THEME_KEY = 'fn_voice_theme_v1';
@@ -546,6 +546,7 @@
     ui.backdrop.classList.remove('open');
     ui.drawer.classList.remove('open');
     ui.sheet.classList.remove('open');
+    document.body.classList.remove('v-sheet-open');
     lockBodyScroll(false);
   }
 
@@ -783,8 +784,10 @@
       });
       sTabs.appendChild(tb);
     });
+    const sheetSticky = el('div', 'v-sheet-sticky');
+    sheetSticky.append(shHead, sheetSearch, sTabs);
     ui.sheetList = el('div', 'v-sheet-list');
-    ui.sheet.append(shHead, sheetSearch, sTabs, ui.sheetList);
+    ui.sheet.append(sheetSticky, ui.sheetList);
 
     // 8. Toast
     ui.toast = el('div', 'v-toast');
@@ -799,9 +802,9 @@
     });
     pickerBtn.addEventListener('click', () => {
       renderChapterSheet();
-      lockBodyScroll(true);
-      ui.backdrop.classList.add('open');
+      document.body.classList.add('v-sheet-open');
       ui.sheet.classList.add('open');
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
     ui.backdrop.addEventListener('click', closeOverlays);
     dClose.addEventListener('click', closeOverlays);

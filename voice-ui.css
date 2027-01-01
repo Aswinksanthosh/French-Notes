@@ -1101,27 +1101,34 @@ body.v-dark .v-chip.on {
   color: var(--v-green);
 }
 
+/* Choose Chapter uses normal document-flow scroll (zero fixed-modal scroll bugs!) */
+body.v-sheet-open #voiceAppShell,
+body.v-sheet-open .lesson-card {
+  display: none !important;
+}
+
 .v-sheet {
-  position: fixed;
-  top: 12vh;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
+  display: none;
   width: 100%;
   max-width: 760px;
-  background: var(--v-surface);
-  border-top: 2px solid var(--v-border);
-  border-radius: 22px 22px 0 0;
-  z-index: 100;
-  padding: 16px 16px 0;
-  display: none;
-  flex-direction: column;
-  overscroll-behavior: contain;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--v-bg);
+  padding: 0 0 48px;
 }
 
 .v-sheet.open {
-  display: flex;
+  display: block;
+}
+
+.v-sheet-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--v-surface);
+  margin: 0 -14px 12px;
+  padding: 14px 14px 10px;
+  border-bottom: 2px solid var(--v-border);
 }
 
 .v-sheet-search {
@@ -1133,45 +1140,33 @@ body.v-dark .v-chip.on {
   color: var(--v-ink);
   font: 700 14px inherit;
   margin-bottom: 10px;
-  flex-shrink: 0;
 }
 
 .v-sheet-tabs {
   display: flex;
   gap: 6px;
-  margin-bottom: 10px;
   flex-wrap: wrap;
-  flex-shrink: 0;
 }
 
 .v-sheet-list {
-  flex: 1 1 0%;
-  min-height: 0;
-  overflow-y: scroll !important;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding-bottom: 36px;
+  gap: 8px;
 }
 
 .v-chap-row {
   width: 100%;
-  padding: 11px 13px;
+  padding: 12px 14px;
   border-radius: 14px;
   border: 2px solid var(--v-border);
-  background: var(--v-bg);
+  background: var(--v-surface);
   color: var(--v-ink);
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
   text-align: left;
-  font: 800 14px inherit;
-  flex-shrink: 0;
-  touch-action: pan-y;
+  font: 800 14.5px inherit;
 }
 
 .v-chap-row.current {
