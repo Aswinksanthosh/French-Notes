@@ -1103,26 +1103,25 @@ body.v-dark .v-chip.on {
 
 .v-sheet {
   position: fixed;
-  left: 50%;
+  top: 12vh;
   bottom: 0;
-  transform: translate(-50%, 105%);
-  width: min(760px, 100vw);
-  height: 84vh;
-  height: 84dvh;
-  max-height: 84dvh;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 760px;
   background: var(--v-surface);
   border-top: 2px solid var(--v-border);
   border-radius: 22px 22px 0 0;
   z-index: 100;
   padding: 16px 16px 0;
-  display: flex;
+  display: none;
   flex-direction: column;
   overscroll-behavior: contain;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .v-sheet.open {
-  transform: translate(-50%, 0);
+  display: flex;
 }
 
 .v-sheet-search {
@@ -1146,16 +1145,16 @@ body.v-dark .v-chip.on {
 }
 
 .v-sheet-list {
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   min-height: 0;
-  overflow-y: auto;
+  overflow-y: scroll !important;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding-bottom: 28px;
+  padding-bottom: 36px;
 }
 
 .v-chap-row {
@@ -1172,6 +1171,7 @@ body.v-dark .v-chip.on {
   text-align: left;
   font: 800 14px inherit;
   flex-shrink: 0;
+  touch-action: pan-y;
 }
 
 .v-chap-row.current {

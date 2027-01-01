@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v15';
+  const APP_VERSION = 'v16';
   const XP_KEY = 'fn_voice_xp_v1';
   const PARTS_KEY = 'fn_gem_parts_v1';
   const THEME_KEY = 'fn_voice_theme_v1';
@@ -509,6 +509,9 @@
         c.level.toLowerCase().includes(q)
       );
     }
+    if (ui.sheetTitle) {
+      ui.sheetTitle.textContent = '📚 Choose Chapter (' + chapters.length + ')';
+    }
     if (!chapters.length) {
       ui.sheetList.appendChild(el('div', 'v-goal-label', 'No matching chapters'));
       return;
@@ -746,7 +749,8 @@
     // 7. Chapter Picker Bottom Sheet
     ui.sheet = el('div', 'v-sheet');
     const shHead = el('div', 'v-drawer-head');
-    shHead.append(el('span', 'v-drawer-title', '📚 Choose Chapter'));
+    ui.sheetTitle = el('span', 'v-drawer-title', '📚 Choose Chapter');
+    shHead.append(ui.sheetTitle);
     const shClose = el('button', 'v-close-btn', '✕');
     shClose.type = 'button';
     shHead.appendChild(shClose);
