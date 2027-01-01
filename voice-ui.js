@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v13';
+  const APP_VERSION = 'v14';
   const XP_KEY = 'fn_voice_xp_v1';
   const PARTS_KEY = 'fn_gem_parts_v1';
   const THEME_KEY = 'fn_voice_theme_v1';
@@ -477,10 +477,37 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+  function getPlanChapterIds() {
+    const ids = [];
+    if (typeof W !== 'undefined' && Array.isArray(W)) {
+      W.forEach(day => (day.b || []).forEach(blk => (blk.c || []).forEach(n => {
+        if (!ids.includes(n)) ids.push(n);
+      })));
+    }
+    return ids.length ? ids : [20, 60, 62, 44, 85, 22, 54];
+  }
+
   function renderChapterSheet() {
     if (!ui.sheetList) return;
     ui.sheetList.textContent = '';
-    const chapters = (ui.chapters || []).filter(c => sheetFilter === 'all' || c.cls === sheetFilter);
+    const q = (ui.sheetQuery || '').trim().toLowerCase();
+    let chapters = ui.chapters || [];
+    if (sheetFilter === 'plan') {
+      const planIds = getPlanChapterIds();
+      chapters = planIds.map(id => chapters.find(c => c.num === id)).filter(Boolean);
+    } else if (sheetFilter !== 'all') {
+      chapters = chapters.filter(c => c.cls === sheetFilter);
+    }
+    if (q) {
+      chapters = chapters.filter(c =>
+        c.title.toLowerCase().includes(q) ||
+        c.level.toLowerCase().includes(q)
+      );
+    }
+    if (!chapters.length) {
+      ui.sheetList.appendChild(el('div', 'v-goal-label', 'No matching chapters'));
+      return;
+    }
     chapters.forEach(c => {
       const row = el('button', 'v-chap-row' + (c.num === currentClassNum ? ' current' : ''));
       row.type = 'button';
@@ -502,10 +529,16 @@
     });
   }
 
+  function lockBodyScroll(lock) {
+    document.documentElement.classList.toggle('v-modal-open', !!lock);
+    document.body.classList.toggle('v-modal-open', !!lock);
+  }
+
   function closeOverlays() {
     ui.backdrop.classList.remove('open');
     ui.drawer.classList.remove('open');
     ui.sheet.classList.remove('open');
+    lockBodyScroll(false);
   }
 
   function buildUI() {
@@ -713,11 +746,20 @@
     shClose.type = 'button';
     shHead.appendChild(shClose);
 
+    const sheetSearch = el('input', 'v-sheet-search');
+    sheetSearch.type = 'search';
+    sheetSearch.placeholder = '🔍 Filter chapters (e.g. Futur Simple, A2)...';
+    sheetSearch.addEventListener('input', () => {
+      ui.sheetQuery = sheetSearch.value;
+      renderChapterSheet();
+    });
+
     const sTabs = el('div', 'v-sheet-tabs');
     [
+      { id: 'plan', label: '🎯 Plan' },
+      { id: 'a2', label: 'A2' },
       { id: 'all', label: 'All' },
       { id: 'a1', label: 'A1' },
-      { id: 'a2', label: 'A2' },
       { id: 'b1', label: 'B1' },
       { id: 'ref', label: 'Cheat Sheets' }
     ].forEach(t => {
@@ -727,12 +769,13 @@
         sheetFilter = t.id;
         sTabs.querySelectorAll('.v-chip').forEach(x => x.classList.remove('on'));
         tb.classList.add('on');
+        ui.sheetList.scrollTop = 0;
         renderChapterSheet();
       });
       sTabs.appendChild(tb);
     });
     ui.sheetList = el('div', 'v-sheet-list');
-    ui.sheet.append(shHead, sTabs, ui.sheetList);
+    ui.sheet.append(shHead, sheetSearch, sTabs, ui.sheetList);
 
     // 8. Toast
     ui.toast = el('div', 'v-toast');
@@ -741,11 +784,13 @@
     // Event bindings
     hamBtn.addEventListener('click', () => {
       syncAccountStatus();
+      lockBodyScroll(true);
       ui.backdrop.classList.add('open');
       ui.drawer.classList.add('open');
     });
     pickerBtn.addEventListener('click', () => {
       renderChapterSheet();
+      lockBodyScroll(true);
       ui.backdrop.classList.add('open');
       ui.sheet.classList.add('open');
     });
