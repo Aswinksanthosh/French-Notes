@@ -1,9 +1,10 @@
 /* ==========================================================================
-   a2-gemini-data.js — Pre-authored 5-minute Gemini Live sessions for ALL 40 A2 chapters.
+   a2-gemini-data.js — Pre-authored 5-minute Gemini Live sessions for ALL A2 chapters + B1 Class 1.
    Common tutor rules live ONLY in gemini-rules.js (edit that one file to update all prompts!).
-   Personalized structured chapters (14): ALL first 10 A2 chapters (22, 23, 25, 26, 27, 28, 29, 30, 31, 32)
-   + Dec 31 – Jan 3 sprint chapters (20, 60, 62, 44).
-   Total 5-minute sessions: 112 across 40 A2 chapters.
+   Personalized structured chapters (16): ALL first 10 A2 chapters (22, 23, 25, 26, 27, 28, 29, 30, 31, 32)
+   + Top-5 B1 prep chapters (85 B1 Class 1, 60 Conditionnel, 20 Futur Simple, 62 Pronoms, 67 Convince a Friend)
+   + 44 (Y et EN).
+   Total 5-minute sessions: 114 across 41 chapters.
    ========================================================================== */
 window.A2_GEMINI_LIVE = {
   "20": {
@@ -3747,148 +3748,111 @@ window.A2_GEMINI_LIVE = {
     "parts": [
       {
         "index": 1,
-        "total": 4,
-        "focus": "1️⃣ Introducing Yourself: Answer with the Question's Words · 2️⃣ The Exam Task: Convince Your Friend",
+        "total": 3,
+        "focus": "The 4-Step TEF Section B Formula (Casual 'tu' — Pitch, Argue, Counter, Close)",
+        "teachingStyle": "TEF SECTION B ROLE-PLAY COACH — Override formal vous and use casual TU (you are talking to a close friend!). Teach the exact 4-step exam structure so I never freeze.",
+        "teachSteps": [
+          "Explain in plain English: On TEF Section B (Convince a Friend), ALWAYS use casual 'tu'! Follow 4 easy steps: (1) Pitch excitedly: 'Salut ! J'ai une super idée !' (2) Give 2 clear reasons with 'D'abord...' and 'De plus...' (3) Counter their excuse with 'Certes..., mais...' (4) Warm close: 'Allez, viens avec moi !'",
+          "Model 2 power lines slowly and have me repeat: \"J'ai une super idée pour ce week-end !\" and \"D'abord, c'est pas cher, et en plus c'est super amusant.\""
+        ],
+        "trapAlert": "Warn me in English: On TEF Section B (talking to a friend), do NOT use 'vous' — using 'tu' shows the examiner you know the right register!",
         "phrases": [
           {
-            "fr": "Quel âge as-tu ?",
-            "en": "J'ai … ans."
+            "en": "Hey! I have a great idea for this weekend!",
+            "fr": "Salut ! J'ai une super idée pour ce week-end !"
           },
           {
-            "fr": "Quelle est ta profession ?",
-            "en": "Je suis ingénieur."
+            "en": "First, it is not expensive.",
+            "fr": "D'abord, ce n'est pas cher."
           },
           {
-            "fr": "Où habites-tu ? / Tu vis où ?",
-            "en": "J'habite à Toronto, au Canada."
+            "en": "Moreover, it will do you (casual) a lot of good.",
+            "fr": "De plus, ça va te faire beaucoup de bien."
           },
           {
-            "fr": "Tu vis seul ou avec quelqu’un ?",
-            "en": "Je vis avec ma famille."
+            "en": "For example, we can go on Saturday morning.",
+            "fr": "Par exemple, on peut y aller samedi matin."
           },
           {
-            "fr": "Quelles langues parles-tu ?",
-            "en": "Je parle anglais et français."
+            "en": "Come on, come with me, you won't regret it!",
+            "fr": "Allez, viens avec moi, tu ne vas pas le regretter !"
           },
           {
-            "fr": "Quelle est ta nationalité ?",
-            "en": "Ma nationalité est indienne. / Je viens de l’Inde."
-          },
-          {
-            "fr": "Quel est ton plat préféré ?",
-            "en": "Mon plat préféré est le biryani. / Je préfère le biryani au poulet."
-          },
-          {
-            "fr": "acheter / vendre",
-            "en": "to buy / to sell"
+            "en": "Trust me, it's going to be awesome.",
+            "fr": "Fais-moi confiance, ça va être génial."
           }
         ]
       },
       {
         "index": 2,
-        "total": 4,
-        "focus": "3️⃣ The 4 Steps to Convince · 4️⃣ Polite Requests: Can You vs Could You",
+        "total": 3,
+        "focus": "Handling Excuses & Pushback (Certes... mais, Je comprends, À ta place)",
+        "teachingStyle": "FRIENDLY DEBATE SPARRING — Play my reluctant friend! Throw realistic excuses (too expensive, too tired, no time) and coach me to counter each one with 'Certes..., mais...' or 'Je comprends, mais...'.",
+        "teachSteps": [
+          "Explain in plain English: The examiner WILL say no and give excuses! Never give up — acknowledge their point first, then pivot with 'mais': 'Je comprends que tu sois fatigué, mais...' or 'Certes c'est un peu loin, mais...'.",
+          "Model 2 counters slowly and have me repeat: \"Certes c'est un peu cher, mais la qualité est excellente.\" and \"Je comprends, mais ça ne prendra que deux heures.\""
+        ],
+        "trapAlert": "Warn me in English: Always validate the friend's excuse first (Certes / Je comprends / Tu as raison, mais...) — it sounds way more natural and scores higher than just arguing!",
         "phrases": [
           {
-            "fr": "dépenser / économiser",
-            "en": "to spend / to save"
+            "en": "Admittedly it is a bit expensive, but it is worth it.",
+            "fr": "Certes c'est un peu cher, mais ça vaut le coup."
           },
           {
-            "fr": "consommer",
-            "en": "to consume"
+            "en": "I understand, but it will only take two hours.",
+            "fr": "Je comprends, mais ça ne prendra que deux heures."
           },
           {
-            "fr": "un produit neuf / d’occasion",
-            "en": "a new / second-hand product"
+            "en": "You (casual) are right, but we can share the cost.",
+            "fr": "Tu as raison, mais on peut partager les frais."
           },
           {
-            "fr": "en promotion · une réduction",
-            "en": "on sale · a discount"
+            "en": "In your (casual) place, I would try at least once.",
+            "fr": "À ta place, j'essaierais au moins une fois."
           },
           {
-            "fr": "négocier le prix",
-            "en": "to negotiate the price"
+            "en": "If you come, I'll pay for the coffee!",
+            "fr": "Si tu viens, je paie le café !"
           },
           {
-            "fr": "payer en espèces / par carte",
-            "en": "to pay in cash / by card"
-          },
-          {
-            "fr": "la marque · la taille · la couleur",
-            "en": "brand · size · colour"
-          },
-          {
-            "fr": "emprunter / louer",
-            "en": "to borrow / to rent"
+            "en": "You (casual) should take a break from work.",
+            "fr": "Tu devrais faire une pause du travail."
           }
         ]
       },
       {
         "index": 3,
-        "total": 4,
-        "focus": "5️⃣ Shopping and Consumption · 6️⃣ Body and Health",
+        "total": 3,
+        "focus": "Classic Speaking Fixes (J'ai 25 ans, Quelle heure est-il) + 60s Live Role-Play",
+        "teachingStyle": "LIVE EXAM SIMULATOR — Quick-fix 3 classic A2 speaking traps (age with avoir, telling time, prêt/prête), then jump into a real 60-second convince-a-friend role-play!",
+        "teachSteps": [
+          "Explain in plain English: Quick polish before your live role-play: (1) Age uses AVOIR (J'ai 25 ans — NEVER je suis!). (2) Time is 'Quelle heure est-il ?' (never fait-il). (3) 'To live' = habiter à / vivre à.",
+          "Model 2 clean lines slowly and have me repeat: \"J'ai vingt-cinq ans et j'habite au Canada.\" and \"Tu es prêt ? On y va !\""
+        ],
+        "trapAlert": "Warn me in English: Never say 'Je suis 25 ans' or 'Quelle heure fait-il ?' — always 'J'ai ... ans' and 'Quelle heure est-il ?'!",
         "phrases": [
           {
-            "fr": "la livraison gratuite",
-            "en": "free delivery"
+            "en": "I am 25 years old and I live in Canada.",
+            "fr": "J'ai vingt-cinq ans et j'habite au Canada."
           },
           {
-            "fr": "le gaspillage",
-            "en": "waste"
+            "en": "What time is it right now?",
+            "fr": "Quelle heure est-il maintenant ?"
           },
           {
-            "fr": "avoir mal au dos / au cou / à l’épaule",
-            "en": "back / neck / shoulder pain"
+            "en": "Are you (casual) ready to go?",
+            "fr": "Tu es prêt à partir ?"
           },
           {
-            "fr": "les courbatures",
-            "en": "muscle soreness"
+            "en": "Could you (casual) come with me to the gym?",
+            "fr": "Est-ce que tu pourrais venir avec moi à la salle de sport ?"
           },
           {
-            "fr": "le genou · la cheville · le pied",
-            "en": "knee · ankle · foot"
-          },
-          {
-            "fr": "manquer de sommeil · bâiller",
-            "en": "to lack sleep · to yawn"
-          },
-          {
-            "fr": "s’endormir · se réveiller",
-            "en": "to fall asleep · to wake up"
-          },
-          {
-            "fr": "faire une sieste · s’étirer",
-            "en": "to take a nap · to stretch"
-          }
-        ]
-      },
-      {
-        "index": 4,
-        "total": 4,
-        "focus": "7️⃣ Liaison: Mandatory, Optional, Forbidden · Overall Mastery",
-        "phrases": [
-          {
-            "fr": "le rythme cardiaque · la respiration",
-            "en": "heart rate · breathing"
-          },
-          {
-            "fr": "soulager la douleur",
-            "en": "to relieve the pain"
-          },
-          {
-            "fr": "Pourrais-tu m'apporter mon stylo ?",
-            "en": "Could you bring me my pen?"
-          },
-          {
-            "fr": "Je voudrais acheter un réfrigérateur. Est-ce que je peux négocier ?",
-            "en": "I would like to buy a fridge. Can I negotiate?"
-          },
-          {
-            "fr": "Tu as l'air fatigué. Tu devrais te reposer.",
-            "en": "You look tired. You should rest."
+            "en": "What do you (casual) think of this plan?",
+            "fr": "Qu'est-ce que tu penses de ce plan ?"
           }
         ],
-        "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Speaking: Convince a Friend\" without stopping."
+        "challenge": "LIVE ROLE-PLAY (60 seconds): Explain in English that you are my lazy friend who wants to stay home on the couch, and I have 60 seconds in French (using tu) to convince you to go to a new restaurant or the gym with me. Throw me 2 short excuses in French so I have to counter them!"
       }
     ]
   },
@@ -4306,6 +4270,124 @@ window.A2_GEMINI_LIVE = {
           }
         ],
         "challenge": "Have me speak for 45–60 seconds in French using at least 4 patterns from \"Speaking: Connectors for Convincing\" without stopping."
+      }
+    ]
+  },
+  "85": {
+    "id": 85,
+    "level": "B1",
+    "title": "Class 1: Plus-que-parfait & Questions",
+    "estMinutes": 50,
+    "parts": [
+      {
+        "index": 1,
+        "total": 3,
+        "focus": "Le Plus-que-parfait (The 'Past of the Past': j'avais / j'étais + participle)",
+        "teachingStyle": "TIMELINE REWIND — Teach how Plus-que-parfait expresses what HAD ALREADY HAPPENED before another past action (Imparfait of avoir/être + past participle).",
+        "teachSteps": [
+          "Explain in plain English: Plus-que-parfait means 'had done' — the OLDEST action before another past moment. Formula: Imparfait of AVOIR (j'avais, tu avais, il avait, nous avions, vous aviez, ils avaient) or ÊTRE (j'étais, nous étions, ils étaient) + past participle!",
+          "Same être-verbs and agreement rules as Passé Composé: il était arrivé, elle était partie, je m'étais levé.",
+          "Model 2 class sentences slowly and have me repeat: \"J'avais oublié de vous informer de mon absence d'hier.\" and \"J'avais déjà mangé quand Paul est arrivé.\""
+        ],
+        "trapAlert": "Warn me in English: Never use Plus-que-parfait alone for a normal past action! Always connect it to a later past moment (j'avais déjà fini quand tu as appelé).",
+        "phrases": [
+          {
+            "en": "I had forgotten to inform you (formal) about my absence yesterday.",
+            "fr": "J'avais oublié de vous informer de mon absence d'hier."
+          },
+          {
+            "en": "I had already eaten when Paul arrived.",
+            "fr": "J'avais déjà mangé quand Paul est arrivé."
+          },
+          {
+            "en": "We had finished the work before the meeting.",
+            "fr": "Nous avions fini le travail avant la réunion."
+          },
+          {
+            "en": "She had left before I arrived (être verb!).",
+            "fr": "Elle était partie avant mon arrivée."
+          },
+          {
+            "en": "I had never seen so much snow.",
+            "fr": "Je n'avais jamais vu autant de neige."
+          },
+          {
+            "en": "They had already taken the train.",
+            "fr": "Ils avaient déjà pris le train."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "total": 3,
+        "focus": "Asking Questions: The 3 Registers (Intonation, Est-ce que, Inversion + -t-)",
+        "teachingStyle": "3-REGISTER ELEVATOR — Take ONE question and ride it up 3 floors: Casual (rising voice) -> Standard (Est-ce que) -> Formal Exam (Inversion + the -t- bridge rule).",
+        "teachSteps": [
+          "Explain in plain English: French has 3 ways to ask a question: (1) Casual = just raise your voice at the end (Vous parlez français ?). (2) Everyday/Safe = put 'Est-ce que' in front (Est-ce que vous parlez français ?). (3) Formal/Exam booster = Inversion — flip verb & subject (Parlez-vous français ?).",
+          "The -t- bridge rule: in Inversion with il/elle/on, if the verb ends in a vowel, pop '-t-' in the middle so two vowels don't clash: Parle-t-il ? Va-t-elle ? A-t-on ?",
+          "Model 2 formal inversions slowly and have me repeat: \"Avez-vous déjà visité Montréal ?\" and \"Parle-t-il français ?\""
+        ],
+        "trapAlert": "Warn me in English: Never combine 'Est-ce que' AND Inversion together! Pick ONE: either 'Est-ce que vous venez ?' OR 'Venez-vous ?' (never 'Est-ce que venez-vous ?').",
+        "phrases": [
+          {
+            "en": "Ask formally with Est-ce que: Do you (formal) live in Canada?",
+            "fr": "Est-ce que vous habitez au Canada ?"
+          },
+          {
+            "en": "Now ask the same with Inversion: Do you (formal) live in Canada?",
+            "fr": "Habitez-vous au Canada ?"
+          },
+          {
+            "en": "Use Inversion + -t- bridge: Does he speak French?",
+            "fr": "Parle-t-il français ?"
+          },
+          {
+            "en": "Use Inversion + -t- bridge: Is she going to the office?",
+            "fr": "Va-t-elle au bureau ?"
+          },
+          {
+            "en": "Use Inversion: Have you (formal) finished the project?",
+            "fr": "Avez-vous fini le projet ?"
+          },
+          {
+            "en": "Use Inversion: Can we start now?",
+            "fr": "Pouvons-nous commencer maintenant ?"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "total": 3,
+        "focus": "Question Words (Où, Quand, Pourquoi, Combien, Quel) + B1 Combo Challenge",
+        "teachingStyle": "TEF SECTION A INTERVIEWER — Drill asking crisp formal information questions using question words + Est-ce que or Inversion, then mix in a Plus-que-parfait answer.",
+        "teachSteps": [
+          "Explain in plain English: Put the question word FIRST, then Est-ce que OR Inversion: Où (where), Quand (when), Pourquoi (why), Comment (how), Combien (how much/many), Quel/Quelle (which/what).",
+          "Model 2 exam-ready questions slowly and have me repeat: \"Combien coûte ce cours ?\" and \"À quelle heure commence la réunion ?\""
+        ],
+        "trapAlert": "Warn me in English: Match Quel/Quelle to the noun's gender! Quelle heure est-il ? (feminine) vs Quel jour sommes-nous ? (masculine).",
+        "phrases": [
+          {
+            "en": "What time does the class start?",
+            "fr": "À quelle heure commence le cours ?"
+          },
+          {
+            "en": "How much does this subscription cost?",
+            "fr": "Combien coûte cet abonnement ?"
+          },
+          {
+            "en": "Where can I park my car?",
+            "fr": "Où est-ce que je peux garer ma voiture ?"
+          },
+          {
+            "en": "Why did you (formal) choose this program?",
+            "fr": "Pourquoi avez-vous choisi ce programme ?"
+          },
+          {
+            "en": "When had you (formal) sent the email? (Plus-que-parfait!)",
+            "fr": "Quand aviez-vous envoyé l'e-mail ?"
+          }
+        ],
+        "challenge": "Ask me in English to ask you 3 formal TEF-style questions about a French course (price, schedule, location) using Est-ce que or Inversion, then tell you 1 thing I had already done before class today (Plus-que-parfait)!"
       }
     ]
   }

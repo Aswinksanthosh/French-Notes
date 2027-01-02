@@ -1,7 +1,6 @@
 const W=[
-{"d":"2026-12-31","l":"Thu Dec 31","n":"French Day 1 · Evening (1h 15m)","b":[{"t":"8:30–9:00 p.m.","c":[20]},{"t":"9:00–9:45 p.m.","c":[60]}]},
-{"d":"2027-01-02","l":"Sat Jan 2","n":"French Day 2 & 3 (2h)","b":[{"t":"1:30–2:10 p.m. · Day 2","c":[62]},{"t":"2:10–2:40 p.m. · Day 2","c":[44]},{"t":"6:00–6:50 p.m. · Day 3","c":[85]}]},
-{"d":"2027-01-03","l":"Sun Jan 3","n":"French Day 4 · Afternoon (1h 15m)","b":[{"t":"12:30–1:15 p.m.","c":[22]},{"t":"1:15–1:45 p.m.","c":[54]}]}];
+{"d":"2027-01-02","l":"Sat Jan 2","n":"Top 5 Sprint · Part 1 (2h 05m)","b":[{"t":"#1 · Next class continues from it (50 min)","c":[85]},{"t":"#2 · B1 uses it all the time (45 min)","c":[60]},{"t":"#3 · Short, B1 assumes you know it (30 min)","c":[20]}]},
+{"d":"2027-01-03","l":"Sun Jan 3","n":"Top 5 Sprint · Part 2 (1h 20m)","b":[{"t":"#4 · COD & COI basics in one chapter (40 min)","c":[62]},{"t":"#5 · Speaking is your weakest area (40 min)","c":[67]}]}];
 
 // Shared by plan.html and index.html: where each chapter lands today.
 // done(n) -> true when chapter n is fully ticked; M = manual moves; T = today 'YYYY-MM-DD'.
